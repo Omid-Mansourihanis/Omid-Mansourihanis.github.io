@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Footprints Miss: Manhattan Forward View vs Street-Level Photos</title>
+<meta name="description" content="1,029 Manhattan street locations where the forward view measured from building footprints is checked against levelled street-level photos, ray by ray: what agrees, and what cars, trees and fences hide.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/streetlevel-check/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143d59'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EOM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css?v=20261122">
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="home" href="/">&larr; Omid Mansourihanis</a>
+    <nav>
+      <a href="#explore">Explore</a>
+      <a href="#findings">Findings</a>
+      <a href="#examples">Examples</a>
+      <a href="#method">Method</a>
+      <a href="https://github.com/Omid-Mansourihanis/forward-view-streetlevel" target="_blank" rel="noopener">Code &amp; data</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro wrap">
+    <p class="kicker">Street visibility · Manhattan · validation study</p>
+    <h1>What building footprints miss</h1>
+    <p class="lede">The <a href="../manhattan-forward-view/">Manhattan Forward View</a> tool measures how much of the street
+      ahead a driver can see by casting 73 rays against building footprints. Footprints cannot see parked cars, trucks,
+      trees or fences. Here the same 73 rays are checked in levelled street-level photos at <b id="nAll">1,029</b> locations.</p>
+    <div class="tiles" id="tiles" aria-live="polite">
+      <div class="tile"><b id="tN">–</b><span>Manhattan locations with a usable street-level photo<br><small id="tNsub"></small></span></div>
+      <div class="tile"><b id="tDiff">–</b><span>average difference in forward opening θ(80 ft), panorama minus footprints<br><small id="tRhoSub"></small></span></div>
+      <div class="tile"><b id="tMiss">–</b><span>of the panorama rays that footprints call open (reaching 80 ft) are blocked in the photo</span></div>
+      <div class="tile"><b id="tVeh">–</b><span>of those are blocked by vehicles or trees, which no footprint map contains</span></div>
+    </div>
+  </section>
+
+  <section id="explore" class="wrap">
+    <div class="sec-head">
+      <h2>Explore the locations</h2>
+      <p>Each dot is one location and direction of travel. Its colour is the difference in forward opening θ(80 ft)
+        between the photo and the footprints. Click a dot to see the photo with its 73 rays.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filters">
+      <div class="seg" data-filter="img" aria-label="Image type">
+        <button data-v="all" aria-pressed="true">All photos</button><button data-v="pano">360° panoramas</button><button data-v="reg">Dashcam</button>
+      </div>
+      <div class="seg" data-filter="cls" aria-label="Street class">
+        <button data-v="all" aria-pressed="true">All streets</button><button data-v="a">Avenues</button><button data-v="l">Local streets</button>
+      </div>
+      <div class="legend-div" aria-label="Map colour">
+        <span>Photo sees less</span>
+        <i style="background:var(--div-1)"></i><i style="background:var(--div-2)"></i><i style="background:var(--div-3)"></i><i style="background:var(--div-4)"></i><i style="background:var(--div-5)"></i>
+        <span>Photo sees more</span>
+        <small>(&lt; −45°, −45 to −15°, ±15°, 15 to 45°, &gt; 45°)</small>
+      </div>
+    </div>
+
+    <div class="explorer">
+      <div id="map" aria-label="Map of the compared locations in Manhattan"></div>
+      <aside id="detail" aria-live="polite">
+        <div id="placeholder">
+          <h3>Pick a location</h3>
+          <p>Click a dot on the map, a point in the chart below, or one of these:</p>
+          <div id="quick" class="quick"></div>
+        </div>
+        <div id="sel" hidden>
+          <div class="sel-head">
+            <div>
+              <h3 id="selName"></h3>
+              <p id="selMeta" class="meta"></p>
+            </div>
+            <div class="nums">
+              <div><b id="selTf"></b><span>footprints</span></div>
+              <div><b id="selTi"></b><span>photo</span></div>
+            </div>
+          </div>
+          <figure class="photo">
+            <div class="photo-box" id="photoBox">
+              <img id="photo" alt="">
+              <svg id="rays" aria-hidden="true"></svg>
+              <div id="noPhoto" class="no-photo" hidden>Photo view not available for this location.</div>
+              <div id="rayTip" class="tip" hidden></div>
+            </div>
+            <figcaption>
+              <span><label class="chk"><input type="checkbox" id="showRays" checked> Show rays</label> · <button id="enlarge" class="link">Enlarge</button></span>
+              <span id="credit"></span>
+            </figcaption>
+          </figure>
+          <div class="ray-legend" id="rayLegend"></div>
+          <div class="fans">
+            <figure><svg id="fanF" viewBox="0 0 220 124" role="img" aria-label="Forward view from footprints"></svg><figcaption>From building footprints</figcaption></figure>
+            <figure><svg id="fanI" viewBox="0 0 220 124" role="img" aria-label="Forward view from the photo"></svg><figcaption>From the photo</figcaption></figure>
+          </div>
+          <p class="note">Top view of the 73 rays, driver at the bottom centre, direction of travel up. The dashed arc is 80 ft; rays are drawn up to 250 ft.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="findings" class="wrap">
+    <div class="sec-head">
+      <h2>Findings</h2>
+      <p>Both charts follow the filters above.</p>
+    </div>
+    <div class="charts">
+      <figure class="chart">
+        <h3 id="scTitle">Forward opening θ(80 ft): footprints vs photo</h3>
+        <p class="meta" id="scMeta"></p>
+        <div class="sc-box"><svg id="scatter" role="img" aria-label="Scatter of forward opening from footprints against the photo"></svg><div id="scTip" class="tip" hidden></div></div>
+        <p class="note">Each dot is a location. On the dashed line both sources agree; below it the photo sees less than the footprints suggest. The chart shows panoramas unless the Dashcam filter is on: dashcam θ counts only the 21 rays within ±25° of straight ahead (at most 52.5°), for both sources, so the two are not on one scale.</p>
+      </figure>
+      <figure class="chart">
+        <h3>What blocks the rays footprints call open</h3>
+        <p class="meta" id="barMeta"></p>
+        <div id="bars" class="bars"></div>
+        <p class="note">Rays that reach 80 ft past the building footprints but stop short of it in the photo, by the class of the first obstruction (SegFormer, Cityscapes classes).</p>
+      </figure>
+    </div>
+    <div class="take">
+      <div><h4>Footprints overstate the view</h4><p>Across the forward half plane, panoramas see on average about 15° less than the footprints suggest, and rank the locations only moderately alike (ρ = 0.50; 0.57 on local streets). Straight ahead, down the street corridor, footprints are almost always open; most of the loss is to the sides.</p></div>
+      <div><h4>Half of the loss is cars and trees</h4><p>About a third of the rays that footprints call open are blocked in the panoramas. Vehicles (29%) and street trees (21%) account for half of them, fences and walls for another 13%: objects that no footprint map contains.</p></div>
+      <div><h4>Read the degrees as a ranking</h4><p>A single photo does not give reliable distances. Image distances were calibrated against the footprints out of sample, so the comparison is sound in ranking; absolute degrees carry more uncertainty.</p></div>
+    </div>
+  </section>
+
+  <section id="examples" class="wrap">
+    <div class="sec-head">
+      <h2>Examples</h2>
+      <p>Locations picked automatically from the data: the largest gaps caused by vehicles and trees, and close agreement. Click one to open it above.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="method" class="wrap">
+    <div class="sec-head"><h2>How it was done</h2></div>
+    <ol class="steps">
+      <li><b>Sample.</b> 600 Manhattan street edges (300 avenues, 300 local streets) from OpenStreetMap, five points per edge and direction: 3,565 point-directions. At each, 73 rays 2.5° apart are cast against building footprints, with the same geometry as the interactive tool.</li>
+      <li><b>Find a photo.</b> The nearest Mapillary image within 12 m, taken 2019 or later: a 360° panorama if there is one, otherwise a regular photo facing the direction of travel within 20°.</li>
+      <li><b>Level it.</b> Each photo is re-rendered level in the world frame from its computed camera rotation, facing the direction of travel. This removes the tilt of bike and helmet cameras, so each ray falls on a known image column. Photos with little road straight ahead are dropped.</li>
+      <li><b>Measure the rays.</b> SegFormer-B2 labels every pixel; the first obstruction at eye level on each ray (building, wall, fence, vegetation, car, truck, bus, train) is the ray's end. Its distance from Depth Anything V2 is calibrated to footprint distance on rays where both sources see a building (quantile mapping, five folds grouped by street edge, so no street is calibrated on itself).</li>
+      <li><b>Compare.</b> θ(80 ft), the angle covered by rays that reach 80 ft, from both sources: over the whole forward half plane for panoramas, over a fixed ±25° window for dashcam photos. And, ray by ray, what blocks the rays that footprints leave open.</li>
+    </ol>
+    <div class="limits">
+      <h3>Limits</h3>
+      <ul>
+        <li>Mapillary cameras sit higher than a driver's eye (about 2 m on car roofs versus about 1.1 m), so low objects may block less in the photos than for a driver.</li>
+        <li>Photos are from 2019 onward and footprints from <span id="osmDate">2026</span>; construction and scaffolding can differ.</li>
+        <li>Coverage follows where Mapillary contributors drove or walked: 1,029 of 3,565 point-directions had a usable photo.</li>
+        <li>Dashcam photos include the car's own hood and wipers, which the segmentation can label as a vehicle. The headline numbers use the 360° panoramas only.</li>
+        <li>Monocular distance is the weak link. Uncalibrated, both metric depth and the ground-contact geometry compress distances (near buildings too far, far ones too near).</li>
+      </ul>
+    </div>
+    <p class="cite">Code, data and full results: <a href="https://github.com/Omid-Mansourihanis/forward-view-streetlevel" target="_blank" rel="noopener">github.com/Omid-Mansourihanis/forward-view-streetlevel</a>.
+      Photos: Mapillary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, levelled and cropped; each photo is credited to its contributor.
+      Map data © OpenStreetMap contributors (ODbL); basemap OpenFreeMap.</p>
+  </section>
+</main>
+
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged photo">
+  <div class="lb-in">
+    <div class="lb-head"><b id="lbTitle"></b><button id="lbClose" aria-label="Close">×</button></div>
+    <div class="photo-box" id="lbBox"><img id="lbImg" alt=""><svg id="lbRays" aria-hidden="true"></svg><div id="lbTip" class="tip" hidden></div></div>
+    <div class="ray-legend" id="lbLegend"></div>
+  </div>
+</div>
+
+<footer class="wrap foot">Omid Mansourihanis · Texas Tech University</footer>
+
+<script type="module" src="js/app.js?v=20261122"></script>
+</body>
+</html>
