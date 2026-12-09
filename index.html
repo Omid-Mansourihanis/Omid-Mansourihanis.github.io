@@ -1339,6 +1339,45 @@
         of real planning work. The label on each card says how it was made.
       </p>
 
+      <article class="animation" id="street-form-toll-video">
+        <div class="animation-media">
+          <video controls preload="metadata" playsinline style="aspect-ratio: 16 / 9"
+                 poster="assets/images/street-form-congestion-toll-poster.jpg"
+                 aria-describedby="anim-toll-desc">
+            <source src="assets/videos/street-form-congestion-toll-90s.mp4" type="video/mp4">
+            Your browser cannot play this video.
+            <a href="assets/videos/street-form-congestion-toll-90s.mp4">Download the MP4</a> instead.
+          </video>
+        </div>
+
+        <div class="animation-body">
+          <div class="animation-meta">
+            <span class="no-ai">No AI imagery</span>
+            <span class="tag">Python &middot; cairo</span>
+            <span class="tag">Street safety</span>
+            <span class="tag">1 min 30 s</span>
+          </div>
+          <h3>When traffic thins, does the street set the speed?</h3>
+          <p id="anim-toll-desc">
+            A 90-second summary of my research on street form and New York City's congestion toll. It shows how the
+            forward view a driver gets is measured from building footprints, how the toll that began on January 5, 2025
+            below 60th Street becomes a natural experiment, and what the pre-registered pilot found: no clear change in
+            mid-block crashes overall, but relatively more injury crashes after the toll where the view ahead is more open.
+          </p>
+          <p class="animation-note">
+            Every frame is drawn with Python. The street network and the two East 26th Street examples come from
+            OpenStreetMap; the rate ratios are the pilot's results. The moving traces in the final scene are an
+            illustration of future speed data, not data. The drawing code was written with Claude (Anthropic) from my
+            data and results.
+          </p>
+          <p class="animation-link">
+            <a href="https://doi.org/10.5281/zenodo.24996154" target="_blank" rel="noopener">Pre-registration</a> ·
+            <a href="manhattan-forward-view/">Manhattan Forward View explorer</a> ·
+            <a href="streetlevel-check/">What Building Footprints Miss</a>
+          </p>
+        </div>
+      </article>
+
       <article class="animation">
         <div class="animation-media">
           <video controls preload="metadata" playsinline
