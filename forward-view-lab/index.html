@@ -97,7 +97,7 @@ footer{color:var(--ink2);font-size:14px}
       <h1 data-i="t1"></h1>
       <p class="sub" data-i="s1"></p>
     </div>
-    <div class="lang" role="group" aria-label="language"><button id="len" aria-pressed="true">English</button><button id="lfa" aria-pressed="false" lang="fa">فارسی</button></div>
+    <div class="lang" role="group" aria-label="language" hidden style="display:none"><!--FA-HIDDEN: remove hidden + style to restore --><button id="len" aria-pressed="true">English</button><button id="lfa" aria-pressed="false" lang="fa">فارسی</button></div>
   </div>
 
   <div class="stage">
@@ -594,7 +594,7 @@ function setLang(l) {
 }
 $('lfa').addEventListener('click', () => { setLang('fa'); history.replaceState(null, '', '#fa'); }); $('len').addEventListener('click', () => { setLang('en'); history.replaceState(null, '', location.pathname); });
 
-buildCity(); setView('3d'); setLang(location.hash === '#fa' ? 'fa' : 'en');
+buildCity(); setView('3d'); setLang('en'); /* FA-HIDDEN: was setLang(location.hash === '#fa' ? 'fa' : 'en'); */
 }
 </script>
 </body>
