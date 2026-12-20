@@ -7,7 +7,7 @@ import * as Q from './questions.js?v=20261219';
 // advisor:  "Name, email" of the faculty advisor, shown on the information sheet.
 // manuscript: path of the accepted-manuscript PDF; empty = the download button is hidden.
 const CONFIG = {
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbxcnfVpp5YFR94nk4MeEsZj2VybOwkwiXiMiIkNcwWND8KeLiL6GyVBQQcB_bCAM-lftg/exec',
   open: false,
   protocol: '',
   advisor: '',
@@ -74,17 +74,22 @@ for (const id of ['amLink', 'amLink2']) {
   } else $(id).hidden = true;
 }
 if (!CONFIG.manuscript) $('amNote').textContent = 'The free full text (accepted manuscript) will be linked here. The version of record is at the DOI.';
-const canSubmit = CONFIG.open && CONFIG.endpoint;
-if (!canSubmit) {
+// In preview mode a test response can be sent; its last column reads "preview-test" in the sheet.
+const testMode = preview && !CONFIG.open && !!CONFIG.endpoint;
+const canSubmit = (CONFIG.open && CONFIG.endpoint) || testMode;
+if (!CONFIG.open || !CONFIG.endpoint) {
   $('closed').hidden = false;
   $('closed').innerHTML = preview
-    ? '<strong>Preview.</strong> This questionnaire is not open yet. You can go through every section, but answers cannot be submitted.'
+    ? (testMode
+      ? '<strong>Preview.</strong> This questionnaire is not open yet. A response sent from this preview is saved as a test (marked <code>preview-test</code> in the last column of the sheet).'
+      : '<strong>Preview.</strong> This questionnaire is not open yet. You can go through every section, but answers cannot be submitted.')
     : '<strong>This questionnaire is not open yet.</strong> Thank you for your interest; please come back when the invitation has been published.';
   if (!preview) {
     document.querySelectorAll('.step').forEach(s => { s.hidden = true; });
     document.querySelector('.progress').hidden = true;
   }
-  $('submit').disabled = true;
+  if (!testMode) $('submit').disabled = true;
+  else $('submit').textContent = 'Send a test response';
 }
 
 // ---------------------------------------------------------------- answers in and out of the form
@@ -200,7 +205,7 @@ $('submit').addEventListener('click', async () => {
   const payload = { hp: $('hp').value };
   for (const f of Q.FIELDS) payload[f] = a[f] ?? '';
   payload.version = Q.VERSION;
-  payload.read_article_before_submit = state.readArticle ? 'yes' : 'no';
+  payload.read_article_before_submit = testMode ? 'preview-test' : (state.readArticle ? 'yes' : 'no');
   const btn = $('submit'); btn.disabled = true; btn.textContent = 'Sending…'; $('submitError').hidden = true;
   try {
     let ok = false;
@@ -218,7 +223,7 @@ $('submit').addEventListener('click', async () => {
   } catch (e) {
     $('submitError').hidden = false;
     $('submitError').textContent = 'Your answers could not be sent. Please check your connection and try again; they are still saved in this browser.';
-    btn.disabled = false; btn.textContent = 'Submit my answers';
+    btn.disabled = false; btn.textContent = testMode ? 'Send a test response' : 'Submit my answers';
   }
 });
 
