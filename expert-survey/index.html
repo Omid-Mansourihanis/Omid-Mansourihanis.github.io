@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Expert Validation Questionnaire: Land Use Compatibility Matrix</title>
+<meta name="description" content="An anonymous 15–20 minute questionnaire asking professional experts to appraise a machine-learning–derived land use compatibility matrix (Mansourihanis & Wang, 2026, Cities).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143d59'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EOM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=20261219">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="home" href="/">&larr; Omid Mansourihanis</a>
+    <span class="anon">Anonymous · no name, email or IP address recorded</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="closed" class="banner" hidden></div>
+
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+  <p class="step-label" id="stepLabel"></p>
+
+  <!-- 0. Welcome and eligibility -->
+  <section class="step" data-step="welcome">
+    <p class="kicker">Expert validation questionnaire · instrument version 1.3 · December 2026</p>
+    <h1>Scientific Quality and Practical Applicability of a Machine-Learning–Derived Land Use Compatibility Matrix</h1>
+    <p class="lede">Estimated completion time: 15–20 minutes. Anonymous: no name, affiliation, email address, or IP address is recorded.</p>
+    <div class="card">
+      <h2>Who can take part</h2>
+      <p>This questionnaire is for adult professionals with at least five years of experience in urban planning or design, GIS and spatial analysis, or urban data science, working in academia, public agencies, or private practice.</p>
+      <p>Please do not take part if you are a student of the investigators or someone they supervise, teach, or employ.</p>
+      <div class="choices">
+        <button class="btn primary" data-go="info">I meet these criteria: continue</button>
+        <button class="btn" id="notEligible">I do not meet them</button>
+      </div>
+      <p id="ineligibleMsg" class="note" hidden>Thank you for your interest. This questionnaire is limited to experienced professionals, so please do not continue. You can still read the article: <a href="https://doi.org/10.1016/j.cities.2026.107734" target="_blank" rel="noopener">doi.org/10.1016/j.cities.2026.107734</a>.</p>
+    </div>
+  </section>
+
+  <!-- 1. Information sheet -->
+  <section class="step" data-step="info" hidden>
+    <h2>Purpose and Scope</h2>
+    <p>You are being asked, in your capacity as a professional expert, to evaluate a research artifact: a land use compatibility matrix derived by machine learning from observed urban performance data. The method and results are published in Mansourihanis, O., &amp; Wang, X. (2026). Toward evidence-based zoning: A machine learning framework for land use compatibility assessment. <em>Cities</em>, 179, 107734. <a href="https://doi.org/10.1016/j.cities.2026.107734" target="_blank" rel="noopener">https://doi.org/10.1016/j.cities.2026.107734</a>.</p>
+    <p>This questionnaire asks for your professional appraisal of that artifact. Apart from the coarse background bands in Section A, it does not ask about you, your personal experiences, your employer, your opinions on any policy matter, or any private information.</p>
+    <p class="callout"><strong>Please complete Section C before reading the article or the results summary that follows Section C.</strong> Section C asks for your own scores, and it works only if you have not yet seen the model scores. In this form, the results summary and the article open only after Section C.</p>
+    <p>Participation is voluntary and unpaid. Every question is optional, and you may stop at any time. The form is completed through an anonymous online link that does not record your name, email address, or IP address. Results are reported only in aggregate. Submitting the form indicates that you have read the information sheet and agree to take part. Because responses are anonymous, a submitted form cannot be withdrawn.</p>
+
+    <h2>Background: What You Are Evaluating</h2>
+    <p>Conventional land use compatibility matrices (the ordinal tables embedded in most zoning codes that mark use pairs as permitted, conditional, or prohibited) are built from professional judgment and inherited institutional convention. They are rarely tested against measured neighborhood outcomes.</p>
+    <p>The artifact under evaluation inverts that logic. A composite compatibility index was constructed from six dimensions of observed block-level urban performance (functional diversity, activity complementarity, conflict minimization, accessibility synergy, socioeconomic integration, infrastructure efficiency), scored on a 0–4 scale on which 2.0 is neutral. A gradient boosting model was then trained on 134,863 census blocks across New York City, Los Angeles, Chicago, and Houston, using 32 measurable attributes, to predict that index. Blocks were classified into eleven land use categories, giving 55 distinct use pairs. Compatibility scores for land use pairs were read from the fitted model rather than assigned by planners.</p>
+
+    <div class="card small" id="contacts">
+      <h3>Investigators and contacts</h3>
+      <p>Omid Mansourihanis, PhD Candidate, Department of Geosciences, Texas Tech University (<a href="mailto:omansour@ttu.edu">omansour@ttu.edu</a>).
+        <span id="advisorLine"></span></p>
+      <p>Questions about your rights as a participant: Texas Tech University Human Research Protection Program, <a href="mailto:hrpp@ttu.edu">hrpp@ttu.edu</a>.
+        <span id="protocolLine"></span></p>
+      <p>Your answers are saved only in this browser until you submit, so you can stop and come back. They are erased from the browser after you submit, or if you choose <button class="link" id="clearDraft">clear my answers</button>.</p>
+    </div>
+    <div class="nav"><button class="btn" data-go="welcome">Back</button><button class="btn primary" data-go="A">Start the questionnaire</button></div>
+  </section>
+
+  <!-- 2. Section A -->
+  <section class="step" data-step="A" hidden>
+    <h2>Section A. Respondent Background</h2>
+    <p class="hint">Bands are deliberately coarse so that no combination of answers can identify an individual respondent. Every item is optional; choose “Prefer not to say” or leave it blank if you wish.</p>
+    <div id="qA"></div>
+    <div class="nav"><button class="btn" data-go="info">Back</button><button class="btn primary" data-go="B">Next: Section B</button></div>
+  </section>
+
+  <!-- 3. Section B -->
+  <section class="step" data-step="B" hidden>
+    <h2>Section B. Content Relevance of the Six Compatibility Dimensions</h2>
+    <p class="hint">The composite compatibility index is built from the six dimensions below. For each, rate how relevant it is to “land use compatibility” as you understand it professionally. Weights used in the published index are shown in parentheses.<br>
+      Scale: 1 = not relevant · 2 = somewhat relevant · 3 = quite relevant · 4 = highly relevant</p>
+    <div id="qB"></div>
+    <div class="nav"><button class="btn" data-go="A">Back</button><button class="btn primary" data-go="C">Next: Section C</button></div>
+  </section>
+
+  <!-- 4. Section C -->
+  <section class="step" data-step="C" hidden>
+    <h2>Section C. Your Own Scores for Five Use Pairs</h2>
+    <p class="hint">Please complete this section before reading the article or the results summary. For each pair, give the score that you think best reflects how these uses coexist in the neighborhoods you know, on the same 0–4 scale: 0 = incompatible, 2 = neutral, 4 = fully compatible. One decimal place is enough. “Transit-served” means within a transit-oriented development area. If you cannot judge a pair, tick “Cannot judge”.</p>
+    <div id="qC"></div>
+    <div class="callout" id="lockNote">When you continue, the results summary opens and your Section C scores are locked, so that they stay independent of the model scores.</div>
+    <div class="nav"><button class="btn" data-go="B">Back</button><button class="btn primary" id="toResults">Lock my scores and see the results</button></div>
+  </section>
+
+  <!-- 5. Results summary -->
+  <section class="step" data-step="R" hidden>
+    <h2>Results You Are Asked to Appraise</h2>
+    <p class="hint">Read this summary, and the article if you wish, after completing Section C.</p>
+    <ul class="results" id="results"></ul>
+    <div class="card article">
+      <div>
+        <h3>The article</h3>
+        <p>Mansourihanis, O., &amp; Wang, X. (2026). Toward evidence-based zoning: A machine learning framework for land use compatibility assessment. <em>Cities</em>, 179, 107734.</p>
+        <p class="note" id="amNote">Free full text: the accepted manuscript (the authors’ version after peer review, without the journal’s typesetting), shared under CC BY-NC-ND 4.0. The version of record is at the DOI.</p>
+      </div>
+      <div class="article-links">
+        <a class="btn primary" id="amLink" target="_blank" rel="noopener">Download the full text (PDF)</a>
+        <a class="btn" href="https://doi.org/10.1016/j.cities.2026.107734" target="_blank" rel="noopener">Version of record (DOI)</a>
+      </div>
+    </div>
+    <div class="nav"><span></span><button class="btn primary" data-go="D">Next: Section D</button></div>
+  </section>
+
+  <!-- 6. Section D -->
+  <section class="step" data-step="D" hidden>
+    <h2>Section D. Appraisal of Substantive Findings</h2>
+    <p class="hint">Scale: 1 = strongly disagree · 2 = disagree · 3 = neutral · 4 = agree · 5 = strongly agree</p>
+    <div id="qD"></div>
+    <p class="note" id="dNote"></p>
+    <div class="nav"><button class="btn" data-go="R">Back</button><button class="btn primary" data-go="E">Next: Section E</button></div>
+  </section>
+
+  <!-- 7. Section E -->
+  <section class="step" data-step="E" hidden>
+    <h2>Section E. Practical Applicability</h2>
+    <p class="hint">Scale: 1 = strongly disagree · 2 = disagree · 3 = neutral · 4 = agree · 5 = strongly agree</p>
+    <div id="qE"></div>
+    <p class="note" id="eNote"></p>
+    <div class="nav"><button class="btn" data-go="D">Back</button><button class="btn primary" data-go="F">Next: Section F</button></div>
+  </section>
+
+  <!-- 8. Section F -->
+  <section class="step" data-step="F" hidden>
+    <h2>Section F. Novelty and Contribution</h2>
+    <p class="hint">Scale: 1 = strongly disagree · 2 = disagree · 3 = neutral · 4 = agree · 5 = strongly agree</p>
+    <div id="qF"></div>
+    <div class="nav"><button class="btn" data-go="E">Back</button><button class="btn primary" data-go="G">Next: Section G</button></div>
+  </section>
+
+  <!-- 9. Section G and submit -->
+  <section class="step" data-step="G" hidden>
+    <h2>Section G. Open Response</h2>
+    <p class="hint">Please do not name individuals, employers, clients, or specific projects in your answers.</p>
+    <div id="qG"></div>
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input id="hp" tabindex="-1" autocomplete="off"></label></div>
+    <div class="card small" id="review"></div>
+    <p class="note">Submitting the form indicates that you have read the information sheet and agree to take part. Because responses are anonymous, a submitted form cannot be withdrawn.</p>
+    <p class="error" id="submitError" hidden></p>
+    <div class="nav"><button class="btn" data-go="F">Back</button><button class="btn primary" id="submit">Submit my answers</button></div>
+  </section>
+
+  <!-- 10. Thanks -->
+  <section class="step" data-step="done" hidden>
+    <h2>Thank you</h2>
+    <p class="lede">Your answers have been received. Thank you for giving your time and professional judgment.</p>
+    <p>Nothing that identifies you was recorded, and your answers have been cleared from this browser.</p>
+    <div class="choices">
+      <a class="btn primary" id="amLink2" target="_blank" rel="noopener">Download the full text (PDF)</a>
+      <a class="btn" href="https://doi.org/10.1016/j.cities.2026.107734" target="_blank" rel="noopener">Version of record (DOI)</a>
+      <a class="btn" href="/">Omid Mansourihanis · website</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">Texas Tech University · Department of Geosciences · Expert validation questionnaire, instrument version 1.3</footer>
+<script type="module" src="js/survey.js?v=20261219"></script>
+</body>
+</html>
