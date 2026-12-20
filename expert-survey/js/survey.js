@@ -11,7 +11,7 @@ const CONFIG = {
   open: false,
   protocol: '',
   advisor: '',
-  manuscript: '',
+  manuscript: '../assets/papers/Mansourihanis_Wang_2026_Cities_accepted_manuscript.pdf',
 };
 
 const preview = new URLSearchParams(location.search).has('preview');
