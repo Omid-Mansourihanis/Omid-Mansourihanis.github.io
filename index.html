@@ -1314,7 +1314,7 @@
     <section id="explore" class="explore">
       <div class="grid explore-grid">
         <a class="card explore-card" href="#animations">
-          <span class="label">7 video walkthroughs</span>
+          <span class="label">9 video walkthroughs</span>
           <h3>Visualizations and projects &rarr;</h3>
           <p>3D GIS models, airspace and high-rise studies, and map-based explainers of real planning work.</p>
         </a>
@@ -1338,6 +1338,46 @@
         Video walkthroughs of selected projects and spatial analyses, from 3D GIS models to map-based explainers
         of real planning work. The label on each card says how it was made.
       </p>
+
+      <article class="animation" id="los-congestion-video">
+        <div class="animation-media">
+          <video controls preload="metadata" playsinline style="aspect-ratio: 16 / 9"
+                 poster="assets/images/los-congestion-explainer-poster.jpg"
+                 aria-describedby="anim-los-desc">
+            <source src="assets/videos/los-congestion-explainer.mp4" type="video/mp4">
+            Your browser cannot play this video.
+            <a href="assets/videos/los-congestion-explainer.mp4">Download the MP4</a> instead.
+          </video>
+        </div>
+
+        <div class="animation-body">
+          <div class="animation-meta">
+            <span class="tag">Traffic congestion</span>
+            <span class="tag">Interpretable machine learning</span>
+            <span class="tag">4 U.S. cities</span>
+            <span class="tag">2 min 47 s</span>
+          </div>
+          <h3>What predicts urban traffic congestion?</h3>
+          <p id="anim-los-desc">
+            An animated explainer of my study of 131,507 census blocks in Chicago, New York, Houston and Los Angeles.
+            Congestion is graded A to F as Level of Service, from the ratio of actual to free-flow speed in TomTom GPS
+            probe data (2024, Monday 7&ndash;9 AM peak). Each block is described by 46 characteristics in six groups;
+            variables computed from speed itself are removed so the model cannot learn the answer from the question, and
+            tree-ensemble models are tested on held-out blocks and whole held-out neighborhoods.
+          </p>
+          <p class="animation-note">
+            The models predict the right congestion class for about 2 in 3 blocks (R&sup2; = 0.26, modest but honest).
+            Physical structure, the built environment and the street network, carries 52% of the predictive importance,
+            against 17% for land use mix and commute mode, and removing it costs the model the most. The strongest single
+            predictors are crash density (a marker of busy corridors, not a cause), the street length around the block
+            and building height.
+          </p>
+          <p class="animation-link">
+            <a href="https://doi.org/10.17632/4ghf42bs96" target="_blank" rel="noopener">Data &amp; code (Mendeley Data)</a> ·
+            <a href="#publications">Related publication</a>
+          </p>
+        </div>
+      </article>
 
       <article class="animation" id="street-form-toll-video">
         <div class="animation-media">
