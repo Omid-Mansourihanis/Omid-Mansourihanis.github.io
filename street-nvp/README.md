@@ -29,7 +29,7 @@ Nature View Potential (NVP) comes from indoor research by Eva Bianchi and Sarah 
 | File | Contents |
 |---|---|
 | `data/streets.geojson` | 6,595 street segments (OpenStreetMap drive network, primary to living street) with `e`: estimated street NVP, `d`: Sentinel-2 NDVI within 50 m, `i`: income third (0 lower, 1 middle, 2 upper, -1 no value), `k`: 0 arterial, 1 local, `c`: city (0 East Palo Alto, 1 Menlo Park, 2 Palo Alto, 3 Redwood City), `n`: street name |
-| `data/points.json` | measured panoramas: `p` Mapillary id, `w` 1 for winter, `v` street NVP, `nr` near nature, `sky` sky share, `mo` and `yr` capture month and year, `v3` the summer value of the same street from the main sample where there is one |
+| `data/points.json` | 1,045 measured panoramas: `p` Mapillary id, `src` main (the 567 summer segments of the main sample), pair (a winter panorama of a main-sample street), repeat (a second summer panorama of one) or new (a new winter segment), `w` 1 for winter, `v` street NVP, `nr` near nature, `sky` sky share, `mo` and `yr` capture month and year; `v3`, `vw` and `v2` give the main-sample, winter and second-summer values of the same street where they exist |
 | `data/rays.json` | for each panorama, the group of each of the 4,000 rays (digits in the order of `groups`), with each ray's elevation `el` and azimuth `az` in degrees |
 | `data/stats.json` | numbers behind the charts |
 
