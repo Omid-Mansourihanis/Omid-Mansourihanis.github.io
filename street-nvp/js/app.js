@@ -252,6 +252,8 @@ function fillCard(q) {
     ['Open sky', pct(q.sky), 'Share of rays that reach the sky.'],
   ];
   if (q.v3 != null) rows.push(['Same street, other panorama', f3(q.v3), `Summer panorama of this street from ${MONTH[q.mo3 - 1]}, used in the main sample.`]);
+  if (q.vw != null) rows.push(['Same street in winter', f3(q.vw), `Winter panorama of this street from ${MONTH[q.mow - 1]}.`]);
+  if (q.v2 != null) rows.push(['Same street, second summer panorama', f3(q.v2), `From another capture run, ${MONTH[q.mo2 - 1]}.`]);
   $('#c-dl').innerHTML = rows.map(([t, v, p]) => `<div class="row"><dt>${t}</dt><dd>${v}</dd><p>${p}</p></div>`).join('');
   $('#c-link').href = `https://www.mapillary.com/app/?pKey=${encodeURIComponent(q.p)}&focus=photo`;
   state.ray = null; clearCanvas();
