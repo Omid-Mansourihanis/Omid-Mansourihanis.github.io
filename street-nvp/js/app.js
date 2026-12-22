@@ -15,6 +15,7 @@ const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', '
 const RAY_COL = { other: '#d4d4d4', vegetation: '#2e9e4f', water: '#2c7fb8', sky: '#a9cbe8', building: '#7d7f83', vehicle: '#d4d4d4', ground: '#b9ad9f', person: '#d4d4d4' };
 const RAY_KEYS = [['vegetation', ['vegetation']], ['water', ['water']], ['sky', ['sky']], ['buildings', ['building']], ['ground', ['ground']], ['other', ['vehicle', 'person', 'other']]];
 const NS = 'http://www.w3.org/2000/svg';
+const DATA_V = '2026-12-22b';   // raise when data/ changes, so browsers never mix old and new files
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -30,7 +31,7 @@ const byId = new Map();
 main().catch(err => { console.error(err); setStatus('The page could not load its data: ' + err.message, 'warn'); });
 
 async function main() {
-  const [style, s, p, st] = await Promise.all([pickStyle(), getJSON('data/streets.geojson'), getJSON('data/points.json'), getJSON('data/stats.json')]);
+  const [style, s, p, st] = await Promise.all([pickStyle(), getJSON(`data/streets.geojson?v=${DATA_V}`), getJSON(`data/points.json?v=${DATA_V}`), getJSON(`data/stats.json?v=${DATA_V}`)]);
   streets = s; points = p; stats = st;
   for (const q of points) byId.set(q.p, q);
   renderTiles(); renderLegend(); buildFly(); bindControls(); drawCharts(); bindViewer();
@@ -230,7 +231,7 @@ async function selectPoint(q, fly = true) {
   if (fly) map.easeTo({ center: [q.lon, q.lat], zoom: Math.max(map.getZoom(), 15.5), padding: mapPadding(), duration: 900 });
   $('#c-legend').innerHTML = '<li>Loading the rays.</li>';
   try {
-    const R = await (raysPromise ??= getJSON('data/rays.json'));
+    const R = await (raysPromise ??= getJSON(`data/rays.json?v=${DATA_V}`));
     if (state.sel !== q) return;
     if (!GEO) GEO = makeGeo(R);
     const s = R.r[q.p];
