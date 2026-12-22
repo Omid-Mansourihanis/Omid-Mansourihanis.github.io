@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Street Nature View Potential: four cities next to Stanford</title>
+<meta name="description" content="How much nature can you see from the street? Street NVP measured from 4,000 view rays per street-level panorama in East Palo Alto, Menlo Park, Palo Alto and Redwood City, with an estimate for every street segment.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/street-nvp/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143d59'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EOM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+</head>
+<body>
+<div id="map" aria-label="Map of street NVP in East Palo Alto, Menlo Park, Palo Alto and Redwood City"></div>
+
+<aside id="panel">
+  <header>
+    <button id="toggle" class="icon" aria-label="Show or hide the panel" title="Show or hide the panel">&#9776;</button>
+    <div>
+      <h1>Street Nature View Potential</h1>
+      <p class="lede">How much nature can you see from the street? Four cities next to Stanford.</p>
+      <a class="home" href="/">&larr; Omid Mansourihanis</a>
+    </div>
+  </header>
+
+  <div class="body">
+    <p id="status" class="status" role="status">Loading the streets and panoramas.</p>
+
+    <div class="tiles" id="tiles"></div>
+
+    <h3>Map</h3>
+    <div class="ctl">
+      <span class="lab">Color the streets by</span>
+      <div class="seg" id="colorby">
+        <button data-v="estimate" aria-pressed="true">Estimated street NVP</button>
+        <button data-v="income" aria-pressed="false">Income third</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="lab">Measured panoramas</span>
+      <div class="seg" id="season">
+        <button data-v="both" aria-pressed="true">All</button>
+        <button data-v="summer" aria-pressed="false">Summer</button>
+        <button data-v="winter" aria-pressed="false">Winter</button>
+        <button data-v="none" aria-pressed="false">Hide</button>
+      </div>
+    </div>
+    <div class="fly" id="fly"><span>Go to</span></div>
+    <div id="legend" class="legend"></div>
+
+    <section id="card" hidden>
+      <div class="card-head">
+        <div>
+          <p class="kicker" id="c-kicker"></p>
+          <h2 id="c-title"></h2>
+          <p class="meta" id="c-meta"></p>
+        </div>
+        <button id="c-close" class="icon" aria-label="Close" title="Close">&times;</button>
+      </div>
+      <div class="viewer">
+        <canvas id="rays" aria-label="The 4,000 view rays of this panorama, coloured by what each ray reaches"></canvas>
+        <div class="seg mode" id="mode">
+          <button data-v="sphere" aria-pressed="true">Sphere</button>
+          <button data-v="flat" aria-pressed="false">Flat</button>
+        </div>
+        <p class="hint" id="c-hint">Drag to turn the sphere. Each dot is one ray from the camera.</p>
+      </div>
+      <ul class="raylegend" id="c-legend"></ul>
+      <dl class="indices" id="c-dl"></dl>
+      <p class="meta"><a id="c-link" target="_blank" rel="noopener">Open this panorama on Mapillary &#8599;</a></p>
+    </section>
+
+    <h3>What street NVP is</h3>
+    <p>Nature View Potential (NVP) comes from indoor research by Eva Bianchi and Sarah Billington at Stanford: rays are cast from a person's eyes, and NVP is the share that reach nature (<a href="https://news.stanford.edu/stories/2025/11/indoor-nature-greenery-well-being-stress-research" target="_blank" rel="noopener">Stanford Report</a>). Street NVP applies the same idea outdoors. From each 360&deg; street-level panorama, 4,000 rays go out evenly in all directions. A segmentation model labels what each ray reaches, and street NVP is the share of rays that reach vegetation or water. Rays more than 50&deg; below the horizon are left out, because they mostly hit the camera rig and the road under it.</p>
+    <p>The dots on the map are measured panoramas. The street lines are an estimate for every segment from Sentinel-2 satellite greenness and street class, fitted on the 567 measured summer segments. It is a map of likely values, not a measurement.</p>
+
+    <h3>Findings</h3>
+    <figure class="chart" id="ch-summer"></figure>
+    <figure class="chart" id="ch-winter"></figure>
+    <figure class="chart" id="ch-pairs"></figure>
+
+    <h3>How it was done</h3>
+    <ul class="list">
+      <li><b>Panoramas:</b> 360&deg; images from Mapillary within 12 m of a street segment's midpoint, levelled with each camera's computed rotation. Summer is May to October, winter December to March.</li>
+      <li><b>Sample:</b> up to 100 segments in each of 6 groups (3 income thirds &times; arterial or local street), at least 150 m apart. Winter panoramas add 220 new segments, 101 of them in East Palo Alto, where almost all panoramas were taken in winter. The headline medians are weighted so that each street class counts in proportion to the segments it stands for.</li>
+      <li><b>Labels and distance:</b> SegFormer-B5 trained on ADE20K labels what each ray reaches; Depth Anything V2 gives an uncalibrated distance, used only for "near nature" within 30 m.</li>
+      <li><b>Income thirds:</b> census tracts of the four cities split into thirds by median household income (ACS 2019 to 2023, table B19013). The lower third is tracts up to $139,295, so the groups are relative to this affluent region.</li>
+      <li><b>Estimate:</b> a linear model of street NVP on NDVI within 20 m and 50 m, the share of pixels above 0.3 within 50 m, and street class (R&sup2; 0.74). Leaving one city out of the fit, the mean error is 0.05 to 0.07.</li>
+    </ul>
+
+    <h3>Read with care</h3>
+    <ul class="list">
+      <li>Preliminary results, not peer reviewed.</li>
+      <li>Panoramas come from volunteers, taken between 2019 and 2026 with different cameras and rigs.</li>
+      <li>Once satellite greenness around the street is taken into account, no clear income difference remains: street NVP here follows that greenness.</li>
+      <li>In simulated conference rooms, about 20% nature view gave the strongest restorative response. The grey band (0.15 to 0.25) marks that level for reference only; nothing here shows that the indoor result applies to streets.</li>
+    </ul>
+
+    <h3>Data and credits</h3>
+    <p class="meta">Download: <a href="data/streets.geojson">streets with estimates (GeoJSON)</a> &middot; <a href="data/points.json">measured panoramas (JSON)</a> &middot; <a href="data/stats.json">chart data (JSON)</a>.</p>
+    <p class="meta">Panoramas: Mapillary contributors, CC BY-SA 4.0 (linked, not copied). Streets: &copy; OpenStreetMap contributors, ODbL. Income: U.S. Census Bureau, American Community Survey. Greenness: contains modified Copernicus Sentinel data 2024, through Microsoft Planetary Computer. Models: SegFormer (NVIDIA) and Depth Anything V2. Map: MapLibre and OpenFreeMap.</p>
+    <p class="meta">Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University. Related: <a href="../manhattan-forward-view/">Manhattan Forward View</a> &middot; <a href="../streetlevel-check/">What building footprints miss</a>.</p>
+  </div>
+</aside>
+
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
