@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Window Nature View Potential: subsidized and senior housing next to Stanford</title>
+<meta name="description" content="How much nature can residents see from their windows? Window NVP from 2,000 view rays per window point over a LiDAR surface, for subsidized and senior housing in East Palo Alto, Menlo Park, Palo Alto and Redwood City, compared floor by floor with nearby buildings.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/window-nvp/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143d59'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EOM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css?v=2026-12-22a">
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+</head>
+<body>
+<div id="map" aria-label="3D map of window NVP on the walls of subsidized, senior and comparison buildings"></div>
+
+<aside id="panel">
+  <header>
+    <button id="toggle" class="icon" aria-label="Show or hide the panel" title="Show or hide the panel">&#9776;</button>
+    <div>
+      <h1>Window Nature View Potential</h1>
+      <p class="lede">How much nature can residents see from their windows? Subsidized and senior housing in four cities next to Stanford, compared floor by floor with nearby buildings.</p>
+      <a class="home" href="/">&larr; Omid Mansourihanis</a> <span class="sep">&middot;</span> <a class="home" href="../street-nvp/">Street NVP</a>
+    </div>
+  </header>
+
+  <div class="body">
+    <p id="status" class="status" role="status">Loading the buildings and windows.</p>
+
+    <div class="tiles" id="tiles"></div>
+
+    <h3>Map</h3>
+    <div class="ctl">
+      <span class="lab">Color the walls by</span>
+      <div class="seg" id="meas">
+        <button data-v="nvp" aria-pressed="true">Window NVP</button>
+        <button data-v="can" aria-pressed="false">Trees and water only</button>
+        <button data-v="fru" aria-pressed="false">Window frustum</button>
+        <button data-v="sky" aria-pressed="false">Sky</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="lab">Buildings</span>
+      <div class="seg" id="group">
+        <button data-v="all" aria-pressed="true">All</button>
+        <button data-v="t" aria-pressed="false">Subsidized and senior</button>
+        <button data-v="c" aria-pressed="false">Comparison</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="lab">Floors</span>
+      <div class="seg" id="floor">
+        <button data-v="all" aria-pressed="true">All</button>
+        <button data-v="1" aria-pressed="false">1</button>
+        <button data-v="2" aria-pressed="false">2</button>
+        <button data-v="3" aria-pressed="false">3</button>
+        <button data-v="4" aria-pressed="false">4 and up</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span class="lab">View</span>
+      <div class="seg" id="tilt">
+        <button data-v="3d" aria-pressed="true">3D</button>
+        <button data-v="top" aria-pressed="false">From above</button>
+      </div>
+    </div>
+    <div class="fly" id="fly"><span>Go to</span></div>
+    <div id="legend" class="legend"></div>
+
+    <section id="card" hidden>
+      <div class="card-head">
+        <div>
+          <p class="kicker" id="c-kicker"></p>
+          <h2 id="c-title"></h2>
+          <p class="meta" id="c-meta"></p>
+        </div>
+        <button id="c-close" class="icon" aria-label="Close" title="Close">&times;</button>
+      </div>
+      <figure class="chart mini" id="c-floors"></figure>
+      <div class="ctl">
+        <span class="lab">Floor</span>
+        <div class="seg" id="c-floorsel"></div>
+      </div>
+      <div class="viewer" id="c-viewer">
+        <canvas id="view" aria-label="The view rays of one window on this floor, coloured by what each ray reaches"></canvas>
+        <div class="seg mode" id="mode">
+          <button data-v="flat" aria-pressed="true">Window</button>
+          <button data-v="sphere" aria-pressed="false">Sphere</button>
+        </div>
+        <p class="hint" id="c-hint"></p>
+      </div>
+      <ul class="raylegend" id="c-legend"></ul>
+      <p class="hint" id="c-vnote"></p>
+      <dl class="indices" id="c-dl"></dl>
+      <p class="meta" id="c-win"></p>
+      <div class="matched" id="c-match"></div>
+    </section>
+
+    <h3>What window NVP is</h3>
+    <p>Nature View Potential (NVP) comes from indoor research by Eva Bianchi and Sarah Billington at Stanford: rays are cast from a person's eyes, and NVP is the share that reach nature (<a href="https://news.stanford.edu/stories/2025/11/indoor-nature-greenery-well-being-stress-research" target="_blank" rel="noopener">Stanford Report</a>). Window NVP applies the same idea to the outside of buildings. Points sit 0.5 m outside every wall, every 4 m along it and 1.5 m above each floor. From each point, 2,000 rays go out evenly over the half-sphere that faces away from the wall, from 60&deg; below the horizon to straight up, and travel over a 2 m surface built from airborne LiDAR. Window NVP is the share of rays that first meet vegetation or water. Sky is counted separately.</p>
+    <p>Where the windows actually are is not known, so every wall counts. Window NVP is the view that a window at that spot would have, not the view from a particular home.</p>
+
+    <h3>Findings</h3>
+    <p data-fill="summary"></p>
+    <figure class="chart" id="ch-floor"></figure>
+    <figure class="chart" id="ch-models"></figure>
+    <figure class="chart" id="ch-pairs"></figure>
+
+    <h3>Checks</h3>
+    <figure class="chart" id="ch-street"></figure>
+    <div id="checks"></div>
+    <details class="gallery" id="gallery">
+      <summary>Ten buildings checked by eye</summary>
+      <p class="sub">Five subsidized or senior buildings and five comparison buildings, picked at random. Left: the LiDAR surface around the building (dark green trees and shrubs, light green lawns, grey roofs, light grey paving) with its window points. Right: the rays of one window, by what they reach. Click a picture to enlarge it.</p>
+      <div class="thumbs" id="thumbs"></div>
+    </details>
+
+    <h3>How it was done</h3>
+    <ul class="list" id="how">
+      <li><b>Housing:</b> HUD's Low-Income Housing Tax Credit (LIHTC) database, HUD multifamily assisted properties and HUD Section 202 properties for elderly residents. Records within 40 m of each other count as one property. <span data-fill="housing"></span></li>
+      <li><b>Buildings:</b> OpenStreetMap footprints within 60 m of each property point (at least 250 m&sup2;, or else the nearest building). Height is the 95th percentile of height above ground inside the footprint, and floors are height divided by 3 m, rounded.</li>
+      <li><b>Comparison buildings:</b> three for each subsidized building, picked at random with a fixed seed among residential buildings in the same city, with at most one floor more or less, within 1.5 km, at least 60 m from any listed property and not used for another subsidized building, with a footprint between half and twice as large where possible.</li>
+      <li><b>LiDAR:</b> USGS 3DEP point clouds read from their public copy on AWS: Santa Clara County, flown in April 2020, and California Gaps, flown from September to December 2023 (most of Redwood City). <span data-fill="lidar"></span> The Santa Clara survey classifies vegetation, buildings and water; the 2023 survey classifies only ground and water, so there buildings come from the footprints and vegetation from the share of multiple returns and Sentinel-2 greenness. Lawns and other low plants come from 10 m Sentinel-2 NDVI above 0.3 (summer 2023).</li>
+      <li><b>Tree crowns:</b> rays can pass under a crown to the ground or roof below it. Where the LiDAR shows no crown base, vegetation 4 m or taller gets an assumed base at a fixed share of its height, taken from the crowns whose base is visible. <span data-fill="crowns"></span></li>
+      <li><b>Comparison:</b> medians by floor with 95% intervals from resampling census tracts; a regression of window NVP on the group with city and floor held fixed and errors clustered by tract; and each subsidized floor against the mean of its own comparison buildings on the same floor, with an interval from resampling properties.</li>
+    </ul>
+
+    <h3>Read with care</h3>
+    <ul class="list">
+      <li>Preliminary results, not peer reviewed.</li>
+      <li>Window positions are unknown: a blank wall counts the same as a glass one, and the same floor height (3 m) is assumed everywhere.</li>
+      <li>The surface has one height per 2 m cell. Rays can pass under tree crowns but not under eaves, balconies or carports, and they do not see through leaves, so a bare winter tree counts as a full crown.</li>
+      <li data-fill="levels"></li>
+      <li>The comparison buildings were matched on city, floors, distance and footprint, not on age, tenure or the trees of each block. A difference describes these buildings; it does not show a cause.</li>
+      <li>In simulated conference rooms, about 20% nature view gave the strongest restorative response. Nothing here shows that the indoor result applies to window NVP measured from outside.</li>
+      <li data-fill="version"></li>
+    </ul>
+
+    <h3>Data and credits</h3>
+    <p class="meta">Download: <a href="data/window_nvp_floors.csv">building floors (CSV)</a> &middot; <a href="data/buildings.json">buildings (JSON)</a> &middot; <a href="data/walls.json">window positions (JSON)</a> &middot; <a href="data/views.json">window views (JSON)</a> &middot; <a href="data/footprints.json">footprints (GeoJSON)</a> &middot; <a href="data/stats.json">chart data (JSON)</a>. Code: <a href="notebook/StreetNVP_06_window_nvp.ipynb">the notebook</a> (<a href="https://colab.research.google.com/github/Omid-Mansourihanis/Omid-Mansourihanis.github.io/blob/main/window-nvp/notebook/StreetNVP_06_window_nvp.ipynb" target="_blank" rel="noopener">open in Colab</a>). Building ids on this page are page numbers; property names and addresses are left out on purpose.</p>
+    <p class="meta">Buildings: &copy; OpenStreetMap contributors, ODbL. LiDAR: USGS 3D Elevation Program, public domain. Housing: U.S. Department of Housing and Urban Development (LIHTC database, Multifamily Assisted Properties, Section 202 Properties). Greenness: contains modified Copernicus Sentinel data 2023, through Microsoft Planetary Computer. Tracts: U.S. Census Bureau. Street check: Mapillary panoramas, CC BY-SA 4.0. Map: MapLibre and OpenFreeMap.</p>
+    <p class="meta">Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University. Related: <a href="../street-nvp/">Street NVP</a> &middot; <a href="../manhattan-forward-view/">Manhattan Forward View</a>.</p>
+  </div>
+</aside>
+
+<div id="tip" role="tooltip" hidden></div>
+<div id="lightbox" hidden><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure><button class="icon" id="lb-close" aria-label="Close" title="Close">&times;</button></div>
+<script type="module" src="js/app.js?v=2026-12-22a"></script>
+</body>
+</html>
