@@ -356,7 +356,7 @@ function fillCard(b) {
     ? `<span>Compared with</span>${b.m.map(btn).join('')}`
     : `<span>Comparison for</span>${btn(t.id)}<span>with</span>${t.m.filter(id => id !== b.id).map(btn).join('')}`;
   $('#c-match').onclick = e => { const x = e.target.closest('button'); if (x) selectBuilding(byId.get(+x.dataset.id), { fly: true }); };
-  $('#card').scrollIntoView({ block: 'nearest', behavior: REDUCE ? 'auto' : 'smooth' });
+  $('#card').scrollIntoView({ block: 'start', behavior: REDUCE ? 'auto' : 'smooth' });
 }
 
 function fillIndices(b) {
