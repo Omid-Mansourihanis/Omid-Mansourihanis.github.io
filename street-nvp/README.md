@@ -44,7 +44,7 @@ Nature View Potential (NVP) comes from indoor research by Eva Bianchi and Sarah 
 
 ## Credits and licences
 
-- Panoramas: Mapillary contributors, CC BY-SA 4.0. Images are linked, not copied.
+- Panoramas: Mapillary contributors, CC BY-SA 4.0. `photos/` holds small levelled copies (640 x 320, north in the middle), shared under the same licence.
 - Streets: © OpenStreetMap contributors, ODbL 1.0. `data/streets.geojson` is derived from OpenStreetMap and is available under the ODbL.
 - Income and tract boundaries: U.S. Census Bureau.
 - Greenness: contains modified Copernicus Sentinel data 2024, accessed through Microsoft Planetary Computer.

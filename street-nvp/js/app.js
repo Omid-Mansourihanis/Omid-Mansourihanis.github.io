@@ -15,7 +15,7 @@ const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', '
 const RAY_COL = { other: '#d4d4d4', vegetation: '#2e9e4f', water: '#2c7fb8', sky: '#a9cbe8', building: '#7d7f83', vehicle: '#d4d4d4', ground: '#b9ad9f', person: '#d4d4d4' };
 const RAY_KEYS = [['vegetation', ['vegetation']], ['water', ['water']], ['sky', ['sky']], ['buildings', ['building']], ['ground', ['ground']], ['other', ['vehicle', 'person', 'other']]];
 const NS = 'http://www.w3.org/2000/svg';
-const DATA_V = '2026-12-22b';   // raise when data/ changes, so browsers never mix old and new files
+const DATA_V = '2026-12-22c';   // raise when data/ changes, so browsers never mix old and new files
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -208,7 +208,7 @@ function bindControls() {
   });
   seg('#colorby', 'color', () => { renderLegend(); if (map?.getLayer('streets')) map.setPaintProperty('streets', 'line-color', streetColor()); });
   seg('#season', 'season', () => { if (map?.getLayer('points')) applySeason(); });
-  seg('#mode', 'mode', () => { $('#c-hint').textContent = state.mode === 'sphere' ? 'Drag to turn the sphere. Each dot is one ray from the camera.' : 'Each dot is one ray: across, the direction from north; up and down, the angle above or below the horizon.'; startViewer(); });
+  seg('#mode', 'mode', () => { $('#c-hint').textContent = state.mode === 'sphere' ? 'Drag to turn the sphere. Each dot is one ray from the camera.' : 'Each dot is one ray, drawn on the photo where there is one: across, the direction from north; up and down, the angle above or below the horizon.'; startViewer(); });
   $('#toggle').addEventListener('click', () => document.body.classList.toggle('collapsed'));
   $('#c-close').addEventListener('click', () => {
     $('#card').hidden = true; state.sel = null; cancelAnimationFrame(raf);
@@ -257,6 +257,11 @@ function fillCard(q) {
   if (q.v2 != null) rows.push(['Same street, second summer panorama', f3(q.v2), `From another capture run, ${MONTH[q.mo2 - 1]}.`]);
   $('#c-dl').innerHTML = rows.map(([t, v, p]) => `<div class="row"><dt>${t}</dt><dd>${v}</dd><p>${p}</p></div>`).join('');
   $('#c-link').href = `https://www.mapillary.com/app/?pKey=${encodeURIComponent(q.p)}&focus=photo`;
+  const img = $('#c-img'), fig = $('#c-photo');
+  fig.hidden = true; state.photo = null;
+  img.onload = () => { if (state.sel !== q) return; fig.hidden = false; state.photo = img; drawViewer(); };
+  img.onerror = () => { fig.hidden = true; state.photo = null; };
+  img.src = `photos/${encodeURIComponent(q.p)}.jpg?v=${DATA_V}`;
   state.ray = null; clearCanvas();
   $('#card').scrollIntoView({ block: 'nearest', behavior: REDUCE ? 'auto' : 'smooth' });
 }
@@ -350,15 +355,19 @@ function drawFlat({ ctx, w, h }) {
   const m = { l: 30, r: 8, t: 12, b: 24 }, W = w - m.l - m.r, H = h - m.t - m.b;
   const X = a => m.l + (((a + 180) % 360) / 360) * W, Y = e => m.t + (90 - e) / 180 * H;
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#f4f4f4'; ctx.fillRect(m.l, Y(rig), W, Y(-90) - Y(rig));
+  const photo = state.photo && state.photo.complete && state.photo.naturalWidth ? state.photo : null;
+  if (photo) { ctx.drawImage(photo, m.l, Y(90), W, Y(-90) - Y(90)); ctx.fillStyle = 'rgba(255,255,255,0.55)'; }
+  else ctx.fillStyle = '#f4f4f4';
+  ctx.fillRect(m.l, Y(rig), W, Y(-90) - Y(rig));
   ctx.strokeStyle = '#cfd3d8'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(m.l, Y(0)); ctx.lineTo(m.l + W, Y(0)); ctx.stroke();
   ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(m.l, Y(rig)); ctx.lineTo(m.l + W, Y(rig)); ctx.stroke(); ctx.setLineDash([]);
   for (let i = 0; i < g.length; i++) {
     const out = el[i] < rig;
-    ctx.globalAlpha = out ? 0.45 : 1;
+    if (photo && out) continue;
+    ctx.globalAlpha = out ? 0.45 : (photo ? 0.7 : 1);
     ctx.fillStyle = out ? '#dcdcdc' : RAY_COL[groups[g[i]]];
-    ctx.beginPath(); ctx.arc(X(az[i]), Y(el[i]), 1.7, 0, 6.2832); ctx.fill();
+    ctx.beginPath(); ctx.arc(X(az[i]), Y(el[i]), photo ? 1.25 : 1.7, 0, 6.2832); ctx.fill();
   }
   ctx.globalAlpha = 1; ctx.fillStyle = '#5b6370';
   ctx.font = '11px Calibri, Carlito, "Segoe UI", Arial, sans-serif'; ctx.textBaseline = 'middle';
