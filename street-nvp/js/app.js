@@ -24,7 +24,7 @@ const f3 = x => (x == null || Number.isNaN(x)) ? 'n/a' : Number(x).toFixed(3);
 const pct = x => (x == null || Number.isNaN(x)) ? 'n/a' : Math.round(x * 100) + '%';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-const state = { color: 'estimate', season: 'both', sel: null, mode: 'sphere', ray: null, yaw: -0.7, pitch: 0.42, spin: !REDUCE, basemap: true };
+const state = { color: 'estimate', season: 'both', sel: null, mode: 'sphere', ray: null, photo: null, photoPix: null, yaw: -0.7, pitch: 0.32, spin: !REDUCE, basemap: true };
 let map, stats, streets, points = [], GEO = null, raysPromise = null, raf = 0;
 const byId = new Map();
 
@@ -208,7 +208,7 @@ function bindControls() {
   });
   seg('#colorby', 'color', () => { renderLegend(); if (map?.getLayer('streets')) map.setPaintProperty('streets', 'line-color', streetColor()); });
   seg('#season', 'season', () => { if (map?.getLayer('points')) applySeason(); });
-  seg('#mode', 'mode', () => { $('#c-hint').textContent = state.mode === 'sphere' ? 'Drag to turn the sphere. Each dot is one ray from the camera.' : 'Each dot is one ray, drawn on the photo where there is one: across, the direction from north; up and down, the angle above or below the horizon.'; startViewer(); });
+  seg('#mode', 'mode', () => { setHint(); startViewer(); });
   $('#toggle').addEventListener('click', () => document.body.classList.toggle('collapsed'));
   $('#c-close').addEventListener('click', () => {
     $('#card').hidden = true; state.sel = null; cancelAnimationFrame(raf);
@@ -258,9 +258,9 @@ function fillCard(q) {
   $('#c-dl').innerHTML = rows.map(([t, v, p]) => `<div class="row"><dt>${t}</dt><dd>${v}</dd><p>${p}</p></div>`).join('');
   $('#c-link').href = `https://www.mapillary.com/app/?pKey=${encodeURIComponent(q.p)}&focus=photo`;
   const img = $('#c-img'), fig = $('#c-photo');
-  fig.hidden = true; state.photo = null;
-  img.onload = () => { if (state.sel !== q) return; fig.hidden = false; state.photo = img; drawViewer(); };
-  img.onerror = () => { fig.hidden = true; state.photo = null; };
+  fig.hidden = true; state.photo = null; state.photoPix = null; setHint();
+  img.onload = () => { if (state.sel !== q) return; fig.hidden = false; state.photo = img; state.photoPix = pixelsOf(img); setHint(); drawViewer(); };
+  img.onerror = () => { fig.hidden = true; state.photo = null; state.photoPix = null; setHint(); };
   img.src = `photos/${encodeURIComponent(q.p)}.jpg?v=${DATA_V}`;
   state.ray = null; clearCanvas();
   $('#card').scrollIntoView({ block: 'nearest', behavior: REDUCE ? 'auto' : 'smooth' });
@@ -310,44 +310,119 @@ function startViewer() {
 
 function drawViewer() { if (!state.ray || !GEO) return; const c = canvasCtx(); state.mode === 'sphere' ? drawSphere(c) : drawFlat(c); }
 
-function drawSphere({ ctx, w, h }) {
-  const { x, y, z, el } = GEO, { g, groups, rig } = state.ray;
-  const R = Math.min(w, h) * 0.44, cx = w / 2, cy = h / 2 + 6;
+function sphereProj(cx, cy, R) {
   const cyw = Math.cos(state.yaw), syw = Math.sin(state.yaw), cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
-  const proj = (X, Y, Z) => { const x1 = X * cyw - Y * syw, y1 = X * syw + Y * cyw; return [cx + x1 * R, cy - (y1 * sp + Z * cp) * R, y1 * cp - Z * sp]; };
+  // world (east, north, up) -> screen x, screen y, depth (negative = facing the viewer)
+  return (X, Y, Z) => { const x1 = X * cyw - Y * syw, y1 = X * syw + Y * cyw; return [cx + x1 * R, cy - (y1 * sp + Z * cp) * R, y1 * cp - Z * sp]; };
+}
+
+function sphereRing(ctx, proj, elev, front, dash, colors = ['#8a929d', '#d3d7dc']) {
+  const e = elev * Math.PI / 180; let prev = null;
+  ctx.setLineDash(dash ? [3, 3] : []); ctx.lineWidth = 1; ctx.strokeStyle = front ? colors[0] : colors[1];
+  ctx.beginPath();
+  for (let a = 0; a <= 360; a += 3) {
+    const r = a * Math.PI / 180, p = proj(Math.cos(e) * Math.sin(r), Math.cos(e) * Math.cos(r), Math.sin(e));
+    const ok = (p[2] < 0) === front;
+    if (ok && prev) ctx.lineTo(p[0], p[1]); else if (ok) ctx.moveTo(p[0], p[1]);
+    prev = ok ? p : null;
+  }
+  ctx.stroke(); ctx.setLineDash([]);
+}
+
+function compassLetters(ctx, proj) {
+  ctx.font = '600 11px Calibri, Carlito, "Segoe UI", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const [lab, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) {
+    const r = a * Math.PI / 180, p = proj(Math.sin(r) * 1.13, Math.cos(r) * 1.13, 0);
+    ctx.fillStyle = p[2] < 0 ? '#5b6370' : '#c2c7cd'; ctx.fillText(lab, p[0], p[1]);
+  }
+}
+
+function drawSphere({ ctx, w, h }) {
   ctx.clearRect(0, 0, w, h);
+  const two = !!state.photoPix;
+  if (!two) { raySphere(ctx, w / 2, h / 2 + 6, Math.min(w, h) * 0.44, 2.1); return; }
+  const R = Math.min(w / 4 - 9, h * 0.42), cy = h / 2 - 6, cl = w / 4 + 3, cr = 3 * w / 4 - 3;
+  raySphere(ctx, cl, cy, R, 1.5);
+  photoSphere(ctx, cr, cy, R);
+  ctx.font = '12px Calibri, Carlito, "Segoe UI", Arial, sans-serif'; ctx.fillStyle = '#5b6370'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText('4,000 rays', cl, h - 8); ctx.fillText('photo', cr, h - 8);
+}
+
+function raySphere(ctx, cx, cy, R, dot) {
+  const { x, y, z, el } = GEO, { g, groups, rig } = state.ray, proj = sphereProj(cx, cy, R);
   ctx.beginPath(); ctx.arc(cx, cy, R + 3, 0, Math.PI * 2); ctx.fillStyle = '#f6f7f8'; ctx.fill();
-  const ring = (elev, front, dash) => {
-    const e = elev * Math.PI / 180; let prev = null;
-    ctx.setLineDash(dash ? [3, 3] : []); ctx.lineWidth = 1; ctx.strokeStyle = front ? '#8a929d' : '#d3d7dc';
-    ctx.beginPath();
-    for (let a = 0; a <= 360; a += 3) {
-      const r = a * Math.PI / 180, p = proj(Math.cos(e) * Math.sin(r), Math.cos(e) * Math.cos(r), Math.sin(e));
-      const ok = (p[2] < 0) === front;
-      if (ok && prev) ctx.lineTo(p[0], p[1]); else if (ok) ctx.moveTo(p[0], p[1]);
-      prev = ok ? p : null;
-    }
-    ctx.stroke(); ctx.setLineDash([]);
-  };
   for (const front of [false, true]) {
-    if (front) { ring(0, true, false); ring(rig, true, true); }
-    else { ring(0, false, false); ring(rig, false, true); }
+    sphereRing(ctx, proj, 0, front, false); sphereRing(ctx, proj, rig, front, true);
     for (let i = 0; i < g.length; i++) {
       const p = proj(x[i], y[i], z[i]);
       if ((p[2] < 0) !== front) continue;
       const out = el[i] < rig;
       ctx.globalAlpha = front ? (out ? 0.35 : 1) : 0.14;
       ctx.fillStyle = out ? '#dedede' : RAY_COL[groups[g[i]]];
-      ctx.beginPath(); ctx.arc(p[0], p[1], front ? 2.1 : 1.5, 0, 6.2832); ctx.fill();
+      ctx.beginPath(); ctx.arc(p[0], p[1], front ? dot : dot * 0.7, 0, 6.2832); ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
-  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(cx, cy, 3, 0, 6.2832); ctx.fill();
-  ctx.font = '600 11px Calibri, Carlito, "Segoe UI", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (const [lab, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) {
-    const r = a * Math.PI / 180, p = proj(Math.sin(r) * 1.12, Math.cos(r) * 1.12, 0);
-    ctx.fillStyle = p[2] < 0 ? '#5b6370' : '#c2c7cd'; ctx.fillText(lab, p[0], p[1]);
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(cx, cy, 2.6, 0, 6.2832); ctx.fill();
+  compassLetters(ctx, proj);
+}
+
+// The photo on a sphere: every screen pixel of the disc is turned back into a world direction (the exact inverse of
+// sphereProj) and coloured from the levelled panorama, so a dot on the ray sphere and the same spot on the photo
+// sphere always show the same direction.
+let DISC = null;
+function makeDisc(Rd) {
+  const side = 2 * Rd + 1, idx = [], gx = [], gu = [], gd = [];
+  for (let j = 0; j < side; j++) for (let i = 0; i < side; i++) {
+    const a = (i - Rd) / Rd, b = (Rd - j) / Rd, r2 = a * a + b * b;
+    if (r2 > 1) continue;
+    idx.push(j * side + i); gx.push(a); gu.push(b); gd.push(-Math.sqrt(1 - r2));
   }
+  return { Rd, side, n: idx.length, idx: Int32Array.from(idx), gx: Float32Array.from(gx), gu: Float32Array.from(gu), gd: Float32Array.from(gd), img: null };
+}
+
+function photoSphere(ctx, cx, cy, R) {
+  const dpr = ctx.getTransform().a || 1, Rd = Math.max(8, Math.round(R * dpr));
+  if (!DISC || DISC.Rd !== Rd) DISC = makeDisc(Rd);
+  if (!DISC.img) DISC.img = ctx.createImageData(DISC.side, DISC.side);
+  const out = DISC.img.data, { d: src, w: pw, h: ph } = state.photoPix;
+  const cyw = Math.cos(state.yaw), syw = Math.sin(state.yaw), cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+  const rigZ = Math.sin((state.ray?.rig ?? -50) * Math.PI / 180);
+  out.fill(0);
+  for (let k = 0; k < DISC.n; k++) {
+    const x1 = DISC.gx[k], up = DISC.gu[k], dp = DISC.gd[k];
+    const y1 = sp * up + cp * dp, Z = cp * up - sp * dp;            // undo the tilt
+    const X = x1 * cyw + y1 * syw, Y = y1 * cyw - x1 * syw;          // undo the turn
+    const az = Math.atan2(X, Y), el = Math.asin(Z > 1 ? 1 : Z < -1 ? -1 : Z);
+    let u = ((az / Math.PI + 1) * 0.5 * pw) | 0; if (u >= pw) u = pw - 1;
+    let v = ((0.5 - el / Math.PI) * ph) | 0; if (v >= ph) v = ph - 1; else if (v < 0) v = 0;
+    const si = (v * pw + u) * 4, o = DISC.idx[k] * 4, sh = 0.72 - 0.28 * dp;   // a little darker towards the rim
+    if (Z < rigZ) {                                                   // left out of street NVP: faded, as on the ray sphere
+      out[o] = 255 - (255 - src[si] * sh) * 0.45; out[o + 1] = 255 - (255 - src[si + 1] * sh) * 0.45; out[o + 2] = 255 - (255 - src[si + 2] * sh) * 0.45;
+    } else { out[o] = src[si] * sh; out[o + 1] = src[si + 1] * sh; out[o + 2] = src[si + 2] * sh; }
+    out[o + 3] = 255;
+  }
+  ctx.putImageData(DISC.img, Math.round(cx * dpr) - Rd, Math.round(cy * dpr) - Rd);
+  const proj = sphereProj(cx, cy, R);
+  sphereRing(ctx, proj, 0, true, false, ['rgba(255,255,255,0.75)', '']);
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.strokeStyle = '#cfd3d8'; ctx.lineWidth = 1; ctx.stroke();
+  compassLetters(ctx, proj);
+}
+
+function pixelsOf(img) {
+  try {
+    const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
+    return { d: x.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height };
+  } catch (e) { console.warn('photo pixels not readable', e); return null; }
+}
+
+function setHint() {
+  const two = state.mode === 'sphere' && state.photoPix;
+  $('#c-hint').textContent = state.mode === 'flat'
+    ? 'Each dot is one ray, drawn on the photo where there is one: across, the direction from north; up and down, the angle above or below the horizon.'
+    : two ? 'Drag to turn both spheres together. Left: each dot is one ray from the camera, coloured by what it reaches. Right: the photo on the same sphere, so each spot shows what that ray reaches.'
+      : 'Drag to turn the sphere. Each dot is one ray from the camera.';
 }
 
 function drawFlat({ ctx, w, h }) {
