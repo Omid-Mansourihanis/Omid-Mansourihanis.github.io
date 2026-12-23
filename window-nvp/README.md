@@ -44,7 +44,7 @@ Nature View Potential (NVP) comes from indoor research by Eva Bianchi and Sarah 
 - **Regression** (city and floor held fixed, errors clustered by census tract, 44 tracts): -0.041 (95% interval -0.074 to -0.008); with footprint area and height also held fixed -0.032 (-0.065 to +0.002); with only the pairs within one floor -0.035 (-0.068 to -0.003).
 - **Paired:** each subsidized floor minus the mean of its comparison buildings on the same floor, median -0.023 (95% interval -0.057 to +0.010, resampling properties; 415 floors).
 - **By floor** (difference in medians, resampling tracts): floor 1 -0.046 (-0.083 to -0.019); floor 2 -0.034 (-0.078 to +0.005); floor 3 -0.025 (-0.098 to +0.064); floor 4+ -0.059 (-0.115 to +0.044); all floors -0.042 (-0.076 to -0.006).
-- **Street check:** at 150 Street NVP panoramas, LiDAR street NVP against photo street NVP: version 1 Spearman 0.68, median 0.70; observed crown bases only Spearman 0.68, median 0.67; version 2 Spearman 0.76, median 0.47 (photos: median 0.24).
+- **Street check:** at 150 Street NVP panoramas, LiDAR street NVP against photo street NVP (vegetation only since 23 December 2026): version 1 Spearman 0.68, median 0.70; observed crown bases only Spearman 0.67, median 0.67; version 2 Spearman 0.76, median 0.47 (photos: median 0.24).
 
 ## Building heights
 
