@@ -4,7 +4,7 @@ import * as M from './block-model.js';
 import { SKY, TREE, LAWN, BUILDING, GROUND, shares } from './rays.js';
 import { SCEN, NATURE, picto, trade, effects, floors, f0, isSlim } from './charts.js';
 
-const V = '2026-12-23a';                                                  // raise when data/ changes
+const V = '2026-12-23b';                                                  // raise when data/ changes
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const int = x => Math.round(x).toLocaleString('en-US');
 const EYE = { [SKY]: '#a9cfee', [TREE]: '#1f8a43', [LAWN]: '#8cc46c', [BUILDING]: '#8d8f94', [GROUND]: '#c4b7a3' };
@@ -69,10 +69,11 @@ async function startBlock() {
     const { createBlock } = await import('./block.js');
     block = createBlock($('#stage'), r => { last = r.cls; if (!hero.showToday) seen(r.cls); });
     const fit = () => {
-      const wide = innerWidth > 900, rules = $('.rules').getBoundingClientRect(), intro = $('.intro').getBoundingClientRect(), s = $('#stage').getBoundingClientRect();
-      block.frame(wide ? { left: 0, right: (s.right - rules.left) * 0.72, top: Math.max(0, intro.bottom - s.top) * 0.62, bottom: 70 } : { left: 0, right: 0, top: 0, bottom: 26 });
+      const wide = innerWidth > 900, low = innerHeight <= 760, rules = $('.rules').getBoundingClientRect(), intro = $('.intro').getBoundingClientRect(), s = $('#stage').getBoundingClientRect();
+      block.frame(wide ? { left: low ? 90 : 0, right: (s.right - rules.left) * 0.72, top: Math.max(0, intro.bottom - s.top) * (low ? 0.8 : 0.62), bottom: low ? 18 : 70 } : { left: 0, right: 0, top: 0, bottom: 26 });
     };
-    let w = 0; fit(); addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fit(); } });
+    let w = innerWidth, h = innerHeight; fit();
+    addEventListener('resize', () => { if (innerWidth !== w || (w > 900 && Math.abs(innerHeight - h) > 60)) { w = innerWidth; h = innerHeight; fit(); } });
     block.set({ ...hero });
     if (new URLSearchParams(location.search).has('debug')) window.__block = block;
     // open with the change itself: the building goes up and the trees go, unless the visitor was faster

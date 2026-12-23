@@ -68,6 +68,10 @@ export async function initMap(stats, zones) {
   fly(true);
   map.on('load', () => {
     const layers = map.getStyle().layers, bl = layers.find(l => l['source-layer'] === 'building'), sym = layers.find(l => l.type === 'symbol')?.id;
+    map.setLight({ anchor: 'viewport', position: [1.2, 210, 35], color: '#ffffff', intensity: 0.28 });
+    for (const l of layers) if (l['source-layer'] === 'place') {          // the markers carry these names already
+      try { const f = map.getFilter(l.id), no = ['!', ['in', ['get', 'name'], ['literal', names]]]; map.setFilter(l.id, f ? ['all', f, no] : no); } catch (e) { /* an older filter: leave it */ }
+    }
     if (bl) {
       for (const l of layers) if (l['source-layer'] === 'building') map.setLayoutProperty(l.id, 'visibility', 'none');
       map.addLayer({ id: 'city', type: 'fill-extrusion', source: bl.source, 'source-layer': 'building', minzoom: 13, paint: { 'fill-extrusion-color': '#f7f5f0', 'fill-extrusion-opacity': 0.95,
