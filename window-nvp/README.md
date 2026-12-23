@@ -47,6 +47,7 @@ Nature View Potential (NVP) comes from indoor research by Eva Bianchi and Sarah 
 
 ## Read with care
 
+- **Correction, December 2026:** some buildings are too tall. Height was the 95th percentile of the LiDAR surface inside the footprint, so a tree crown over a roof counted as roof, and some houses got extra floors. The gap between the groups is the same on floors 1 and 2 alone (-0.046, 95% interval -0.074 to -0.019). It is -0.030 (-0.056 to -0.004) without the 63 comparison buildings that have four or more floors on a footprint under 250 m². A corrected version will follow.
 - Window positions are unknown, so every wall counts, blank or glazed.
 - At street level the LiDAR finds more nature than photos at the same points (median 0.47 against 0.24), though it ranks the places much like the photos (Spearman 0.76): window NVP levels are likely too high in the same way.
 - The surface has one height per 2 m cell. Rays pass under tree crowns but not under eaves or balconies, and do not see through leaves.
