@@ -73,6 +73,8 @@ export async function initMap(stats, zones) {
       map.addLayer({ id: 'city', type: 'fill-extrusion', source: bl.source, 'source-layer': 'building', minzoom: 13, paint: { 'fill-extrusion-color': '#f7f5f0', 'fill-extrusion-opacity': 0.95,
         'fill-extrusion-height': ['*', EX, ['coalesce', ['get', 'render_height'], 5]], 'fill-extrusion-base': ['*', EX, ['coalesce', ['get', 'render_min_height'], 0]] } }, sym);
     }
+    if (bl) map.addLayer({ id: 'rail', type: 'line', source: bl.source, 'source-layer': 'transportation', filter: ['all', ['==', ['get', 'class'], 'rail'], ['!', ['has', 'service']]], layout: { 'line-join': 'round' },
+      paint: { 'line-color': '#16191f', 'line-opacity': 0.6, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.2, 15, 3] } }, map.getLayer('city') ? 'city' : sym);
     map.addSource('zones', { type: 'geojson', data: zones });
     for (const b of ['half mile', 'quarter mile', '200 ft']) {
       map.addLayer({ id: 'f-' + b, type: 'fill', source: 'zones', filter: ['==', ['get', 'band'], b], paint: { 'fill-color': BAND[b][0], 'fill-opacity': 0.28 } }, sym);

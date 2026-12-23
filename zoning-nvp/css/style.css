@@ -21,7 +21,9 @@ button { font: inherit; color: inherit; }
 #stage { position: absolute; inset: 0; cursor: grab; }
 #stage:active { cursor: grabbing; }
 #stage canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; }
-.nogl { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); color: var(--muted); }
+#stage.still { background: url(../figures/block.jpg) 50% 62% / cover no-repeat; cursor: default; }
+.nogl { position: absolute; right: 24px; bottom: 22px; max-width: 330px; margin: 0; padding: 7px 12px; border-radius: 10px; background: rgba(255,255,255,.93); font-size: 13px; line-height: 1.4; color: var(--muted); } .nogl[hidden] { display: none; }
+.nomap { position: absolute; inset: 50% 0 auto 0; text-align: center; color: var(--muted); padding: 0 20px 0 clamp(20px, 32vw, 360px); }
 .veil { position: absolute; inset: 0 0 auto 0; height: 44%; background: linear-gradient(var(--paper) 30%, rgba(243,241,236,.82) 58%, rgba(243,241,236,0)); pointer-events: none; }
 .topnav, .intro, .seen, .rules { z-index: 2; }
 .topnav { position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-between; gap: 16px; padding: 14px 28px; font-size: 14.5px; }
@@ -125,6 +127,7 @@ main h2 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.14; max-width: 860
   .seen { order: 3; margin-top: -34px; } .rules { order: 4; }
   main { padding: 0 18px 40px; } main section { padding-top: 32px; }
   .two, .two.flip, .cols { grid-template-columns: minmax(0, 1fr); }
+  .nogl { left: 14px; right: 14px; bottom: 44px; } .nomap { padding: 0 20px; }
   .mapbox { height: auto; overflow: visible; background: none; border-radius: 0; } #map { position: relative; height: 380px; border-radius: 14px; overflow: hidden; }
   .station { position: static; width: auto; max-height: none; margin-top: 10px; box-shadow: 0 2px 12px rgba(40,32,18,.1); } .mapkey { position: static; margin-top: 10px; box-shadow: none; padding: 8px 14px; }
 }

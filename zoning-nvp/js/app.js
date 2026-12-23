@@ -4,7 +4,7 @@ import * as M from './block-model.js';
 import { SKY, TREE, LAWN, BUILDING, GROUND, shares } from './rays.js';
 import { SCEN, NATURE, picto, trade, effects, floors, f0, isSlim } from './charts.js';
 
-const V = '2026-12-22a';                                                  // raise when data/ changes
+const V = '2026-12-23a';                                                  // raise when data/ changes
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const int = x => Math.round(x).toLocaleString('en-US');
 const EYE = { [SKY]: '#a9cfee', [TREE]: '#1f8a43', [LAWN]: '#8cc46c', [BUILDING]: '#8d8f94', [GROUND]: '#c4b7a3' };
@@ -77,7 +77,7 @@ async function startBlock() {
     if (new URLSearchParams(location.search).has('debug')) window.__block = block;
     // open with the change itself: the building goes up and the trees go, unless the visitor was faster
     setTimeout(() => { if (!touched) { hero.scen = 'full_removed'; update(); } }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1500);
-  } catch (e) { console.error(e); $('.nogl').hidden = false; block = null; update(); }
+  } catch (e) { console.error(e); $('#stage').classList.add('still'); $('.nogl').hidden = false; block = null; update(); }
 }
 
 // ------------------------------------------------------------------ the measured part
@@ -157,7 +157,7 @@ async function main() {
   seg($('#fstation'), [['all', 'All five'], ...Object.keys(S.stations).map(n => [n, n])], () => st.fst, v => { st.fst = v; drawInside(); });
   drawResult(); drawInside();
   let slim = isSlim($('#ch-trade')); addEventListener('resize', () => { const q = isSlim($('#ch-trade')); if (q !== slim) { slim = q; drawResult(); drawInside(); } });
-  const io = new IntersectionObserver(async e => { if (!e.some(q => q.isIntersecting)) return; io.disconnect(); const { initMap } = await import('./map.js'); initMap(S, zones).catch(err => { console.error(err); $('#map').textContent = 'The map could not be loaded.'; }); }, { rootMargin: '700px' });
+  const io = new IntersectionObserver(async e => { if (!e.some(q => q.isIntersecting)) return; io.disconnect(); const { initMap } = await import('./map.js'); initMap(S, zones).catch(err => { console.error(err); $('#map').innerHTML = '<p class="nomap">This browser cannot draw the map. The list of stations still works.</p>'; }); }, { rootMargin: '700px' });
   io.observe($('#where'));
 }
 main().catch(e => { console.error(e); $('#note').hidden = false; $('#note').textContent = 'The page could not load its data: ' + e.message; });
