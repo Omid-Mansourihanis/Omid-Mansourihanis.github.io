@@ -34,7 +34,7 @@ button{background:none;border:0;padding:0;cursor:pointer;min-height:44px}
 #wait{position:absolute;left:0;right:0;top:46%;text-align:center;font-weight:600;font-size:18px;pointer-events:none}
 
 /* from the seat, leaves and walls come behind the words: a veil keeps them readable */
-#stage::before{content:"";position:absolute;z-index:3;left:0;top:0;bottom:0;width:480px;background:linear-gradient(90deg,rgb(8 28 92/.72),rgb(8 28 92/.5) 55%,transparent);opacity:0;transition:opacity .9s;will-change:opacity;pointer-events:none}[data-view=seat] #stage::before{opacity:1}
+#stage::before{content:"";position:absolute;z-index:3;left:0;top:0;bottom:0;width:480px;background:linear-gradient(90deg,rgb(8 28 92/.72),rgb(8 28 92/.5) 55%,transparent);opacity:var(--veil,0);pointer-events:none}
 
 /* street signs: white plate, green letters, two bolts */
 .sign{position:relative;display:grid;justify-items:center;width:max-content;background:var(--paper);color:var(--sign);border-radius:11px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 7px var(--sign),0 14px 34px rgb(6 22 82/.32);font:800 66px/.83 Overpass,Arial,sans-serif;letter-spacing:-.035em;text-transform:uppercase;padding:41px 25px 35px}

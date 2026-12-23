@@ -203,7 +203,7 @@ function frame(t) {
   if (settle) dirty = true; const alive = !calm.matches && S.view !== 'city' && !fly && t - (S.idle || 0) < 45000; if (alive) dirty = true;
   if (!dirty || cam.dist === 1e5 && !hours) return; dirty = false; islands(); paint(t, dt);
 }
-let onStage = true, lastPaint = 0, quality = 1;
+let onStage = true, lastPaint = 0, quality = 1, veil = '0.00';
 function paint(t, dt) {
   const [w, h] = pic(), dpr = clamp((devicePixelRatio || 1) * quality, .5, scene.small ? 2 : 2), c = $('gl'); if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
   const u = sun(S.day, S.min), s = S.pick >= 0 ? seats[S.pick] : null, conv = s ? s.conv : .68, dir = dome(u.az - conv, u.el, 1), W = weather(u.el), leaf = foliage(S.day);
@@ -240,6 +240,7 @@ function paint(t, dt) {
   const reach = here ? 46 : clamp(cam.dist * .5 * Math.max(1, w / h), 60, 1500), v = {O, eye, fwd, fov: fov * RAD, shift: [cam.sx, cam.syy], near: k > .5 ? .12 : Math.max(cam.dist * .05, .5), far: k > .5 ? 3000 : cam.dist * 12 + 2000, sun: dir, el: u.el, weather: W, leaf, time: t / 1000, dome: clamp(k * 2.4 - 1.1, 0, 1), dpr, wind: calm.matches ? 0 : 1,
     city: clamp(cityA, 0, 1), landA: k > .1 ? 0 : cityA, mid: here ? [0, 0] : T, reach, focus: here ? S.focus : -1, benches: S.focus >= 0 ? S.bench : [], lines: [{seg: L, over: false}, {seg: over, over: true}], sunAt, plate: cam.dist * .0011, dots: k < .3, stem: [cam.dist * STEM, w > 700 ? .55 : .45, k > .05 ? 0 : cam.dist < 2500 && S.focus >= 0 ? .8 : low ? .25 : .62, R0 * (k > .05 ? 1 - k * 3 : 1)]};
   scene.frame(v);
+  const haze = clamp(k * 1.7 - .4, 0, 1).toFixed(2); if (haze !== veil) $('stage').style.setProperty('--veil', veil = haze);      // a CSS transition over the canvas made the first flight stutter
   /* names on the picture */
   if (show > .01 && k > .9) for (const [n, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) label('c' + n, n, at3(dome(a - conv, 1.5, 900), EYE, dpr), 'cp');
   const bo = clamp((cam.dist - 30000) / 25000, 0, 1); for (const [n, x, y] of BOROUGHS) label('b' + n, n, bo > .05 ? scene.project(x - O[0], y - O[1], 0, dpr) : null, 'bo');
