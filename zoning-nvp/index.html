@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://omid-mansourihanis.github.io/zoning-nvp/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143d59'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EOM%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=2026-12-23b">
+<link rel="stylesheet" href="css/style.css?v=2026-12-23c">
 <script type="importmap">{"imports":{"three":"../sari-zoning-3d/vendor/three.module.js","three/addons/":"../sari-zoning-3d/vendor/addons/"}}</script>
 </head>
 <body>
@@ -26,7 +26,7 @@
   </nav>
   <div class="intro">
     <h1>What taller housing by the train does to the view of trees</h1>
-    <p class="lede">California's SB 79 allows six to nine floors around Caltrain stations. I put such buildings on a LiDAR model of Redwood City, Menlo Park and Palo Alto and cast 2,000 rays from each window nearby. <b>Lower buildings mostly give back sky. Kept trees give back nature.</b></p>
+    <p class="lede">California's SB 79 allows six to nine floors around Caltrain stations. I put such buildings on a LiDAR model of Redwood City, Menlo Park and Palo Alto and cast 2,000 rays from each window nearby. <b>Lower buildings give back sky. Kept trees give back nature.</b></p>
   </div>
 
   <div id="stage" role="img" aria-label="A made-up block in 3D: one lot, the houses around it, and the view rays of one window"><p class="nogl" hidden>This browser cannot draw the 3D view, so this is a still of the block today. The numbers still work.</p></div>
@@ -78,7 +78,7 @@
   </section>
 
   <section id="inside">
-    <h2>Inside the new buildings, nature thins out above the second floor</h2>
+    <h2>Inside the new buildings, nature thins out above the third floor</h2>
     <div class="two flip">
       <div>
         <p data-fill="inside"></p>
@@ -115,13 +115,13 @@
       </div>
     </div>
     <h3>Data and code</h3>
-    <p class="meta">Download the totals: <a href="data/change_by_scenario.csv">change by scenario</a>, <a href="data/effects_height_and_trees.csv">effects of height and trees</a>, <a href="data/new_buildings_by_floor.csv">new buildings by floor</a>, <a href="data/lots_by_station.csv">lots by station</a> (CSV). No lot and no single home is listed, on purpose. Code: <a href="notebook/StreetNVP_07_zoning_scenarios.ipynb">the notebook</a> (<a href="https://colab.research.google.com/github/Omid-Mansourihanis/Omid-Mansourihanis.github.io/blob/main/zoning-nvp/notebook/StreetNVP_07_zoning_scenarios.ipynb" target="_blank" rel="noopener">open in Colab</a>); it starts from the surface that the <a href="../window-nvp/">Window NVP</a> notebook builds.<span id="run1"> The numbers on this page were made by <a href="notebook/StreetNVP_07_zoning_scenarios_run1.ipynb">its first version</a>.</span></p>
+    <p class="meta">Download the totals: <a href="data/change_by_scenario.csv">change by scenario</a>, <a href="data/effects_height_and_trees.csv">effects of height and trees</a>, <a href="data/new_buildings_by_floor.csv">new buildings by floor</a>, <a href="data/lots_by_station.csv">lots by station</a> (CSV). No lot and no single home is listed, on purpose. Code: <a href="notebook/StreetNVP_07_zoning_scenarios.ipynb">the notebook</a> (<a href="https://colab.research.google.com/github/Omid-Mansourihanis/Omid-Mansourihanis.github.io/blob/main/zoning-nvp/notebook/StreetNVP_07_zoning_scenarios.ipynb" target="_blank" rel="noopener">open in Colab</a>); it starts from the surface that the <a href="../window-nvp/">Window NVP</a> notebook builds.</p>
     <p class="meta">SB 79 zones: Metropolitan Transportation Commission. Parcels: Santa Clara County and San Mateo County. Zoning: California Statewide Zoning (North). LiDAR: USGS 3D Elevation Program, public domain. Buildings: &copy; OpenStreetMap contributors, ODbL. Housing lists: U.S. Department of Housing and Urban Development. Lawns: contains modified Copernicus Sentinel data 2023. Tracts: U.S. Census Bureau. Map: MapLibre and OpenFreeMap. 3D: three.js.</p>
     <p class="meta">Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University. Related: <a href="../window-nvp/">Window NVP</a>, <a href="../street-nvp/">Street NVP</a>, <a href="../sari-zoning-3d/en/">Sari Building Rules in 3D</a>.</p>
   </section>
 </main>
 
 <div id="tip" role="tooltip" hidden></div>
-<script type="module" src="js/app.js?v=2026-12-23b"></script>
+<script type="module" src="js/app.js?v=2026-12-23c"></script>
 </body>
 </html>
