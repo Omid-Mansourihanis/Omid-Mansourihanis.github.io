@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw a neighborhood: where do Chicago's blocks change?</title>
+<link rel="canonical" href="https://omid-mansourihanis.github.io/draw-a-neighborhood/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/draw-a-neighborhood/">
+<meta property="og:title" content="Draw a neighborhood: where does Hyde Park end?">
+<meta property="og:description" content="Draw the edge of a Chicago neighborhood. The line turns thick where the blocks on its two sides are designed differently.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/draw-a-neighborhood/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hyde Park's buildings in black inside an orange line, thick along the parks and thin on the north">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b3ddf2">
+<meta name="description" content="Draw the edge of a Chicago neighborhood and see where the design of the blocks really changes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23b3ddf2'/%3E%3Cpath d='M14 50V16h34v34' fill='none' stroke='%2314171a' stroke-width='3'/%3E%3Cpath d='M14 50V16' stroke='%23ff6a13' stroke-width='13'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css?v=2026-12-23">
+<link rel="stylesheet" href="style.css?v=2026-12-23">
+</head>
+<body data-state="ask">
+<main>
+<section id="stage" aria-label="Map of Chicago">
+  <canvas id="map" aria-hidden="true"></canvas>
+  <canvas id="ink" tabindex="0" aria-label="Map of Chicago's buildings. Press and drag to draw a line around a neighborhood, or click corner by corner. Arrow keys move the map, plus and minus zoom."></canvas>
+  <div id="tools" role="toolbar" aria-label="Map tools">
+    <button id="t-draw" aria-pressed="true">Draw</button><button id="t-move" aria-pressed="false">Move</button>
+    <button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">&minus;</button>
+    <button id="t-score" aria-pressed="false">Scores</button>
+  </div>
+  <figure id="key"><svg viewBox="0 0 150 26" width="150" height="26" aria-hidden="true"><path d="M2 12.2 C60 12 90 9 148 2 L148 24 C90 17 60 14 2 13.8Z"/></svg><figcaption><span>alike</span><span>different</span></figcaption></figure>
+  <figure id="ramp" hidden><div></div><figcaption><span>lower score</span><span>higher</span></figcaption></figure>
+  <div id="tip" role="status"></div>
+  <p id="hint" role="status"></p>
+  <p id="wait">Unfolding the map of Chicago</p>
+</section>
+
+<aside id="panel" aria-live="polite">
+  <section class="ask">
+    <h1>Where does <span id="place">Hyde Park</span> end?</h1>
+    <p>Draw its edge on the map. Your line turns thick where the blocks on its two sides are designed differently, and stays thin where they are alike.</p>
+    <p class="row"><button id="b-old" class="main">Draw the official line for me</button></p>
+    <label for="pick">Ask about another place</label>
+    <select id="pick"><option>Hyde Park</option></select>
+    <p class="small">Press and drag, or click corner by corner. Scroll or pinch to zoom.</p>
+  </section>
+
+  <section class="reading"><h1>Reading both sides of the line</h1></section>
+
+  <section class="result">
+    <h1 id="verdict"></h1>
+    <p id="compare"></p>
+    <div id="strip"></div>
+    <p class="row" id="acts"><button id="b-again" class="main">Draw again</button><button id="b-1920" aria-pressed="false">Official line</button><button id="b-cut" aria-pressed="false">Blocks' line</button></p>
+    <p id="said" class="small"></p>
+    <div id="where">
+      <h2>Where it is thick</h2><ul id="thick"></ul>
+      <h2>Where it is thin</h2><ul id="thin"></ul>
+    </div>
+    <p id="social">If people still feel an edge where the line is thin, it comes from something these scores do not hold: a school, a parish, a name, a memory.</p>
+    <div id="qual"><h2>What changes across it</h2><div id="bars"></div><p class="small" id="bars-note">The bar is how much a quality changes along the line. The number is the net gap in points. Press one to see the line by that one alone.</p><label class="check" for="novar"><input type="checkbox" id="novar"> Leave Variety out</label></div>
+    <h2>A typical block</h2>
+    <table id="facts"><thead><tr><th></th><th>Inside</th><th>Just outside</th></tr></thead><tbody></tbody></table>
+    <p class="row" id="keep"><button id="b-save">Save picture</button><button id="b-link" hidden>Copy link</button></p>
+  </section>
+
+  <section id="draft" hidden>
+    <p><b>Preview scores.</b> Read from the map in the manuscript, overall score only. Drop <b>scores_Chicago.csv</b> on this page to load all seven qualities.</p>
+    <p class="row"><button id="b-file">Choose the file</button><button id="b-bake" hidden>Save this page with these scores</button><button id="b-forget" hidden>Forget this file</button></p>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+  </section>
+
+  <details>
+    <summary>How it works</summary>
+    <p>Each Chicago census block has a score from 0 to 100 on seven qualities named in <i>Responsive Environments</i> (Bentley and others, 1985). The scores are built from national open data in a study by Omid Mansourihanis and Ali Soltani, now under review.</p>
+    <p>At every point on your line, the page averages the blocks within a five-minute walk on the inside and on the outside. Nearer blocks count more. The gap between the two sides is then ranked against 5,000 Chicago streets. The thickest line sits where the gap beats nearly all of them.</p>
+    <p>Housing, income and building age are known by block group, not by block, so some scores jump at block group borders. To keep that from passing for design, a street on such a border is ranked only against other streets on such borders.</p>
+    <p>Variety counts the mix of housing types, incomes, and race and Hispanic origin. No national source records land use for every block, so it does not measure mixed use, and it can be left out.</p>
+    <p>Parks, rail yards and airports score low because the scores describe built fabric. A park edge therefore reads as thick.</p>
+    <p>The typical block comes from other sources: 2020 census blocks and the City of Chicago's 2015 building outlines, counting buildings of 500 square feet or more. Building ages and heights are missing for some buildings.</p>
+    <p class="small">Blocks: U.S. Census Bureau, through CMAP. Buildings, streets, zoning and neighborhood names: City of Chicago. Suburbs and lakeshore: U.S. Census Bureau. The official lines are the city's community areas, most of them first mapped at the University of Chicago in the 1920s.</p>
+  </details>
+  <footer>Preliminary results, not peer reviewed. Made by <a href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, Texas Tech University</footer>
+</aside>
+</main>
+<script src="core.js?v=2026-12-23"></script>
+<script src="app.js?v=2026-12-23"></script>
+</body>
+</html>
