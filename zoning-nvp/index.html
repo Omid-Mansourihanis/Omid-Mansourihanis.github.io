@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What taller housing by the train does to the view of trees</title>
+<meta name="description" content="California's SB 79 allows six to nine floors around Caltrain stations. A LiDAR model of Redwood City, Menlo Park and Palo Alto shows what such buildings do to the nature people see from their windows, and which rule protects it: lower buildings or kept trees.">
+<meta property="og:title" content="What taller housing by the train does to the view of trees">
+<meta property="og:description" content="SB 79 station-area zoning and window views of nature in three cities next to Stanford. Change the building, keep or remove the trees, and watch 2,000 view rays respond.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/zoning-nvp/">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/zoning-nvp/figures/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/zoning-nvp/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143d59'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EOM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=2026-12-22a">
+<script type="importmap">{"imports":{"three":"../sari-zoning-3d/vendor/three.module.js","three/addons/":"../sari-zoning-3d/vendor/addons/"}}</script>
+</head>
+<body>
+<a class="skip" href="#result">Skip to the results</a>
+
+<header class="hero" id="top">
+  <nav class="topnav" aria-label="Site">
+    <a href="/">&larr; Omid Mansourihanis</a>
+    <span><a href="../street-nvp/">Street NVP</a><a href="../window-nvp/">Window NVP</a><b aria-current="page">Station zoning</b></span>
+  </nav>
+  <div class="intro">
+    <h1>What taller housing by the train does to the view of trees</h1>
+    <p class="lede">California's SB 79 allows six to nine floors around Caltrain stations. I put such buildings on a LiDAR model of Redwood City, Menlo Park and Palo Alto and cast 2,000 rays from each window nearby. <b>Lower buildings mostly give back sky. Kept trees give back nature.</b></p>
+  </div>
+
+  <div id="stage" role="img" aria-label="A made-up block in 3D: one lot, the houses around it, and the view rays of one window"><p class="nogl" hidden>This browser cannot draw the 3D view. The numbers next to it still work.</p></div>
+  <div class="veil" aria-hidden="true"></div>
+
+  <section class="seen" aria-label="What the window sees">
+    <figure>
+      <canvas id="eye" width="360" height="360" aria-label="The view from the window as a circle: every dot is one ray, coloured by what it reaches"></canvas>
+    </figure>
+    <div>
+      <h2>What this window sees</h2>
+      <p class="of">of 100 rays, <span id="seen-name"></span></p>
+      <table id="seen-table"></table>
+      <button type="button" class="hold" id="hold" aria-pressed="false">Show today</button>
+    </div>
+  </section>
+
+  <aside class="rules" aria-label="Choose what gets built">
+    <h2>Try the rules on a made-up block</h2>
+    <div class="grid2" id="scen" role="group" aria-label="What gets built on the lot"></div>
+    <div class="ctl"><span class="lab" id="l-band">Distance to the station</span><div class="seg" id="band" role="group" aria-labelledby="l-band"></div></div>
+    <div class="pair">
+      <div class="ctl"><span class="lab" id="l-win">Whose window</span><div class="seg" id="win" role="group" aria-labelledby="l-win"></div></div>
+      <div class="ctl"><span class="lab" id="l-floor">Floor</span><div class="seg" id="floor" role="group" aria-labelledby="l-floor"></div></div>
+    </div>
+    <p class="say" id="say" aria-live="polite"></p>
+    <p class="fine">The block is invented; the lot size, setbacks, heights and rays follow the study. Drag the picture to turn it.</p>
+  </aside>
+</header>
+
+<main>
+  <p id="note" class="note" hidden></p>
+
+  <section id="result">
+    <h2>Around five stations: trees move the view of nature, height moves the view of sky</h2>
+    <p class="wide" data-fill="lead"></p>
+    <div class="bar" id="pick">
+      <div class="ctl"><span class="lab" id="l-group">Homes</span><div class="seg" id="group" role="group" aria-labelledby="l-group"></div></div>
+      <div class="ctl"><span class="lab" id="l-sub">Which of them</span><div class="seg" id="sub" role="group" aria-labelledby="l-sub"></div></div>
+      <div class="ctl"><span class="lab" id="l-share">Lots rebuilt</span><div class="seg" id="share" role="group" aria-labelledby="l-share"></div></div>
+    </div>
+    <div class="two">
+      <figure class="chart" id="ch-trade"></figure>
+      <div>
+        <div class="words" id="words" aria-live="polite"></div>
+        <figure class="chart" id="ch-effect"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <h2>Inside the new buildings, nature thins out above the second floor</h2>
+    <div class="two flip">
+      <div>
+        <p data-fill="inside"></p>
+        <div class="ctl"><span class="lab" id="l-cap">Building</span><div class="seg" id="cap" role="group" aria-labelledby="l-cap"></div></div>
+        <div class="ctl"><span class="lab" id="l-trees">Trees on the lot</span><div class="seg" id="trees" role="group" aria-labelledby="l-trees"></div></div>
+        <div class="ctl"><span class="lab" id="l-st">Station</span><div class="seg" id="fstation" role="group" aria-labelledby="l-st"></div></div>
+      </div>
+      <figure class="chart" id="ch-floors"></figure>
+    </div>
+  </section>
+
+  <section id="where">
+    <h2>Five stations, three height limits</h2>
+    <p class="wide" data-fill="where"></p>
+    <div class="mapbox">
+      <div id="map" aria-label="Map of the SB 79 zones around five Caltrain stations, drawn at their height limits"></div>
+      <aside class="station" id="station"></aside>
+      <div class="mapkey" id="mapkey"></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it was done</h2>
+    <div class="cols">
+      <div>
+        <h3>Method</h3>
+        <ol class="list" id="steps"></ol>
+      </div>
+      <div>
+        <h3>Checks</h3>
+        <ul class="list" id="checks"></ul>
+        <h3>Read with care</h3>
+        <ul class="list" id="care"></ul>
+      </div>
+    </div>
+    <h3>Data and code</h3>
+    <p class="meta">Download the totals: <a href="data/change_by_scenario.csv">change by scenario</a>, <a href="data/effects_height_and_trees.csv">effects of height and trees</a>, <a href="data/new_buildings_by_floor.csv">new buildings by floor</a>, <a href="data/lots_by_station.csv">lots by station</a> (CSV). No lot and no single home is listed, on purpose. Code: <a href="notebook/StreetNVP_07_zoning_scenarios.ipynb">the notebook</a> (<a href="https://colab.research.google.com/github/Omid-Mansourihanis/Omid-Mansourihanis.github.io/blob/main/zoning-nvp/notebook/StreetNVP_07_zoning_scenarios.ipynb" target="_blank" rel="noopener">open in Colab</a>); it starts from the surface that the <a href="../window-nvp/">Window NVP</a> notebook builds.<span id="run1"> The numbers on this page were made by <a href="notebook/StreetNVP_07_zoning_scenarios_run1.ipynb">its first version</a>.</span></p>
+    <p class="meta">SB 79 zones: Metropolitan Transportation Commission. Parcels: Santa Clara County and San Mateo County. Zoning: California Statewide Zoning (North). LiDAR: USGS 3D Elevation Program, public domain. Buildings: &copy; OpenStreetMap contributors, ODbL. Housing lists: U.S. Department of Housing and Urban Development. Lawns: contains modified Copernicus Sentinel data 2023. Tracts: U.S. Census Bureau. Map: MapLibre and OpenFreeMap. 3D: three.js.</p>
+    <p class="meta">Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University. Related: <a href="../window-nvp/">Window NVP</a>, <a href="../street-nvp/">Street NVP</a>, <a href="../sari-zoning-3d/en/">Sari Building Rules in 3D</a>.</p>
+  </section>
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+<script type="module" src="js/app.js?v=2026-12-22a"></script>
+</body>
+</html>

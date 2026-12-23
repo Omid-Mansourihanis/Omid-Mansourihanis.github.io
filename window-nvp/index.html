@@ -20,7 +20,7 @@
     <div>
       <h1>Window Nature View Potential</h1>
       <p class="lede">How much nature can residents see from their windows? Subsidized and senior housing in four cities next to Stanford, compared floor by floor with nearby buildings.</p>
-      <a class="home" href="/">&larr; Omid Mansourihanis</a> <span class="sep">&middot;</span> <a class="home" href="../street-nvp/">Street NVP</a>
+      <a class="home" href="/">&larr; Omid Mansourihanis</a> <span class="sep">&middot;</span> <a class="home" href="../street-nvp/">Street NVP</a> <span class="sep">&middot;</span> <a class="home" href="../zoning-nvp/">Station zoning</a>
     </div>
   </header>
 
@@ -101,6 +101,7 @@
     <p>Where the windows actually are is not known, so every wall counts. Window NVP is the view that a window at that spot would have, not the view from a particular home.</p>
 
     <h3>Findings</h3>
+    <p class="status"><b>Correction, December 2026.</b> Some buildings on this page are too tall: a tree crown over a roof was counted as roof, so some houses got extra floors. The gap between the groups is the same on floors 1 and 2 alone (&minus;0.046). It is &minus;0.030 (95% interval &minus;0.056 to &minus;0.004) without the 63 comparison buildings that have four or more floors on a footprint under 250 m&sup2;. A corrected version will follow.</p>
     <p data-fill="summary"></p>
     <figure class="chart" id="ch-floor"></figure>
     <figure class="chart" id="ch-models"></figure>
@@ -118,7 +119,7 @@
     <h3>How it was done</h3>
     <ul class="list" id="how">
       <li><b>Housing:</b> HUD's Low-Income Housing Tax Credit (LIHTC) database, HUD multifamily assisted properties and HUD Section 202 properties for elderly residents. Records within 40 m of each other count as one property. <span data-fill="housing"></span></li>
-      <li><b>Buildings:</b> OpenStreetMap footprints within 60 m of each property point (at least 250 m&sup2;, or else the nearest building). Height is the 95th percentile of height above ground inside the footprint, and floors are height divided by 3 m, rounded.</li>
+      <li><b>Buildings:</b> OpenStreetMap footprints within 60 m of each property point (at least 250 m&sup2;, or else the nearest building). Height is the 95th percentile of height above ground inside the footprint (this includes tree crowns over the roof, see the correction under Findings), and floors are height divided by 3 m, rounded.</li>
       <li><b>Comparison buildings:</b> three for each subsidized building, picked at random with a fixed seed among residential buildings in the same city, with at most one floor more or less, within 1.5 km, at least 60 m from any listed property and not used for another subsidized building, with a footprint between half and twice as large where possible.</li>
       <li><b>LiDAR:</b> USGS 3DEP point clouds read from their public copy on AWS: Santa Clara County, flown in April 2020, and California Gaps, flown from September to December 2023 (most of Redwood City). <span data-fill="lidar"></span> The Santa Clara survey classifies vegetation, buildings and water; the 2023 survey classifies only ground and water, so there buildings come from the footprints and vegetation from the share of multiple returns and Sentinel-2 greenness. Lawns and other low plants come from 10 m Sentinel-2 NDVI above 0.3 (summer 2023).</li>
       <li><b>Tree crowns:</b> rays can pass under a crown to the ground or roof below it. Where the LiDAR shows no crown base, vegetation 4 m or taller gets an assumed base at a fixed share of its height, taken from the crowns whose base is visible. <span data-fill="crowns"></span></li>
@@ -139,7 +140,7 @@
     <h3>Data and credits</h3>
     <p class="meta">Download: <a href="data/window_nvp_floors.csv">building floors (CSV)</a> &middot; <a href="data/buildings.json">buildings (JSON)</a> &middot; <a href="data/walls.json">window positions (JSON)</a> &middot; <a href="data/views.json">window views (JSON)</a> &middot; <a href="data/footprints.json">footprints (GeoJSON)</a> &middot; <a href="data/stats.json">chart data (JSON)</a>. Code: <a href="notebook/StreetNVP_06_window_nvp.ipynb">the notebook</a> (<a href="https://colab.research.google.com/github/Omid-Mansourihanis/Omid-Mansourihanis.github.io/blob/main/window-nvp/notebook/StreetNVP_06_window_nvp.ipynb" target="_blank" rel="noopener">open in Colab</a>). Building ids on this page are page numbers; property names and addresses are left out on purpose.</p>
     <p class="meta">Buildings: &copy; OpenStreetMap contributors, ODbL. LiDAR: USGS 3D Elevation Program, public domain. Housing: U.S. Department of Housing and Urban Development (LIHTC database, Multifamily Assisted Properties, Section 202 Properties). Greenness: contains modified Copernicus Sentinel data 2023, through Microsoft Planetary Computer. Tracts: U.S. Census Bureau. Street check: Mapillary panoramas, CC BY-SA 4.0. Map: MapLibre and OpenFreeMap.</p>
-    <p class="meta">Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University. Related: <a href="../street-nvp/">Street NVP</a> &middot; <a href="../manhattan-forward-view/">Manhattan Forward View</a>.</p>
+    <p class="meta">Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University. Related: <a href="../zoning-nvp/">Station zoning and window views</a> &middot; <a href="../street-nvp/">Street NVP</a> &middot; <a href="../manhattan-forward-view/">Manhattan Forward View</a>.</p>
   </div>
 </aside>
 

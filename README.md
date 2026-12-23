@@ -12,6 +12,9 @@ The site presents my research in geospatial machine learning, urban analytics, s
 ├── portfolio/
 │   ├── index.html                          # Mapping and Research Portfolio (generated page)
 │   └── img/                                # Portfolio figures and thumbnails
+├── street-nvp/                             # Street Nature View Potential map (Bay Area)
+├── window-nvp/                             # Window Nature View Potential in 3D (Bay Area)
+├── zoning-nvp/                             # SB 79 station zoning and window views; uses the three.js copy in sari-zoning-3d/vendor
 ├── sari-zoning-3d/                         # Sari Building Rules in 3D (English in en/, Persian at the root)
 ├── forward-view-lab/index.html            # Forward View Lab: interactive 3D rays (English, Persian at #fa); uses the three.js copy in sari-zoning-3d/vendor
 ├── simulations/
