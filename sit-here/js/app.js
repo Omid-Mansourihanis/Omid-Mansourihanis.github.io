@@ -242,7 +242,7 @@ function paint(t, dt) {
   scene.frame(v);
   const haze = clamp(k * 1.7 - .4, 0, 1).toFixed(2); if (haze !== veil) $('stage').style.setProperty('--veil', veil = haze);      // a CSS transition over the canvas made the first flight stutter
   /* names on the picture */
-  if (show > .01 && k > .9) for (const [n, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) label('c' + n, n, at3(dome(a - conv, 1.5, 900), EYE, dpr), 'cp');
+  if (show > .01 && k > .9) for (const [n, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) label('c' + n, n, at3(dome(a - conv, 1.5, 900), EYE, dpr), 'cp'); else for (const [id, e_] of labels) if (id[0] === 'c') e_.style.display = 'none';
   const bo = clamp((cam.dist - 30000) / 25000, 0, 1); for (const [n, x, y] of BOROUGHS) label('b' + n, n, bo > .05 ? scene.project(x - O[0], y - O[1], 0, dpr) : null, 'bo');
   if (own && show > .3 && k < .1) { const p = scene.project(0, 0, 1.6, dpr); flag(p); } else flag(null);
   if (S.view === 'city' && cam.dist < 9000 && !fly) names(O, dpr, w, h); else for (const [id, e_] of labels) if (id[0] === 's') e_.style.display = 'none';
