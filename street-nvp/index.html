@@ -76,7 +76,7 @@
     </section>
 
     <h3>What street NVP is</h3>
-    <p>Nature View Potential (NVP) comes from indoor research by Eva Bianchi and Sarah Billington at Stanford: rays are cast from a person's eyes, and NVP is the share that reach nature (<a href="https://news.stanford.edu/stories/2025/11/indoor-nature-greenery-well-being-stress-research" target="_blank" rel="noopener">Stanford Report</a>). Street NVP applies the same idea outdoors. From each 360&deg; street-level panorama, 4,000 rays go out evenly in all directions. A segmentation model labels what each ray reaches, and street NVP is the share of rays that reach vegetation or water. Rays more than 50&deg; below the horizon are left out, because they mostly hit the camera rig and the road under it.</p>
+    <p>Nature View Potential (NVP) comes from indoor research by Eva Bianchi and Sarah Billington at Stanford: rays are cast from a person's eyes, and NVP is the share that reach nature (<a href="https://news.stanford.edu/stories/2025/11/indoor-nature-greenery-well-being-stress-research" target="_blank" rel="noopener">Stanford Report</a>). Street NVP applies the same idea outdoors. From each 360&deg; street-level panorama, 4,000 rays go out evenly in all directions. A segmentation model labels what each ray reaches, and street NVP is the share of rays that reach vegetation: trees, grass, plants and flowers. Rays more than 50&deg; below the horizon are left out, because they mostly hit the camera rig and the road under it. Rays that the model labels as water do not count as nature either: in these images that label sits almost only on dark car hoods, on the road beside the rider's helmet and on patches of sky (93% of those rays point more than 30&deg; above or below the horizon).</p>
     <p>The dots on the map are measured panoramas. The street lines are an estimate for every segment from Sentinel-2 satellite greenness and street class, fitted on the 567 measured summer segments. It is a map of likely values, not a measurement.</p>
 
     <h3>Findings</h3>
@@ -90,12 +90,13 @@
       <li><b>Sample:</b> up to 100 segments in each of 6 groups (3 income thirds &times; arterial or local street), at least 150 m apart. Winter panoramas add 220 new segments, 101 of them in East Palo Alto, where almost all panoramas were taken in winter. The headline medians are weighted so that each street class counts in proportion to the segments it stands for.</li>
       <li><b>Labels and distance:</b> SegFormer-B5 trained on ADE20K labels what each ray reaches; Depth Anything V2 gives an uncalibrated distance, used only for "near nature" within 30 m.</li>
       <li><b>Income thirds:</b> census tracts of the four cities split into thirds by median household income (ACS 2019 to 2023, table B19013). The lower third is tracts up to $139,295, so the groups are relative to this affluent region.</li>
-      <li><b>Estimate:</b> a linear model of street NVP on NDVI within 20 m and 50 m, the share of pixels above 0.3 within 50 m, and street class (R&sup2; 0.74). Leaving one city out of the fit, the mean error is 0.05 to 0.07.</li>
+      <li><b>Estimate:</b> a linear model of street NVP on NDVI within 20 m and 50 m and street class (R&sup2; 0.73). Leaving one city out of the fit, the mean error is 0.04 to 0.07.</li>
     </ul>
 
     <h3>Read with care</h3>
     <ul class="list">
       <li>Preliminary results, not peer reviewed.</li>
+      <li><b>Correction, 23 December 2026.</b> Until this date, street NVP also counted the rays labelled water. Without them the summer medians of the lower, middle and upper income thirds go from 0.207, 0.235 and 0.341 to 0.197, 0.223 and 0.328, and East Palo Alto's winter median goes from 0.142 to 0.138. The gap between the lower and upper thirds hardly moves (from -0.094 to -0.091 with city, street class, month and year held fixed). Every number, dot and street line on this page now uses vegetation only.</li>
       <li>Panoramas come from volunteers, taken between 2019 and 2026 with different cameras and rigs.</li>
       <li>Once satellite greenness around the street is taken into account, no clear income difference remains: street NVP here follows that greenness.</li>
       <li>In simulated conference rooms, about 20% nature view gave the strongest restorative response. The grey band (0.15 to 0.25) marks that level for reference only; nothing here shows that the indoor result applies to streets.</li>
@@ -109,6 +110,6 @@
 </aside>
 
 <div id="tip" role="tooltip" hidden></div>
-<script type="module" src="js/app.js?v=2026-12-22d"></script>
+<script type="module" src="js/app.js?v=2026-12-23a"></script>
 </body>
 </html>

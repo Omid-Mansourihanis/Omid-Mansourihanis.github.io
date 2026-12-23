@@ -19,7 +19,7 @@ const VCLS = [['other', '#d4d4d4'], ['trees and shrubs', '#2e9e4f'], ['lawn or l
   ['buildings', '#7d7f83'], ['ground', '#b9ad9f'], ['sky', '#a9cbe8'], ['far', '#e4e4e4']];
 const VLEGEND = [['trees and shrubs', [1]], ['lawn or low plants', [2]], ['water', [3]], ['sky', [6]], ['buildings', [4]], ['ground', [5]], ['other', [0, 7]]];
 const NS = 'http://www.w3.org/2000/svg';
-const DATA_V = '2026-12-23a';   // raise when data/ changes, so browsers never mix old and new files
+const DATA_V = '2026-12-23b';   // raise when data/ changes, so browsers never mix old and new files
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EMPTY = { type: 'FeatureCollection', features: [] };
 
@@ -722,7 +722,7 @@ function chartStreet() {
   const S = stats.street, SS = stats.street_summary, fig = $('#ch-street');
   const keys = ['v1', 'v2'].filter(k => S[k]);
   const name = { v1: 'version 1', v2: 'version 2' };
-  fig.innerHTML = `<h4>The LiDAR ranks places like the photos do, but finds more nature</h4><p class="sub">Street NVP from the LiDAR surface against street NVP from photos (median ${f2(SS.image.median)}). At ${SS.image.n} panoramas of the Street NVP sample, the same 4,000 rays were cast from 2.5 m above the street over the LiDAR surface. Ranks should agree. Levels can differ: a 2 m surface has no gaps between leaves and misses cars, fences and poles, which the photos see. Click a dot to open that panorama on the Street NVP page.</p>`;
+  fig.innerHTML = `<h4>The LiDAR ranks places like the photos do, but finds more nature</h4><p class="sub">Street NVP from the LiDAR surface against street NVP from photos (vegetation only, median ${f2(SS.image.median)}). At ${SS.image.n} panoramas of the Street NVP sample, the same 4,000 rays were cast from 2.5 m above the street over the LiDAR surface. Ranks should agree. Levels can differ: a 2 m surface has no gaps between leaves and misses cars, fences and poles, which the photos see. Click a dot to open that panorama on the Street NVP page.</p>`;
   const W = 368, H = 214, gap = 24, m = { l: 30, r: 12, t: 34, b: 32 }, n = keys.length, pw = (W - m.l - m.r - (n - 1) * (gap + 24)) / n;
   const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'LiDAR street NVP against photo street NVP' }, fig);
   keys.forEach((k, j) => {

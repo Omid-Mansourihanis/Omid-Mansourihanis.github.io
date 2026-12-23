@@ -13,9 +13,9 @@ const INK = '#16191f';
 const RAMP = [[0, '#e5f5e0'], [0.1, '#c7e9c0'], [0.2, '#a1d99b'], [0.3, '#74c476'], [0.4, '#31a354'], [0.5, '#006d2c'], [0.6, '#00441b']];
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const RAY_COL = { other: '#d4d4d4', vegetation: '#2e9e4f', water: '#2c7fb8', sky: '#a9cbe8', building: '#7d7f83', vehicle: '#d4d4d4', ground: '#b9ad9f', person: '#d4d4d4' };
-const RAY_KEYS = [['vegetation', ['vegetation']], ['water', ['water']], ['sky', ['sky']], ['buildings', ['building']], ['ground', ['ground']], ['other', ['vehicle', 'person', 'other']]];
+const RAY_KEYS = [['vegetation', ['vegetation']], ['labelled water (not counted)', ['water']], ['sky', ['sky']], ['buildings', ['building']], ['ground', ['ground']], ['other', ['vehicle', 'person', 'other']]];
 const NS = 'http://www.w3.org/2000/svg';
-const DATA_V = '2026-12-22c';   // raise when data/ changes, so browsers never mix old and new files
+const DATA_V = '2026-12-23a';   // raise when data/ changes, so browsers never mix old and new files
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -248,8 +248,8 @@ function fillCard(q) {
   $('#c-title').textContent = `Street NVP ${f2(q.v)}`;
   $('#c-meta').innerHTML = `${streetName(q.n)}, ${CITIES[q.c]} &middot; ${incName(q.i)} &middot; ${clsName(q.k)} street`;
   const rows = [
-    ['Street NVP', f3(q.v), 'Share of rays that reach vegetation or water; rays more than 50° below the horizon are left out.'],
-    ['Near nature', f3(q.nr), 'Rays that reach nature within 30 m (distance from an uncalibrated depth model).'],
+    ['Street NVP', f3(q.v), 'Share of rays that reach vegetation; rays more than 50° below the horizon are left out.'],
+    ['Near nature', f3(q.nr), 'Rays that reach vegetation within 30 m (distance from an uncalibrated depth model).'],
     ['Open sky', pct(q.sky), 'Share of rays that reach the sky.'],
   ];
   if (q.v3 != null) rows.push(['Same street, other panorama', f3(q.v3), `Summer panorama of this street from ${MONTH[q.mo3 - 1]}, used in the main sample.`]);
@@ -272,7 +272,7 @@ function drawRayLegend() {
   for (let i = 0; i < g.length; i++) { if (GEO.el[i] < rig) continue; n++; const k = groups[g[i]]; cnt[k] = (cnt[k] || 0) + 1; }
   $('#c-legend').innerHTML = RAY_KEYS.map(([label, ks]) => {
     const c = ks.reduce((a, k) => a + (cnt[k] || 0), 0);
-    if (label === 'water' && !c) return '';
+    if (ks[0] === 'water' && !c) return '';
     return `<li><i style="background:${RAY_COL[ks[0]]}"></i>${label} ${pct(c / n)}</li>`;
   }).join('') + '<li><i style="background:#ececec"></i>left out (below -50°)</li>';
 }
