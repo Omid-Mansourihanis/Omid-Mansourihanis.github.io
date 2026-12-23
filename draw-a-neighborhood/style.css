@@ -1,0 +1,75 @@
+/* The city's own things: figure-ground buildings in ink, the flag's lake blue, a planner's marker, and Big Shoulders,
+   the lettering drawn for Chicago. The line is never red: a red line around a Chicago neighborhood already means something. */
+:root{color-scheme:light;--water:#b3ddf2;--land:#fff;--out:#e8eaec;--park:#dbeccb;--ink:#14171a;--mute:#38464f;--bld:#8f969c;--faint:#cdd2d6;--mark:#ff6a13;--cut:#0a49c9;--line:rgba(20,23,26,.22);
+ --s0:#e4eefb;--s1:#b9d3f4;--s2:#86b2ea;--s3:#4d8ddd;--s4:#2a6cc0;--s5:#184f95;--s6:#0d366b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--water);color:var(--ink);font:16px/1.5 Franklin,"Libre Franklin","Franklin Gothic Medium",Arial,sans-serif;overflow-x:clip}
+h1{font:800 clamp(38px,4.1vw,52px)/1.02 "Big Shoulders","Big Shoulders Display","Arial Narrow",Arial,sans-serif;margin:0 0 12px;text-wrap:balance}
+h2{font:700 21px/1.15 "Big Shoulders","Arial Narrow",Arial,sans-serif;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+button,select{font:600 15px/1.15 Franklin,Arial,sans-serif;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:3px;min-height:44px;padding:6px 13px;cursor:pointer}
+button.main,button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:hover{background:rgba(20,23,26,.1)}button.main:hover,button[aria-pressed=true]:hover{background:#30363b}
+button:disabled{opacity:.45;cursor:default}
+select{width:100%;font-size:16px;background:#fff}
+label{display:block;font-weight:600;margin:14px 0 6px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.small{font-size:14px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,31vw,430px);height:100%}
+#stage{position:relative;overflow:hidden;background:var(--water)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ink{touch-action:none;cursor:crosshair;outline-offset:-4px}
+#ink.move{cursor:grab}#ink.moving{cursor:grabbing}#ink.near{cursor:pointer}
+#tools{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 28px)}
+#tools button{background:#fff;padding:4px 12px}#tools button[aria-pressed=true]{background:var(--ink)}
+#tools #z-in,#tools #z-out{width:44px;padding:0;font-size:22px;font-weight:500}
+#key,#ramp{position:absolute;left:14px;bottom:14px;margin:0;background:#fff;padding:7px 12px 6px;border-radius:3px;font-size:13px;line-height:1.2}
+#key path{fill:var(--mark)}#key svg{display:block}
+#key figcaption,#ramp figcaption{display:flex;justify-content:space-between;gap:20px}
+#ramp{left:204px}#ramp div{width:168px;height:26px;background:linear-gradient(90deg,var(--s0) 0 14.3%,var(--s1) 0 28.6%,var(--s2) 0 42.9%,var(--s3) 0 57.2%,var(--s4) 0 71.5%,var(--s5) 0 85.8%,var(--s6) 0)}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;padding:8px 11px;border-radius:3px;max-width:250px;display:none;z-index:2}
+#tip b{display:block;font:700 18px/1.15 "Big Shoulders","Arial Narrow",Arial,sans-serif}
+#hint{position:absolute;left:50%;top:74px;transform:translateX(-50%);margin:0;background:var(--ink);color:#fff;padding:9px 14px;border-radius:3px;font-size:15px;width:max-content;max-width:calc(100% - 32px);opacity:0;transition:opacity .2s;pointer-events:none}
+#hint.on{opacity:1}
+#wait{position:absolute;inset:0;margin:auto;height:max-content;width:max-content;max-width:80%;text-align:center;font:700 24px/1.2 "Big Shoulders","Arial Narrow",Arial,sans-serif}
+.ready #wait{display:none}body:not(.ready) #tools,body:not(.ready) #key{visibility:hidden}
+
+label+select{margin-bottom:10px}
+#panel{overflow-y:auto;padding:26px 28px 22px;display:flex;flex-direction:column;background:var(--water)}
+#panel>section{display:none}
+[data-state=ask] .ask,[data-state=reading] .reading,[data-state=result] .result,#draft:not([hidden]){display:block!important}
+#strip{height:74px;margin:2px 0 4px}#strip svg{display:block;width:100%;height:100%;overflow:visible}
+#strip text{font:600 13px Franklin,Arial,sans-serif;fill:var(--ink)}
+ul{list-style:none;margin:0;padding:0}
+#where button{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:2px 12px;align-items:center;width:100%;text-align:left;border:0;border-top:1.5px solid var(--line);border-radius:0;padding:7px 2px;font-weight:600}
+#where li:last-child button{border-bottom:1.5px solid var(--line)}
+#where small{font-size:13.5px;font-weight:400;color:var(--mute);line-height:1.3}
+#where i{display:block;justify-self:end;width:84px;height:22px;position:relative}
+#where i::after{content:"";position:absolute;inset:0 0 auto;top:calc(50% - var(--h)/2);height:var(--h);background:var(--mark)}
+#social{margin:14px 0}#keep{margin-top:18px}#acts{margin:8px 0 10px}
+#bars button{display:grid;grid-template-columns:124px minmax(0,1fr) 108px;gap:10px;align-items:center;width:100%;border:0;border-radius:3px;padding:3px 6px;min-height:36px;text-align:left;font-weight:600;font-size:14.5px}
+#bars i{display:block;height:12px;background:var(--mark);width:var(--w);min-width:2px}
+#bars button[aria-pressed=true] i{background:#fff}
+#bars small{font-size:13px;font-weight:400;text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:6px 0;border-top:1.5px solid var(--line)}thead th{border:0;font-size:14px;font-weight:600;padding:0 0 4px}
+td:first-child,th:first-child{text-align:left}td:nth-child(2){font-weight:700}
+#draft{margin:18px 0 0;padding:14px 16px 4px;background:#fff;border-radius:3px;font-size:15px}
+body.drop #draft{outline:4px dashed var(--ink);outline-offset:-10px}
+details{margin-top:22px;border-top:1.5px solid var(--line);padding-top:4px}
+summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+summary::before{content:"+";font-size:22px;width:22px}details[open] summary::before{content:"\2212"}
+.check{display:flex;gap:8px;align-items:center;margin:6px 0 0;min-height:32px}.check input{width:20px;height:20px;accent-color:var(--ink)}
+footer{margin-top:auto;padding-top:18px;font-size:14px;color:var(--mute)}
+
+@media (max-width:859px){
+ html,body{height:auto}main{display:block;height:auto}
+ #stage{height:62svh;min-height:380px}#panel{padding:20px 18px 28px;overflow:visible}
+ h1{font-size:38px}#key{padding:5px 9px 4px}#key svg{width:110px;height:19px}
+ #ramp{left:auto;right:14px}#ramp div{width:120px;height:19px}
+}

@@ -12,6 +12,7 @@ The site presents my research in geospatial machine learning, urban analytics, s
 ├── portfolio/
 │   ├── index.html                          # Mapping and Research Portfolio (generated page)
 │   └── img/                                # Portfolio figures and thumbnails
+├── draw-a-neighborhood/                    # Draw a neighborhood: where the design of Chicago's blocks changes
 ├── sit-here/                               # Sit here: sun and shade on New York's street benches, in 3D
 ├── street-nvp/                             # Street Nature View Potential map (Bay Area)
 ├── window-nvp/                             # Window Nature View Potential in 3D (Bay Area)
