@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://omid-mansourihanis.github.io/window-nvp/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143d59'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EOM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="css/style.css?v=2026-12-22a">
+<link rel="stylesheet" href="css/style.css?v=2026-12-23a">
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 </head>
 <body>
@@ -101,7 +101,6 @@
     <p>Where the windows actually are is not known, so every wall counts. Window NVP is the view that a window at that spot would have, not the view from a particular home.</p>
 
     <h3>Findings</h3>
-    <p class="status"><b>Correction, December 2026.</b> Some buildings on this page are too tall: a tree crown over a roof was counted as roof, so some houses got extra floors. The gap between the groups is the same on floors 1 and 2 alone (&minus;0.046). It is &minus;0.030 (95% interval &minus;0.056 to &minus;0.004) without the 63 comparison buildings that have four or more floors on a footprint under 250 m&sup2;. A corrected version will follow.</p>
     <p data-fill="summary"></p>
     <figure class="chart" id="ch-floor"></figure>
     <figure class="chart" id="ch-models"></figure>
@@ -112,15 +111,15 @@
     <div id="checks"></div>
     <details class="gallery" id="gallery">
       <summary>Ten buildings checked by eye</summary>
-      <p class="sub">Five subsidized or senior buildings and five comparison buildings, picked at random. Left: the LiDAR surface around the building (dark green trees and shrubs, light green lawns, grey roofs, light grey paving) with its window points. Right: the rays of one window, by what they reach. Click a picture to enlarge it.</p>
+      <p class="sub">Five subsidized or senior buildings and five comparison buildings, picked at random. Left: the LiDAR surface around the building (dark green trees and shrubs, light green lawns, grey roofs, light grey paving) with its window points. Right: the rays of one window, by what they reach. The pictures date from before the height correction: the dots average all floors measured then, and in buildings 58, 464 and 608, which have one floor, the window at the right sits on a second floor that is not there. Click a picture to enlarge it.</p>
       <div class="thumbs" id="thumbs"></div>
     </details>
 
     <h3>How it was done</h3>
     <ul class="list" id="how">
       <li><b>Housing:</b> HUD's Low-Income Housing Tax Credit (LIHTC) database, HUD multifamily assisted properties and HUD Section 202 properties for elderly residents. Records within 40 m of each other count as one property. <span data-fill="housing"></span></li>
-      <li><b>Buildings:</b> OpenStreetMap footprints within 60 m of each property point (at least 250 m&sup2;, or else the nearest building). Height is the 95th percentile of height above ground inside the footprint (this includes tree crowns over the roof, see the correction under Findings), and floors are height divided by 3 m, rounded.</li>
-      <li><b>Comparison buildings:</b> three for each subsidized building, picked at random with a fixed seed among residential buildings in the same city, with at most one floor more or less, within 1.5 km, at least 60 m from any listed property and not used for another subsidized building, with a footprint between half and twice as large where possible.</li>
+      <li><b>Buildings:</b> OpenStreetMap footprints within 60 m of each property point (at least 250 m&sup2;, or else the nearest building). Height is the middle height of the roof: smooth cells inside the footprint that are not vegetation. Where a crown hides nearly the whole roof, it is the lower quartile of the raised cells. Floors are height divided by 3 m, rounded.</li>
+      <li><b>Comparison buildings:</b> three for each subsidized building, picked at random with a fixed seed among residential buildings in the same city, with at most one floor more or less by the first height estimate (<span data-fill="pairs"></span>), within 1.5 km, at least 60 m from any listed property and not used for another subsidized building, with a footprint between half and twice as large where possible.</li>
       <li><b>LiDAR:</b> USGS 3DEP point clouds read from their public copy on AWS: Santa Clara County, flown in April 2020, and California Gaps, flown from September to December 2023 (most of Redwood City). <span data-fill="lidar"></span> The Santa Clara survey classifies vegetation, buildings and water; the 2023 survey classifies only ground and water, so there buildings come from the footprints and vegetation from the share of multiple returns and Sentinel-2 greenness. Lawns and other low plants come from 10 m Sentinel-2 NDVI above 0.3 (summer 2023).</li>
       <li><b>Tree crowns:</b> rays can pass under a crown to the ground or roof below it. Where the LiDAR shows no crown base, vegetation 4 m or taller gets an assumed base at a fixed share of its height, taken from the crowns whose base is visible. <span data-fill="crowns"></span></li>
       <li><b>Comparison:</b> medians by floor with 95% intervals from resampling census tracts; a regression of window NVP on the group with city and floor held fixed and errors clustered by tract; and each subsidized floor against the mean of its own comparison buildings on the same floor, with an interval from resampling properties.</li>
@@ -138,7 +137,7 @@
     </ul>
 
     <h3>Data and credits</h3>
-    <p class="meta">Download: <a href="data/window_nvp_floors.csv">building floors (CSV)</a> &middot; <a href="data/buildings.json">buildings (JSON)</a> &middot; <a href="data/walls.json">window positions (JSON)</a> &middot; <a href="data/views.json">window views (JSON)</a> &middot; <a href="data/footprints.json">footprints (GeoJSON)</a> &middot; <a href="data/stats.json">chart data (JSON)</a>. Code: <a href="notebook/StreetNVP_06_window_nvp.ipynb">the notebook</a> (<a href="https://colab.research.google.com/github/Omid-Mansourihanis/Omid-Mansourihanis.github.io/blob/main/window-nvp/notebook/StreetNVP_06_window_nvp.ipynb" target="_blank" rel="noopener">open in Colab</a>). Building ids on this page are page numbers; property names and addresses are left out on purpose.</p>
+    <p class="meta">Download: <a href="data/window_nvp_floors.csv">building floors (CSV)</a> &middot; <a href="data/buildings.json">buildings (JSON)</a> &middot; <a href="data/walls.json">window positions (JSON)</a> &middot; <a href="data/views.json">window views (JSON)</a> &middot; <a href="data/footprints.json">footprints (GeoJSON)</a> &middot; <a href="data/stats.json">chart data (JSON)</a>. Code: <a href="notebook/StreetNVP_06_window_nvp.ipynb">the notebook</a> and <a href="notebook/correct_heights.py">the height correction</a> (notebook: <a href="https://colab.research.google.com/github/Omid-Mansourihanis/Omid-Mansourihanis.github.io/blob/main/window-nvp/notebook/StreetNVP_06_window_nvp.ipynb" target="_blank" rel="noopener">open in Colab</a>). Building ids on this page are page numbers; property names and addresses are left out on purpose.</p>
     <p class="meta">Buildings: &copy; OpenStreetMap contributors, ODbL. LiDAR: USGS 3D Elevation Program, public domain. Housing: U.S. Department of Housing and Urban Development (LIHTC database, Multifamily Assisted Properties, Section 202 Properties). Greenness: contains modified Copernicus Sentinel data 2023, through Microsoft Planetary Computer. Tracts: U.S. Census Bureau. Street check: Mapillary panoramas, CC BY-SA 4.0. Map: MapLibre and OpenFreeMap.</p>
     <p class="meta">Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University. Related: <a href="../zoning-nvp/">Station zoning and window views</a> &middot; <a href="../street-nvp/">Street NVP</a> &middot; <a href="../manhattan-forward-view/">Manhattan Forward View</a>.</p>
   </div>
@@ -146,6 +145,6 @@
 
 <div id="tip" role="tooltip" hidden></div>
 <div id="lightbox" hidden><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure><button class="icon" id="lb-close" aria-label="Close" title="Close">&times;</button></div>
-<script type="module" src="js/app.js?v=2026-12-22a"></script>
+<script type="module" src="js/app.js?v=2026-12-23a"></script>
 </body>
 </html>

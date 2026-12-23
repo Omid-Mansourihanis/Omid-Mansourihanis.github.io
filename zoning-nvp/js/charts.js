@@ -103,22 +103,23 @@ export function effects(el, d) {
   el.querySelector('.sub').textContent = d.sub;
   const all = rows.flatMap(([v, e]) => d.e[e][v]), a = Math.min(0, ...all), b = Math.max(0, ...all), pad = 0.05 * (b - a), to = { a: a - pad, b: b + pad };
   rows.forEach(([v, e], i) => d.e[e][v].forEach((q, j) => { to[`${i}.${j}`] = q; }));
-  const small = Math.max(...rows.map(([v, e]) => Math.abs(d.e[e][v][0]))) < 1, F = x => small ? sgn(x, z => z.toFixed(2).replace('-', '\u2212')) : sgn(x, f1);
+  const small = Math.max(...rows.map(([v, e]) => Math.abs(d.e[e][v][0]))) < 1, two = z => z.toFixed(2).replace('-', '\u2212'), F = (x, tiny) => sgn(x, small || tiny ? two : f1);
+  const tiny = q => Math.abs(q[0]) < 0.1;                                 // a second digit where one would read 0.0
   const svg = el.querySelector('svg'), yy = i => t + 22 + i * 40 + (i > 1 ? 18 : 0);
-  svg.setAttribute('aria-label', rows.map(([v, e, n]) => `${n}: ${v} ${F(d.e[e][v][0])}`).join('; '));
+  svg.setAttribute('aria-label', rows.map(([v, e, n]) => `${n}: ${v} ${F(d.e[e][v][0], tiny(d.e[e][v]))}`).join('; '));
   tween(el, to, c => {
     const X = v => l + (v - c.a) / (c.b - c.a) * (W - l - r), step = niceStep((c.b - c.a) / (slim ? 3.2 : 4.4)), g = [];
     for (let v = Math.ceil(c.a / step) * step; v <= c.b + 1e-9; v += step) g.push(`<path d="M${X(v)} ${t}V${H - 24}" stroke="${Math.abs(v) < 1e-9 ? '#a9a497' : '#eceae4'}"/><text class="tick" x="${X(v)}" y="${H - 8}" text-anchor="middle">${Math.abs(v) < 1e-9 ? '0' : sgn(v, x => fd(x, step))}</text>`);
-    rows.forEach(([v, , n], i) => {
+    rows.forEach(([v, e, n], i) => {
       const y = yy(i), col = v === 'nature' ? NATURE : SKYC, m = c[`${i}.0`];
       if (i % 2 === 0) g.push(`<text class="big" x="0" y="${y - 21}" style="fill:${v === 'nature' ? NATURE : '#2a6fa8'}">${v === 'nature' ? 'Nature' : 'Sky'}</text>`);
-      g.push(`<text class="axis" x="0" y="${y + 4}" style="fill:${INK};font-size:13.5px">${n}</text><text class="num" x="${l - 12}" y="${y + 4}" text-anchor="end">${F(m)}</text>`
+      g.push(`<text class="axis" x="0" y="${y + 4}" style="fill:${INK};font-size:13.5px">${n}</text><text class="num" x="${l - 12}" y="${y + 4}" text-anchor="end">${F(m, tiny(d.e[e][v]))}</text>`
         + `<path d="M${X(c[`${i}.1`])} ${y}H${X(c[`${i}.2`])}" stroke="${col}" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>`
         + (v === 'nature' ? `<circle cx="${X(m)}" cy="${y}" r="6" fill="${col}" stroke="#fff" stroke-width="1.6"/>` : `<rect x="${X(m) - 5.4}" y="${y - 5.4}" width="10.8" height="10.8" rx="1.5" fill="${col}" stroke="#fff" stroke-width="1.6"/>`));
     });
     svg.innerHTML = g.join('');
   });
-  el.querySelector('.tb').innerHTML = `<table><tr><th>Rays of 100 regained (95% interval)</th><th>nature</th><th>sky</th></tr>${[['trees_full', 'Keep the trees'], ['half_removed', 'Halve the height']].map(([e, n]) => `<tr><td>${n}</td>${['nature', 'sky'].map(v => `<td>${iv(d.e[e][v], F)}</td>`).join('')}</tr>`).join('')}</table>`;
+  el.querySelector('.tb').innerHTML = `<table><tr><th>Rays of 100 regained (95% interval)</th><th>nature</th><th>sky</th></tr>${[['trees_full', 'Keep the trees'], ['half_removed', 'Halve the height']].map(([e, n]) => `<tr><td>${n}</td>${['nature', 'sky'].map(v => `<td>${iv(d.e[e][v], x => F(x, tiny(d.e[e][v])))}</td>`).join('')}</tr>`).join('')}</table>`;
 }
 
 // ------------------------------------------------------------------ a section through the new building
@@ -149,7 +150,7 @@ export function floors(el, d) {
     const edge = [[d.cap === 'half' ? 5 : 8, 'next to the station'], [d.cap === 'half' ? 4 : 7, 'within a quarter mile']];
     if (!slim) for (const [f, s] of edge) if (by[f]) g.push(`<text class="tick" x="${l + bw + 52}" y="${base - f * rowH + (s[0] === 'n' && d.cap === 'full' ? 4 : rowH / 2 + 4)}">${s}</text>`);
     const x0 = slim ? 0 : l - 34; g.push(`<path d="M${x0} ${base + 1}H${W - 8}" stroke="${INK}" stroke-width="2"/>`);
-    g.push(`<text class="big" x="${l}" y="${base + 30}">Homes that stand there today</text>`);
+    g.push(`<text class="big" x="${l}" y="${base + 30}">Homes around the stations today</text>`);
     today.forEach(q => g.push(bar(base + 40 + (2 - q.floor) * rowH, q.nature, q.sky, 1, q.floor, '', 't' + q.floor)));
     g.push(`<path d="M${x0} ${base + 41 + 2 * rowH}H${W - 8}" stroke="${INK}" stroke-width="2"/>`);
     svg.innerHTML = g.join('');

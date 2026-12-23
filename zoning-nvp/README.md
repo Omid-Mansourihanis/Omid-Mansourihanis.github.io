@@ -12,23 +12,24 @@ The page has two parts. The 3D block at the top is made up: you choose the heigh
 
 Everything runs in the browser from the files in `data/`. There is no server and no API key. The page uses the copy of three.js in `sari-zoning-3d/vendor`, so to try it locally, serve the root of this repository (for example `python3 -m http.server`) and open `http://localhost:8000/zoning-nvp/`.
 
-## Results of run 1
+## Results
 
 Rays of 100 per window. Homes picked at random with a new building within 30 m, a random quarter of the eligible lots rebuilt, 20 draws. In brackets: 95% intervals.
 
 | New buildings | Change in nature | Change in sky |
 |---|---|---|
-| full height, trees removed | -3.0 (-4.5 to -1.6) | -2.0 (-2.8 to -1.1) |
-| full height, trees kept | -2.0 (-3.3 to -0.7) | -2.2 (-3.1 to -1.3) |
-| half height, trees removed | -2.8 (-4.2 to -1.5) | -0.4 (-0.9 to +0.2) |
-| half height, trees kept | -1.8 (-3.1 to -0.6) | -0.7 (-1.2 to -0.2) |
+| full height, trees removed | -2.9 (-4.3 to -1.6) | -1.3 (-2.0 to -0.6) |
+| full height, trees kept | -1.8 (-3.0 to -0.6) | -1.6 (-2.3 to -0.9) |
+| half height, trees removed | -2.9 (-4.3 to -1.6) | -0.2 (-0.8 to +0.3) |
+| half height, trees kept | -1.8 (-3.0 to -0.6) | -0.7 (-1.2 to -0.2) |
 
-- **Keeping the trees** gives back 1.0 of the 3.0 rays of nature (0.4 to 2.0).
-- **Halving the height** gives back 0.2 of them (0.05 to 0.4), and 1.6 of the 2.0 rays of sky (1.1 to 2.1).
-- **All homes picked at random** in the zones or within 200 m of them lose 0.57 rays of nature on average (0.23 to 0.97).
-- **In the new buildings**, with the trees kept, floor 2 sees the most nature (41 of 100 rays) and floor 6 sees 31.
+- **Keeping the trees** gives back 1.1 of the 2.9 rays of nature (0.5 to 2.1).
+- **Halving the height** gives back 1.1 of the 1.3 rays of sky (0.7 to 1.5) and almost no nature (0.03).
+- **Windows that look straight at a new building** lose 10.3 rays of nature (4.9 to 16.7). Keeping the trees gives back 2.7 of them (0.7 to 6.4).
+- **All homes picked at random** in the zones or within 200 m of them lose 0.71 rays of nature on average (0.31 to 1.09).
+- **In the new buildings**, with the trees kept, 39 to 43 of 100 rays reach nature on the first three floors and 32 on floor 6.
 
-**Run 1 has a known error.** Building height was read from the top of the LiDAR surface inside the footprint, so a tree crown over a roof counted as roof. Some homes got window floors that do not exist, and some lots were left out as already tall. With floors 1 and 2 only, the average change for homes picked at random is -0.53 instead of -0.57, keeping the trees gives back 0.19 either way, and halving the height gives back 0.01 instead of 0.04. The current notebook corrects the heights; its results will replace these.
+These numbers come from version 2 of the notebook (December 23, 2026). The first run, online for a few hours, read building heights from the top of the LiDAR surface, so tree crowns over roofs counted as roof. Version 2 reads the height of the roof itself. The loss of nature near a new building stayed about the same (-2.9 instead of -3.0), halving the height now gives back 0.03 of it instead of 0.17, and 509 lots that had been left out as already tall came in.
 
 ## Method
 
@@ -39,7 +40,7 @@ Rays of 100 per window. Homes picked at random with a new building within 30 m, 
 | New building | one per lot on half of it, 10 ft from the street and the rear, 4 ft from the sides. Full height: 9, 7 or 6 floors. Half height: 5, 4 or 3 floors |
 | Trees | removed: every tree on the lot goes and leaves bare ground. Kept: crowns outside the new building and 2 m around it stay |
 | Rays | 2,000 per window position over a 2 m LiDAR surface, as on the [Window NVP](../window-nvp/) page |
-| Homes | 300 residential buildings picked at random in or near the zones, plus the subsidized, senior and comparison buildings of the Window NVP study there. A home whose own lot is rebuilt is left out of that draw |
+| Homes | 300 residential buildings picked at random in or near the zones, plus the subsidized, senior and comparison buildings of the Window NVP study there. Floors: height of the roof without tree crowns, divided by 3 m. A home whose own lot is rebuilt is left out of that draw |
 | Lots rebuilt | a random quarter of the eligible lots, 20 draws, and all of them as an upper bound |
 | Intervals | combine the draws of lots with a resampling of census tracts |
 
@@ -53,15 +54,14 @@ Rays of 100 per window. Homes picked at random with a new building within 30 m, 
 | `data/lots_by_station.csv` | why lots were left out, by station |
 | `data/stats.json`, `data/zones.json` | numbers and zones behind the page |
 | `js/rays.js`, `js/block-model.js` | the ray casting and the made-up block |
-| `notebook/StreetNVP_07_zoning_scenarios.ipynb` | the current Colab notebook, with corrected building heights; it needs the surface built by the [Window NVP notebook](../window-nvp/notebook/) |
-| `notebook/StreetNVP_07_zoning_scenarios_run1.ipynb` | the version that made the numbers of run 1 |
+| `notebook/StreetNVP_07_zoning_scenarios.ipynb` | the Colab notebook (version 2); it needs the surface built by the [Window NVP notebook](../window-nvp/notebook/) |
 
 No lot, address or single building is listed anywhere, so that no owner or tenant reads the scenario as a plan for their home. Groups of fewer than five buildings are left out.
 
 ## Checks
 
 - A small scene with a known answer: rays match the exact geometry within 0.007 in all four scenarios.
-- Before anything is built, the surface gives the window NVP of the earlier study again: 37,213 window positions, all identical.
+- Before anything is built, the surface gives the window NVP of the earlier study again: 27,756 window positions, all identical.
 - After all scenarios, the surface was back to its first state, value by value.
 - The rays of the page's 3D block match a separate calculation in Python for all 90 combinations of window, floor, distance and scenario.
 

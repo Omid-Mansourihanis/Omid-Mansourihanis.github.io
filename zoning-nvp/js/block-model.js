@@ -1,5 +1,5 @@
 // The made-up block: one lot that may be rebuilt, the houses around it, their trees, and the windows that look at it.
-// The lot has the size of the median eligible lot of the study (18.3 x 42.2 m, 772 m2); setbacks, coverage and heights are
+// The lot (18.3 x 42.2 m, 772 m2) is as large as the median eligible lot of the study (770 m2); setbacks, coverage and heights are
 // those of the notebook. Everything else is invented. Metres; x along the street, y away from it (the street is y < 0).
 import { windowRays, toWorld, cast, shares } from './rays.js';
 

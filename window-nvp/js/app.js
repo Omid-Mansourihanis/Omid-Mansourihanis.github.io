@@ -19,7 +19,7 @@ const VCLS = [['other', '#d4d4d4'], ['trees and shrubs', '#2e9e4f'], ['lawn or l
   ['buildings', '#7d7f83'], ['ground', '#b9ad9f'], ['sky', '#a9cbe8'], ['far', '#e4e4e4']];
 const VLEGEND = [['trees and shrubs', [1]], ['lawn or low plants', [2]], ['water', [3]], ['sky', [6]], ['buildings', [4]], ['ground', [5]], ['other', [0, 7]]];
 const NS = 'http://www.w3.org/2000/svg';
-const DATA_V = '2026-12-22a';   // raise when data/ changes, so browsers never mix old and new files
+const DATA_V = '2026-12-23a';   // raise when data/ changes, so browsers never mix old and new files
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EMPTY = { type: 'FeatureCollection', features: [] };
 
@@ -271,7 +271,7 @@ function renderTiles() {
   const c = stats.counts, md = stats.medians, main = model('main'), size = model('size');
   const rows = [
     [`${f2(md.target)} <small>vs</small> ${f2(md.comparison)}`, `Median window NVP of building floors: ${c.targets} subsidized or senior buildings (${c.properties} properties) and ${c.comparisons} comparison buildings`],
-    [`${s3(main.coef)}`, `Subsidized minus comparison, city and floor held fixed (95% interval ${s3(main.lo)} to ${s3(main.hi)}); ${s3(size.coef)} with footprint and height also held fixed`],
+    [`${s3(main.coef)}`, `Subsidized minus comparison, city and floor held fixed (95% interval ${s3(main.lo)} to ${s3(main.hi)}); ${s3(size.coef)} (${s3(size.lo)} to ${s3(size.hi)}) with footprint and height also held fixed`],
     [`${int(c.window_points)}`, `window points on every wall and floor, ${int(c.rays_per_point)} rays each`],
   ];
   $('#tiles').innerHTML = rows.map(([n, t]) => `<div class="tile"><div class="num">${n}</div><div class="txt">${t}</div></div>`).join('');
@@ -381,17 +381,18 @@ function fillText() {
   const fill = (k, html) => { const el = $(`[data-fill="${k}"]`); if (el) el.innerHTML = html; };
   const md = stats.medians, mn = model('main'), sz = model('size'), el = model('elderly'), ot = model('other'), pm = stats.paired.median;
   const neg = x => f3(-x);
-  if (mn.coef != null) fill('summary', `Windows of subsidized and senior buildings see less nature than windows of comparison buildings in the same cities. The median window NVP of their floors is ${f2(md.target)}, against ${f2(md.comparison)}. With city and floor held fixed, it is lower by ${neg(mn.coef)} (95% interval ${neg(mn.hi)} to ${neg(mn.lo)}), and by ${neg(sz.coef)} (${neg(sz.hi)} to ${neg(sz.lo)}) once footprint and height are held fixed too, so part of the gap goes with their larger and taller buildings. The gap is in the properties that are not for elderly residents (${s3(ot.coef)}, interval ${s3(ot.lo)} to ${s3(ot.hi)}); senior housing shows none (${s3(el.coef)}, ${s3(el.lo)} to ${s3(el.hi)}). Against each building's own three comparison buildings, floor by floor, the difference is smaller and less certain: median ${s3(pm.est)} (${s3(pm.lo)} to ${s3(pm.hi)}).`);
+  if (mn.coef != null) fill('summary', `Windows of subsidized and senior buildings see less nature than windows of comparison buildings in the same cities. The median window NVP of their floors is ${f2(md.target)}, against ${f2(md.comparison)}. With city and floor held fixed, it is lower by ${neg(mn.coef)} (95% interval ${neg(mn.hi)} to ${neg(mn.lo)}). Subsidized buildings are larger and taller; once footprint and height are held fixed too, the gap is ${s3(sz.coef)} (${s3(sz.lo)} to ${s3(sz.hi)})${sz.hi > 0 ? ', an interval that includes zero' : ''}. The gap is in the properties that are not for elderly residents (${s3(ot.coef)}, interval ${s3(ot.lo)} to ${s3(ot.hi)}); senior housing shows none (${s3(el.coef)}, ${s3(el.lo)} to ${s3(el.hi)}). Against each building's own three comparison buildings, floor by floor, the difference is smaller and not certain: median ${s3(pm.est)} (${s3(pm.lo)} to ${s3(pm.hi)}).`);
   const ss = stats.street_summary || {}, v2 = ss.v2;
   if (v2) fill('levels', `At street level, the LiDAR finds more nature than the photos at the same points (median ${f2(v2.median)} against ${f2(ss.image.median)}), though it ranks the places much like the photos do (Spearman ${f2(v2.spearman)}). The surface has no gaps in tree crowns and misses cars, fences and poles, so window NVP levels are likely too high in the same way. The comparison between the two groups uses the same method for both, but it would still shift if this error differs between their surroundings.`);
   fill('housing', `${c.properties} properties in the four cities (${c.lihtc} LIHTC, ${c.hud_mf} HUD multifamily, ${c.hud_202} Section 202; some are on more than one list), ${c.elderly} of them for elderly residents: ${CITIES.map(n => `${n} ${by[n] ?? 0}`).join(', ')}. They have ${c.targets} buildings in the LiDAR.`);
+  fill('pairs', `${int(c.pairs_within_one_floor)} of the ${int(c.comparisons)} still are after the correction, and with only those the gap is ${s3(model('pairs').coef)}`);
   const ly = c.lidar || {};
   fill('lidar', `The 2020 survey covers ${ly['2020'] ?? 0} of the properties and the 2023 survey ${ly['2023'] ?? 0}.`);
   const cr = stats.crowns;
   const mil = x => (x / 1e6).toFixed(1) + ' million';
   fill('crowns', cr ? `Here ${mil(cr.assumed)} cells of taller vegetation got an assumed base at ${f2(cr.ratio)} times their height (at least 2 m), the median of ${mil(cr.ratio_from_cells)} cells where the base is visible; ${mil(cr.over_buildings)} crown cells overhang roofs.` : '');
   fill('version', stats.version === 'v2'
-    ? 'This is version 2 of the analysis. Version 1 left out the ground under tree crowns, so rays going down met leaves instead of the ground and NVP came out far too high; the street check above shows both versions.'
+    ? 'This is version 2 of the analysis. Version 1 left out the ground under tree crowns, so rays going down met leaves instead of the ground and NVP came out far too high; the street check above shows both versions. On December 23, 2026 the building heights were corrected: a tree crown over a roof had counted as roof, so ' + (stats.heights ? int(stats.heights.buildings_changed) : 'many') + ' of the 700 buildings had floors that do not exist. Those floors are gone; the values of the real floors are the same as before. The gap was -0.045 and is now ' + s3(mn.coef) + ', with a wider interval.'
     : 'Draft: these numbers come from version 1 of the analysis, which left out the ground under tree crowns. They will be replaced.');
 }
 
@@ -642,7 +643,7 @@ function chartFloor() {
   const cats = ['1', '2', '3', '4+', 'all'].filter(c => rows.some(r => r.floor === c));
   const get = (c, g) => rows.find(r => r.floor === c && r.group === g);
   const dif = c => stats.diffs.find(d => d.floor === c && d.measure === col);
-  const title = { nvp: 'Less nature on every floor of subsidized and senior buildings', can: 'The same with trees, shrubs and water only',
+  const title = { nvp: 'Less nature on every floor of subsidized and senior buildings, clearly so on the first', can: 'The same with trees, shrubs and water only',
     fru: 'The same inside the window frustum', sky: 'About the same amount of sky' }[state.meas];
   fig.innerHTML = `<h4>${title}</h4><p class="sub">${M.label === 'Sky' ? 'Sky share' : M.label} by floor: median of building floors (dot) with a 95% interval from resampling census tracts (line). Blue: subsidized and senior housing; grey: comparison buildings. The chart follows the map's color choice; hover for the numbers.</p>`;
   const W = 368, H = 222, m = { l: 34, r: 6, t: 12, b: 40 };
@@ -672,7 +673,7 @@ function chartFloor() {
 
 function chartModels() {
   const fig = $('#ch-models'), ms = stats.models.filter(m => m.coef != null);
-  fig.innerHTML = `<h4>The gap holds for every measure, but not for senior housing</h4><p class="sub">Subsidized minus comparison, in window NVP from a regression with city and floor held fixed, errors clustered by census tract: estimate (dot) and 95% interval (line). Left of the dashed line: less nature for subsidized and senior housing.</p>`;
+  fig.innerHTML = `<h4>Every check points the same way; for senior housing the gap is close to zero</h4><p class="sub">Subsidized minus comparison, in window NVP from a regression with city and floor held fixed, errors clustered by census tract: estimate (dot) and 95% interval (line). Left of the dashed line: less nature for subsidized and senior housing.</p>`;
   const W = 368, rh = 21, m = { l: 168, r: 18, t: 6, b: 38 }, H = m.t + m.b + rh * ms.length;
   const lim = Math.max(0.05, Math.ceil(Math.max(...ms.map(m_ => Math.max(Math.abs(m_.lo), Math.abs(m_.hi)))) * 20) / 20);
   const x = v => m.l + (v + lim) / (2 * lim) * (W - m.l - m.r);
