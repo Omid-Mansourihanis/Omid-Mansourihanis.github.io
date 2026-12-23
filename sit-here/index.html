@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sit here: sun and shade on New York's street benches</title>
+<link rel="canonical" href="https://omid-mansourihanis.github.io/sit-here/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/sit-here/">
+<meta property="og:title" content="Sit here: sun and shade on 5,274 New York benches">
+<meta property="og:description" content="Fly from the whole city down to one bench, drag the sun, and watch the shadows move around the seat.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/sit-here/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sign that says Sit here beside a 3D paper model of W 135 Street with the path of the sun above it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Fly from the whole of New York down to any of 5,274 street benches, watch the shadows move around it, and see when the sun reaches the seat.">
+<meta name="theme-color" content="#1f62c4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f62c4'/%3E%3Ccircle cx='45' cy='18' r='10' fill='%23ffc926'/%3E%3Cpath d='M8 38h48v6H8zM14 44h5v12h-5zM45 44h5v12h-5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2026-12-23a">
+</head>
+<body data-view="city">
+<main id="app">
+<section id="stage" aria-label="New York's street benches in 3D">
+ <canvas id="gl" tabindex="0" aria-label="A 3D picture of New York with one light for every street bench. Press a light to go to that bench. Drag to move, scroll or pinch to zoom."></canvas>
+ <div id="labels" aria-hidden="true"></div>
+ <div id="flag" aria-hidden="true"><p><b id="f-a"></b><span id="f-b"></span></p></div>
+ <div id="tip" aria-hidden="true"></div>
+
+ <div id="left">
+ <header id="head">
+  <h1 class="sign"><span>Sit</span> <span>here</span><svg viewBox="0 0 120 14" aria-hidden="true"><path d="M2 7 14 0v4.6h92V0l12 7-12 7V9.4H14V14z"/></svg></h1>
+  <p id="say">At <b>2:00 PM</b> on a clear <b>21 July</b>, <br><b>64 of every 100</b> New York street benches are in direct sun.</p>
+ </header>
+
+ <div id="try">
+  <button id="take" data-id="SEAT.2025.0658">Take a seat</button>
+  <div class="find"><input id="find" type="search" autocomplete="off" placeholder="Find a street or address" aria-label="Find a street or address" role="combobox" aria-expanded="false" aria-controls="found" aria-autocomplete="list"><div id="found" role="listbox" aria-label="Benches" hidden></div></div>
+  <ul id="visit"><li><button data-go="SEAT.2025.0658" data-k="0">Two sides of W 135 Street</button></li><li><button data-go="SEAT.2014.0328" data-k="0">Sun all day on Metropolitan Avenue</button></li><li><button data-go="SEAT.2026.0727" data-k="0">Below the towers of Madison Avenue</button></li><li><button data-go="SEAT.2016.0228" data-k="3">Under the viaduct at 12 Avenue</button></li><li><button data-go="SEAT.2013.0406" data-k="2">Under one big tree on York Street</button></li></ul>
+ </div>
+
+ <div id="place">
+  <h2 id="p-name"></h2>
+  <p id="p-more"></p>
+  <p id="p-now" aria-live="polite"></p>
+  <div class="go"><button id="shade">Nearest shade now</button><button id="sunny">Nearest sun now</button><button id="any">Any bench</button></div>
+  <p id="p-note" role="status"></p>
+  <p class="how"><span class="h-street">Drag to turn. Drag the sun to change the hour.</span><span class="h-seat">Drag to look around. The gold line is the sun this seat gets.</span></p>
+ </div>
+
+ </div>
+
+ <p id="by">By <a href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, Texas Tech University</p>
+
+ <div id="view" role="group" aria-label="View"><button data-v="city" aria-pressed="true">City</button><button data-v="street" aria-pressed="false">Street</button><button data-v="seat" aria-pressed="false">Seat</button></div>
+ <p id="hint">Each light is a bench. The taller it stands, the more sun it gets that day. Press one to go there.</p>
+ <ul id="key">
+  <li data-k="0">Direct sun <b id="k-sun"></b></li><li data-k="2">Tree shade <b id="k-tree"></b></li><li data-k="1">Building shade <b id="k-bld"></b></li><li data-k="3">Under tracks or a road <b id="k-deck"></b></li>
+  <li class="bars"><label for="bars"><input type="checkbox" id="bars"> Leaning bars too</label></li>
+ </ul>
+ <p id="wait">Loading the benches <span id="got"></span></p>
+ <p id="no3d">This browser cannot draw the moving 3D picture. This is a still. The search, the receipts and the findings work without it.</p>
+
+ <section id="time" aria-label="Hour and day">
+  <button id="play" aria-label="Play the day"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M7 4v16l13-8z"/><path class="s" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+  <output id="clock" for="hour">2:00 PM</output>
+  <div class="day"><canvas id="prof"></canvas><input type="range" id="hour" min="300" max="1260" step="10" value="840" aria-label="Hour of the day"></div>
+  <div id="date"><label for="doy" id="dlab">21 July</label><input type="range" id="doy" min="1" max="365" value="202" aria-label="Day of the year"><button id="jul" aria-pressed="true">21 Jul</button><button id="jan" aria-pressed="false">21 Jan</button></div>
+  <button id="down">What the benches show</button><button id="paperbtn">Receipt</button>
+ </section>
+</section>
+
+<aside id="slot" aria-label="Receipt of the bench">
+ <article id="paper">
+  <h2>SIT HERE</h2>
+  <p class="c" id="r-where"></p>
+  <p class="c" id="r-id"></p>
+  <hr>
+  <canvas id="ink" width="300" height="84" role="img" aria-label="The view all around from the seat"></canvas>
+  <p class="h" aria-hidden="true"><span>N</span><span>E</span><span>S</span><span>W</span><span>N</span></p>
+  <p id="now"></p>
+  <p id="r-day" class="c"></p>
+  <canvas id="code" role="img" aria-label="The day as a bar code: a bar means shade, a gap means direct sun"></canvas>
+  <p class="h" aria-hidden="true"><span>6</span><span>8</span><span>10</span><span>noon</span><span>2</span><span>4</span><span>6</span><span>8</span></p>
+  <dl id="r-hours"></dl>
+  <hr>
+  <p>IN DIRECT SUN</p><p id="r-times"></p>
+  <hr>
+  <p>YOU SEE</p><dl id="r-view"></dl>
+  <hr>
+  <p class="c" id="r-rail" hidden>Rail tracks run next to this bench. The model may miss part of them.</p>
+  <p class="c" id="r-sure"></p>
+  <p class="c">A model of a clear day. Nobody has checked this bench on the street.</p>
+  <p class="c"><a id="r-sv" href="#" target="_blank" rel="noopener">See it in Street View</a></p>
+  <p class="c">THANK YOU FOR SITTING</p>
+ </article>
+ <div id="act"><button id="copy">Copy receipt</button><button id="link">Copy link</button><button id="print" hidden>Print receipt</button></div>
+</aside>
+</main>
+
+<div id="read">
+<section class="band sunny"><div class="in pair">
+ <div>
+  <h2>Two benches stand on two sides of W 135 Street. One gets 9 h 40 of July sun, the other 4 h 30</h2>
+  <p>They are the same model, installed on the same day in October 2025, and stand 21 m apart. A list of benches counts them as equal. The street does not: the one on the north side looks over the road to the sun, the one on the south side sits below a wall that hides it from 12:30 PM on.</p>
+  <p>In January the north bench has 1.8 hours of sun between 10 AM and 4 PM. The south bench has none.</p>
+  <button class="big" data-go="SEAT.2025.0658" data-day="202" data-min="450" data-play="450">Watch the day on W 135 Street</button>
+ </div>
+ <figure>
+  <h3>Direct sun on 21 July</h3>
+  <div class="bar"><p>North side <span>9:50 AM to 7:10 PM, 7:30 PM to 7:50 PM</span></p><div><i style="left:28.89%;width:62.22%"></i><i style="left:93.33%;width:2.22%"></i></div></div><div class="bar"><p>South side <span>8 AM to 12:30 PM</span></p><div><i style="left:16.67%;width:30.00%"></i></div></div><div class="bar hrs" aria-hidden="true"><span style="left:3.33%">6 AM</span><span style="left:23.33%">9 AM</span><span style="left:43.33%">noon</span><span style="left:63.33%">3 PM</span><span style="left:83.33%">6 PM</span></div>
+  <figcaption>Both benches can be seen in Google Street View's photo of August 2026.</figcaption>
+ </figure>
+</div></section>
+
+<section class="band shady"><div class="in">
+ <h2>A typical bench on the north side gets 2.6 more hours of July sun</h2>
+ <p class="lead">Every dot is one of 5,274 benches. The further right, the more hours of direct sun it gets. Sort them your own way.</p>
+ <div class="sorts"><div role="group" aria-label="Sort the benches by"><button data-sort="side" aria-pressed="true">Side of the street</button><button data-sort="back" aria-pressed="false">With or without a back</button><button data-sort="borough" aria-pressed="false">Borough</button><button data-sort="heat" aria-pressed="false">Heat vulnerability</button></div><div role="group" aria-label="Month"><button data-month="jul" aria-pressed="true">July</button><button data-month="jan" aria-pressed="false">January</button></div><label id="nomanwrap" for="noman" hidden><input type="checkbox" id="noman"> Leave out Manhattan</label></div>
+ <canvas id="dots" role="img" aria-label="Benches as dots, sorted by their hours of direct sun. On 21 July the median is 6.8 hours on the north side, 5.0 on the east side, 4.7 on the west side and 4.2 on the south side."></canvas>
+ <p id="dotcap" class="cap"></p>
+ <div class="three">
+  <div><h3>North side, south side</h3><p>On 21 July a bench on the north side of a street has a median of 6.8 hours of direct sun between 10 AM and 6 PM. On the south side it has 4.2. In January the north side keeps 2.7 hours and the south side none.</p><button data-sort="side">Sort by side</button></div>
+  <div><h3>Benches with a back are more often under a tree</h3><p>At 2 PM in July, 55% of the benches with a back are in direct sun, against 72% of the backless ones. The gap appears in all five boroughs, and most of it is tree shade. The city's list does not say why.</p><button data-sort="back">Sort by back</button></div>
+  <div><h3>What did not hold: heat</h3><p>Do hotter neighborhoods have sunnier benches? At first they seem to: 56% of benches are in direct sun at 2 PM in the ZIP areas with the lowest heat vulnerability and 68% in the areas with the highest. Leave out Manhattan and the two shares are 64% and 68%, a gap too small to tell from chance. Most of the difference came from Manhattan's tall buildings, so this page makes no claim about heat and fairness.</p><button data-sort="heat">Sort by heat vulnerability</button></div>
+ </div>
+</div></section>
+
+<section class="band leafy"><div class="in split">
+ <div><h2>At 2 PM trees shade more than twice as many benches as buildings do</h2><p>Take the trees away and 88 of every 100 benches would be in direct sun at that hour. Now it is 64.</p></div>
+ <div class="stack" role="img" aria-label="At 2 PM on 21 July: direct sun 64 percent, tree shade 24 percent, building shade 10 percent, under tracks or a road 1 percent"><div class="" style="flex:64.3;background:#ffc926"><b>64</b>in direct sun</div><div class="" style="flex:23.9;background:#7fd08c"><b>24</b>tree shade</div><div class="" style="flex:10.3;background:#9fb0ea"><b>10</b>building shade</div><div class="d" style="flex:1.4;background:#ff9b7a"></div></div>
+</div></section>
+
+<section class="band plain"><div class="in">
+ <h2>How each bench was measured, and what the model does not know</h2>
+ <div class="two">
+  <div>
+   <p>The benches are the ones in the seating list of the city's Department of Transportation, 5,909 rows downloaded on 23 December 2026; 634 of them are leaning bars and are counted apart. For each one a surface of 1 m cells was built from the city's building footprints and roof heights, the 2021 land cover map (tree canopy, roads, paving) and airborne LiDAR for the ground, tree heights and elevated tracks and roads.</p>
+   <p>From 1.2 m above the ground, about the eye height of a seated person, rays go to every part of the sky where the sun can be, one degree apart, and 2,000 more go all around for the view. This page looks up the sun's position for the day and hour you choose.</p>
+   <p>On a made-up town with a known answer, sun or no sun was right for 98% of seats and times on 21 July.</p>
+   <p>The 3D streets are drawn from the same data within 40 m of each bench, with straightened walls. Their moving shadows give the measured answer at the seat for 96% of the hours; the lit or shaded bench, the sign and the receipt always show the measurement. Windows, leaves, trunks, the columns under tracks, the person and the way a bench faces are drawn for the eye: the data does not hold them.</p>
+  </div>
+  <div>
+   <p><b>Preliminary, not peer reviewed, not checked on the street.</b> Buildings are as high as the city list says, or lower where the LiDAR sees a lower roof on a building from before the flight. Newer towers with a low base are still too bulky.</p>
+   <p>The sky is always clear here. Sidewalk sheds, awnings, umbrellas, trucks and bus shelters are missing; 16 seats stand in a bus shelter by their address. Tree heights come mostly from LiDAR flown in 2013 and 2014, and a bare winter tree still counts as tree shade.</p>
+   <p>Position matters: from eight points 3 m around a bench the answer at 2 PM stays the same for 56% of benches, though the citywide share barely moves (64% in direct sun). The list gives the side of the street, not the way a bench faces. It may also hold benches that are gone or not placed yet: 1,295 of them have no installation date.</p>
+   <p>Twelve benches drawn at random were looked up in Google Street View on 23 December 2026. Only four spots could be seen clearly in a recent photo. A bench stood at two of them. No bench could be seen at the other two, and the city's list has no installation date for one of these. One of the twelve spots lay under a sidewalk shed that the model does not know. The five benches named on the first screen were looked up as well, and each can be seen in a photo from 2024 or 2026.</p>
+   <p>115 benches stand next to rail tracks that the model may have missed in part. Their receipts say so, and leaving them out does not change the citywide share.</p>
+  </div>
+ </div>
+ <p class="credit">Data: NYC DOT, NYC OTI and NYC Department of Health through NYC Open Data; USGS 3DEP; land cover of New York City 2021, The Nature Conservancy and University of Vermont Spatial Analysis Lab, CC BY-NC-SA 4.0. City outlines: NYC Health. Made by <a href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, Texas Tech University, 2026. Fonts: Overpass, SIL Open Font License. Triangles: earcut, ISC License.</p>
+</div></section>
+</div>
+<script type="importmap">{"imports":{
+ "./js/sun.js":"./js/sun.js?v=2026-12-23a",
+ "./js/data.js":"./js/data.js?v=2026-12-23a",
+ "./js/scene.js":"./js/scene.js?v=2026-12-23a",
+ "./js/mesh.js":"./js/mesh.js?v=2026-12-23a",
+ "./js/paint.js":"./js/paint.js?v=2026-12-23a",
+ "./js/chart.js":"./js/chart.js?v=2026-12-23a",
+ "./js/earcut.js":"./js/earcut.js?v=2026-12-23a"}}</script>
+<script type="module" src="js/app.js?v=2026-12-23a"></script>
+</body>
+</html>
