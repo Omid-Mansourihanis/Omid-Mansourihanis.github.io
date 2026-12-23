@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Same megawatts, different neighbors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/data-center-neighbors/">
+<meta name="description" content="Place a data center in Northern Virginia, move it, and watch who lives next to it. Every dot is one person. With counts for 1,848 data centers in the United States and PNNL's modeled sites for 2035.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/data-center-neighbors/">
+<meta property="og:title" content="Same megawatts, different neighbors">
+<meta property="og:description" content="Place a data center in Northern Virginia, move it a few hundred meters, and watch who lives next to it.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/data-center-neighbors/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white data center on dark green land. The people who live around it are pink dots, and there are 2,575 of them within 500 meters.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#133d32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c5042'/%3E%3Crect x='12' y='16' width='40' height='14' fill='%23fff'/%3E%3Crect x='12' y='35' width='40' height='14' fill='%23fff'/%3E%3Ccircle cx='54' cy='54' r='6' fill='%23ff2f8b'/%3E%3Ccircle cx='38' cy='57' r='4' fill='%23ff86bc'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/stick-no-bills-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2026-12-23">
+</head>
+<body data-mode="lot">
+<main>
+<section id="stage" aria-label="A map of Northern Virginia with a data center you can move">
+ <div id="view">
+  <canvas id="gl" tabindex="0" aria-label="A tilted map of Northern Virginia. Every dot is one person. A white data center stands in the middle, and the people within 1,000 meters of it are pink. Drag it, press a new spot, or use the arrow keys."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <p id="key"><span class="c">Within</span><span class="c"><i style="--c:var(--near3)"></i>250 m</span><span class="c"><i style="--c:var(--near2)"></i>500 m</span><span class="c"><i style="--c:var(--near1)"></i>1,000 m</span><span><i class="far"></i><span id="per">One dot, one person</span></span><span><i class="wire"></i>Power line</span></p>
+  <p id="hint" aria-hidden="true">Hold Ctrl to zoom with the wheel</p>
+  <div id="wait" role="status"><i></i>Placing 2.5 million people</div>
+  <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="tilt">Top view</button></div>
+  <div id="tip" class="tip" aria-hidden="true"></div>
+ </div>
+ <div id="text">
+  <h1>Same megawatts, different neighbors</h1>
+  <p id="say">A model from a federal lab (PNNL) puts a data center here, near Leesburg, by 2035. It is not a plan.</p>
+  <p id="count"><output id="n" aria-live="off">2,575</output><span id="unit">people in 802 homes live within 500 m of it</span></p>
+  <div class="row" id="acts"><button id="move" class="main">Move it nearby</button><button id="undo" hidden>Put it back</button><button id="next">Another 2035 site</button></div>
+  <p id="note"></p>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <figure id="trade"><figcaption></figcaption><svg role="img"></svg></figure>
+  <div id="places" class="row" hidden><button data-fly="-77.4745,39.0205,.075">Ashburn</button><button data-fly="-77.2155,38.9165,.13">Tysons</button><button data-fly="-77.5290,38.7520,.075">Manassas</button></div>
+ </div>
+ <div id="bar">
+  <div id="lotset"><label>Lot <select id="side"><option value="150">150 m, one hall</option><option value="300" selected>300 m, 1 million sq ft</option><option value="600">600 m, a campus</option></select></label><label class="check"><input type="checkbox" id="same"> Keep the same substation</label></div>
+  <div class="seg" role="group" aria-label="Whose neighbors to light up"><button data-mode="lot" aria-pressed="true">This lot</button><button data-mode="today" aria-pressed="false">Today's 335 buildings</button><button data-mode="sites" aria-pressed="false">69 sites for 2035</button></div>
+ </div>
+</section>
+
+<section class="band white"><div class="in">
+ <h2>Across the country, another lot nearby does more than another region</h2>
+ <div class="split">
+  <div class="words">
+   <p>PNNL, the Pacific Northwest National Laboratory, models where new data centers could go by 2035. One of its settings says how strongly they stay close to today's markets. At high growth every setting has 909 sites, with the same number in each state, but in other places.</p>
+   <p>The open dot is the average number of people within 500 m where the model puts the sites. The pink dot is the average after each site moves to a good lot within 2 km.</p>
+   <p>Starting from today's markets, the cheapest places lower the count by 37%. A good lot nearby lowers it by 71%. With people spread evenly over their census blocks the two are 40% and 65%.</p>
+   <div class="seg light" role="group" aria-label="Area"><button data-area="US" aria-pressed="true">The country, 909 sites</button><button data-area="VA" aria-pressed="false">Virginia, 206 sites</button></div>
+  </div>
+  <figure><svg id="c-lot" role="img" style="height:350px"></svg><figcaption>People within 500 m per site. Bars show 95% intervals.</figcaption></figure>
+ </div>
+ <div class="split flip">
+  <figure><svg id="c-gap" role="img" style="height:250px"></svg><figcaption>How much more a good lot nearby lowers the count than the cheapest places do, in percentage points, with 95% intervals. Filled: the whole interval is above zero.</figcaption></figure>
+  <div class="words">
+   <h3>With Virginia, the answer is still "not clear"</h3>
+   <p>The rule was written before the first run. Four intervals, for the country and for Virginia with two ways of counting, all have to stay above zero. Three do. The fourth, Virginia with people spread evenly over their census blocks, runs from &minus;2 to 193.</p>
+   <p>Virginia's sites fall in only eight squares of 50 km, so its intervals are wide.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band pale"><div class="in split">
+ <div class="words">
+  <h2>The first 500 meters do the most</h2>
+  <p>Let every site move up to 500 m, and the average for sites close to today's markets falls from 379 people to 200. At 2 km it is 56. Here each site, on its own, takes the lot with the fewest neighbors within its reach.</p>
+  <p>The substation can stay the same too. In Virginia, with only the lots within 2 km of the substation closest to the site, a good lot still lowers the count by 63%, with an interval of 35% to 81%.</p>
+ </div>
+ <figure><svg id="c-far" role="img" style="height:340px"></svg><figcaption>People within 500 m per site, 909 sites, by how far each one may move.</figcaption></figure>
+</div></section>
+
+<section class="band white" id="today"><div class="in">
+ <h2>The average building in Fairfax has more than three times the neighbors of one in Loudoun</h2>
+ <p class="lead">Every dot is one of the 335 data center buildings mapped in Northern Virginia. Loudoun has 227 of them. Half of these have fewer than 20 people within 500 m, and 58 have nobody. Fairfax has 32, among them four in Tysons that weigh heavily: without them its average is 2.2 times that of Loudoun.</p>
+ <figure><svg id="c-nova" role="img" style="height:420px"></svg><figcaption>People within 500 m of each building, counted on real building outlines as on the map, on a square root scale. The pink line is the average, the short dark line the median. Press a dot to see the building on the map.</figcaption></figure>
+</div></section>
+
+<section class="band turf" id="country"><div class="in">
+ <h2>Loudoun has 227 buildings. King County, Washington, has 15 and far more neighbors</h2>
+ <div class="split wide">
+  <div>
+   <div class="row tools"><div class="seg" role="group" aria-label="Which data centers"><button data-when="now" aria-pressed="true">Today</button><button data-when="2035" aria-pressed="false">2035</button></div>
+    <label id="g-lab" hidden>Growth <select id="growth"><option value="low">low, 222 sites</option><option value="moderate">moderate, 328 sites</option><option value="high" selected>high, 909 sites</option><option value="higher">higher, 1,870 sites</option></select></label>
+    <label id="r-lab" hidden><span>Cheapest places</span><input type="range" id="rule" min="0" max="4" step="1" value="4" aria-label="From the cheapest places to today's markets"><span>Today's markets</span></label></div>
+   <figure id="us"><canvas id="usmap" role="img" aria-label="Map of the lower 48 states with one circle for every data center. Larger circles have more people within 500 meters."></canvas><div class="tip" id="ustip" aria-hidden="true"></div></figure>
+   <p id="us-say" class="lead" aria-live="polite"></p>
+  </div>
+  <figure><div id="pairs"></div><figcaption>Counties with the most data center buildings or the most neighbors. People within 500 m of at least one building.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band white"><div class="in split">
+ <div class="words">
+  <h2>Near them, children are a smaller share and Asian residents a larger one</h2>
+  <p>Each row compares two shares: among people within 500 m of a data center building, and among everyone in the same 241 counties. At 1 the two are equal.</p>
+  <p>These are averages over very different places. They do not say who came first, or why.</p>
+ </div>
+ <figure><svg id="c-who" role="img" style="height:300px"></svg><figcaption>Share near a building divided by the share in the counties, with 95% intervals. Filled: the whole interval is on one side of 1. 2020 Census.</figcaption></figure>
+</div></section>
+
+<section class="band rose"><div class="in">
+ <h2>What this page cannot tell you</h2>
+ <div class="four">
+  <div><h3>Near does not mean harmed</h3><p>The page counts residents close to a site. People who only work or study there are missing. It has no measured noise, no air quality and no health data, and it leaves out the people who live near the power plants behind the electricity.</p></div>
+  <div><h3>2035 is a model</h3><p>PNNL's model places a standard building of 1 million square feet within 0.8 km of developed land. It does not count neighbors. PNNL says the sites stand for regions and <a href="https://www.osti.gov/biblio/2571680">advises against using single locations for local planning</a>. Take one site as an example and the averages as the result.</p></div>
+  <div><h3>Open does not mean for sale</h3><p>The page looks for buildings, homes, water, parks and other data centers on a 50 m grid. It cannot see zoning, owners, prices, grid capacity or slope. The notebook behind this page does check slope and rejects some lots that the page offers, for example along the Occoquan. Neither tests a lot for flood risk or fiber, as PNNL does for its sites.</p></div>
+  <div><h3>Today's map has gaps</h3><p>The atlas comes from OpenStreetMap. It misses buildings and holds no megawatts. "Same megawatts" means the same building in another place.</p></div>
+ </div>
+</div></section>
+
+<section class="band white" id="method"><div class="in">
+ <h2>How the neighbors were counted</h2>
+ <div class="two">
+  <div>
+   <p>People and homes come from the 2020 Census, block by block. All 47 state files used here add up to the published totals. Distance runs from the edge of the building or lot, not from its middle. A block that is only partly inside counts by its share.</p>
+   <p>Blocks can be large, so the people in them were placed in three ways: evenly over the block, on land that satellite maps show as built up, and, in Virginia, on the outlines of real buildings. This map uses the last one. Across the border in Maryland and Washington it counts only the nearest 1.5 km, on built-up land. For Northern Virginia's 335 buildings the even count gives 37,779 people within 500 m, the building outlines 34,100. With the even count a building in Fairfax has 3.5 times the neighbors of one in Loudoun, with the outlines 3.2 times.</p>
+   <p>The dots are placed at random inside squares of about 50 m. They are not addresses. The numbers on the map are counted from the same squares; over the 69 sites for 2035 they agree with the notebook's exact count (correlation 0.999, average 0.5% lower), and over today's 335 buildings they give 243 people per building against the notebook's 240.</p>
+  </div>
+  <div>
+   <p>An open lot is a square with at most 5% of its land built up, at most one home, at most 5% water or wetland, at most 2% park, school or similar land, and no known data center. The page tries one every 100 m within 2 km. Of the tenth with the fewest neighbors it takes the closest, and that is "a good lot". In the notebook two sites never share a lot, and the average slope has to stay under 10%. That makes the page more hopeful than the notebook. Over the 69 sites, with 578 people near each on average, the page's good lots have about 50 and the notebook's about 200. The findings, and the button that moves all 69, use the notebook's lots.</p>
+   <p>Intervals come from drawing whole squares of 50 km again and again, 2,000 times, because sites in one place are alike.</p>
+   <p>The map of the country measures from PNNL's own outlines, with people spread evenly over their blocks. For sites close to today's markets that gives 446 people per site, against 379 for the 300 m squares that can be moved.</p>
+   <p>Nursing homes are missing because the federal server refused the request during the run.</p>
+   <p><b>Preliminary results, not peer reviewed.</b></p>
+  </div>
+ </div>
+ <h3>Take the data</h3>
+ <ul class="files">
+  <li><a href="data/existing_sites.csv">1,848 data centers of today</a>, one row each, with county codes and the people and homes within 250, 500 and 1,000 m</li>
+  <li><a href="data/sites_2035.csv">PNNL's sites for 2035</a>, all 20 futures, with the people and homes near each site</li>
+  <li><a href="data/good_lots.csv">The good lots</a>, where each high growth site would go</li>
+  <li><a href="notebook/DC_01_neighbors.ipynb">The notebook</a> that made all of this, ready for Google Colab, and <a href="data/findings.txt">its findings</a></li>
+ </ul>
+ <p class="credit">Data centers of today: <a href="https://doi.org/10.57931/17054299">IM3 Open Source Data Center Atlas</a>, v2026.11.02, Mongird, Thurber, Vernon, Burleyson, Akdemir and Rice, 2026, PNNL, from OpenStreetMap; this layer and the counts made from it are under the Open Database License. Sites for 2035: <a href="https://doi.org/10.57931/3020186">IM3 Projected US Data Center Locations</a>, v1.1, Mongird, Burleyson, Akdemir, Vernon and Rice, 2026, PNNL, CC BY 4.0. People and homes: US Census Bureau, 2020. Land cover: ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Building outlines: Microsoft, Open Database License. Schools: NCES. Substations and power lines: &copy; OpenStreetMap contributors. Place names: GeoNames, CC BY 4.0. State outlines: US Census Bureau. The colors are the ones crews paint on the ground before they dig: white for a proposed site, pink for survey marks, red for electric lines. Fonts: Stick No Bills and Public Sans, SIL Open Font License. Triangles: earcut, ISC License.</p>
+ <p class="credit">Made by <a href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, Texas Tech University, 2026.</p>
+</div></section>
+</main>
+<div id="tip2" class="tip" aria-hidden="true"></div>
+<script type="importmap">{"imports":{
+ "./js/ground.js":"./js/ground.js?v=2026-12-23",
+ "./js/scene.js":"./js/scene.js?v=2026-12-23",
+ "./js/charts.js":"./js/charts.js?v=2026-12-23",
+ "./js/country.js":"./js/country.js?v=2026-12-23",
+ "./js/earcut.js":"./js/earcut.js?v=2026-12-23"}}</script>
+<script type="module" src="js/app.js?v=2026-12-23"></script>
+</body>
+</html>

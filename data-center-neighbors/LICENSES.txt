@@ -1,0 +1,33 @@
+Same megawatts, different neighbors: sources and licenses
+
+Data
+- Data centers of today: Mongird, K., Thurber, T., Vernon, C., Burleyson, C., Akdemir, K. Z., & Rice, J. (2026). IM3 Open Source Data
+  Center Atlas (v2026.11.02). MSD-LIVE Data Repository. https://doi.org/10.57931/17054299. Made from OpenStreetMap, (c) OpenStreetMap
+  contributors, Open Database License (ODbL) 1.0.
+- Sites for 2035: Mongird, K., Burleyson, C., Akdemir, K. Z., Vernon, C., & Rice, J. (2026). IM3 Projected US Data Center Locations
+  (v1.1). MSD-LIVE Data Repository. https://doi.org/10.57931/3020186. CC BY 4.0. PNNL advises against using single locations for
+  local planning.
+- Power lines (100 kV and more) and substations: (c) OpenStreetMap contributors, ODbL 1.0. The power lines come through the atlas.
+- People and homes: US Census Bureau, 2020 Census, blocks. Public domain.
+- Building outlines in Virginia: Microsoft US Building Footprints, ODbL 1.0.
+- Land cover: ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover
+  consortium. CC BY 4.0.
+- Parks, schools and similar land: US Census Bureau, TIGER/Line area landmarks. Public domain.
+- Public schools: National Center for Education Statistics, 2024-25. Public domain.
+- County and state outlines: US Census Bureau; the country map through us-atlas (ISC License, (c) Michael Bostock).
+- Place names: GeoNames, CC BY 4.0.
+
+The files in data/ that hold data centers of today, power lines, substations or people placed on building outlines (existing_sites.csv,
+ground.json, places.json, country.json) are derived from ODbL sources and stay under the ODbL 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Code
+- The page and the notebook: (c) 2026 Omid Mansourihanis. The counting code in the notebook is under the MIT License.
+- js/earcut.js: earcut 3.0.1, ISC License, (c) 2024 Mapbox.
+
+Fonts, SIL Open Font License 1.1 (fonts/OFL.txt)
+- Stick No Bills, (c) 2021 The Stick No Bills Project Authors.
+- Public Sans, (c) 2015 The Public Sans Project Authors.
+
+The colors follow the Uniform Color Code of the American Public Works Association for marks on the ground before digging: white for
+proposed excavation, pink for temporary survey marks, red for electric lines.
