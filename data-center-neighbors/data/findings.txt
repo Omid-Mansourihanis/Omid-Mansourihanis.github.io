@@ -1,0 +1,83 @@
+Data center neighbors 01. Scope: lower 48 states and DC. Not peer reviewed.
+Counts say how many people and homes are near a site, not that anyone is harmed. Source: 2020 Census blocks.
+Existing sites: PNNL IM3 atlas, from OpenStreetMap, version of 13 November 2026, incomplete.
+2035 sites: PNNL model results, not plans.
+
+CHECKS
+Made-up towns with known answers: largest error 0.7%.
+47 of 47 state files add up to the 2020 Census, in people and in homes.
+Census server, high growth in Virginia, rule 0, 206 sites: whole blocks 1,223 here, 1,223 on the server; touched blocks 61,668 here, 61,668 on the server.
+Census server, high growth in Virginia, rule 100, 206 sites: whole blocks 2,865 here, 2,865 on the server; touched blocks 44,980 here, 44,980 on the server.
+Virginia, existing buildings: 215 people per site when people are placed on real buildings, 248 when they are spread evenly in blocks (ratio 1.16, rank agreement 0.87).
+
+TODAY
+all records: 1,848 sites; 823,641 people and 417,945 homes within 500 m of at least one (block bounds 432,575 to 1,493,621); 652 people per site, median 86.
+mapped buildings: 1,635 sites; 604,946 people and 305,151 homes within 500 m of at least one (block bounds 305,894 to 1,132,278); 537 people per site, median 66.
+Northern Virginia, mapped buildings: 335 sites; 37,779 people and 15,419 homes within 500 m of at least one (block bounds 12,982 to 92,620); 277 people per site, median 89.
+mapped buildings, 250 m: 175,043 people, 93,506 homes.
+mapped buildings, 1000 m: 2,219,938 people, 1,050,934 homes.
+Loudoun: 227 mapped buildings; 16,039 people and 6,584 homes within 500 m (block bounds 6,319 to 37,877); 211 people per building.
+Fairfax: 32 mapped buildings; 13,113 people and 5,597 homes within 500 m (block bounds 4,876 to 23,720); 739 people per building.
+Prince William: 72 mapped buildings; 8,723 people and 3,286 homes within 500 m (block bounds 1,797 to 30,770); 289 people per building.
+A building in Fairfax has 3.5 times as many people within 500 m as one in Loudoun (3.3 times as many homes).
+Northern Virginia, people placed on real buildings: 34,100 people and 14,040 homes within 500 m of 335 buildings; 240 people per building, median 43.
+Loudoun, people placed on real buildings: 15,530 people and 6,609 homes within 500 m of 227 buildings; 192 people per building, median 19.
+Fairfax, people placed on real buildings: 11,617 people and 4,761 homes within 500 m of 32 buildings; 631 people per building, median 288.
+Prince William, people placed on real buildings: 7,073 people and 2,722 homes within 500 m of 72 buildings; 224 people per building, median 110.
+public schools, all records: 217 within 500 m.
+public schools, Northern Virginia: 12 within 500 m.
+Neighbors in all counties (241 counties), ratio to their own counties: under 18 0.75 (0.66 to 0.84); Hispanic or Latino 0.84 (0.75 to 0.94); Black, not Hispanic 1.05 (0.89 to 1.24); Asian, not Hispanic 1.41 (1.30 to 1.57); White, not Hispanic 0.95 (0.89 to 1.02).
+Neighbors in Northern Virginia (4 counties), ratio to their own counties: under 18 0.92; Hispanic or Latino 0.94; Black, not Hispanic 0.96; Asian, not Hispanic 1.37; White, not Hispanic 0.90.
+
+2035, AS PNNL PLACED THEM (people within 500 m of the outline)
+US, low growth, rule 0 (cheapest location): 222 sites, 47,581 people together, 242 per site (187 to 303).
+US, low growth, rule 100 (close to today's markets): 222 sites, 83,800 people together, 579 per site (399 to 742).
+US, moderate growth, rule 0 (cheapest location): 328 sites, 79,158 people together, 287 per site (221 to 357).
+US, moderate growth, rule 100 (close to today's markets): 328 sites, 120,576 people together, 585 per site (400 to 768).
+US, high growth, rule 0 (cheapest location): 909 sites, 181,041 people together, 266 per site (223 to 313).
+US, high growth, rule 100 (close to today's markets): 909 sites, 245,765 people together, 446 per site (322 to 585).
+US, higher growth, rule 0 (cheapest location): 1,870 sites, 347,046 people together, 261 per site (226 to 298).
+US, higher growth, rule 100 (close to today's markets): 1,870 sites, 462,594 people together, 438 per site (343 to 539).
+VA, low growth, rule 0 (cheapest location): 52 sites, 13,327 people together, 305 per site (165 to 506).
+VA, low growth, rule 100 (close to today's markets): 52 sites, 18,420 people together, 611 per site (140 to 636).
+VA, moderate growth, rule 0 (cheapest location): 76 sites, 18,334 people together, 338 per site (156 to 571).
+VA, moderate growth, rule 100 (close to today's markets): 76 sites, 26,818 people together, 623 per site (256 to 863).
+VA, high growth, rule 0 (cheapest location): 206 sites, 35,318 people together, 259 per site (156 to 359).
+VA, high growth, rule 100 (close to today's markets): 206 sites, 36,178 people together, 320 per site (117 to 575).
+VA, higher growth, rule 0 (cheapest location): 420 sites, 65,558 people together, 252 per site (164 to 350).
+VA, higher growth, rule 100 (close to today's markets): 420 sites, 56,307 people together, 287 per site (168 to 439).
+
+REGION OR LOT (high growth, 300 m square lots; people on built-up cells, in brackets spread evenly)
+US, rule 100, as placed: 379 (397) per site; 224,261 together.
+US, rule 100, a good lot nearby: 109 (139) per site; 98,394 together; 91% of sites move, median 0.9 km.
+US, rule 100, the best lot nearby: 87 (119) per site; 85,906 together; 92% of sites move, median 1.5 km.
+US, rule 50, as placed: 364 (375) per site; 239,253 together.
+US, rule 50, a good lot nearby: 88 (124) per site; 90,882 together; 94% of sites move, median 1.0 km.
+US, rule 50, the best lot nearby: 70 (111) per site; 82,655 together; 94% of sites move, median 1.5 km.
+US, rule 0, as placed: 238 (239) per site; 164,546 together.
+US, rule 0, a good lot nearby: 34 (67) per site; 50,365 together; 97% of sites move, median 1.0 km.
+US, rule 0, the best lot nearby: 24 (57) per site; 43,468 together; 97% of sites move, median 1.5 km.
+VA, rule 100, as placed: 273 (282) per site; 32,907 together.
+VA, rule 100, a good lot nearby: 70 (98) per site; 14,881 together; 96% of sites move, median 1.0 km.
+VA, rule 100, the best lot nearby: 57 (85) per site; 13,209 together; 97% of sites move, median 1.6 km.
+VA, rule 50, as placed: 240 (251) per site; 35,590 together.
+VA, rule 50, a good lot nearby: 40 (72) per site; 10,804 together; 95% of sites move, median 1.1 km.
+VA, rule 50, the best lot nearby: 29 (66) per site; 10,099 together; 98% of sites move, median 1.6 km.
+VA, rule 0, as placed: 223 (231) per site; 32,078 together.
+VA, rule 0, a good lot nearby: 55 (100) per site; 15,603 together; 91% of sites move, median 1.1 km.
+VA, rule 0, the best lot nearby: 46 (90) per site; 14,171 together; 93% of sites move, median 1.5 km.
+US, built-up: going to rule 0 lowers neighbors per site by 37% (8% to 55%); a good lot nearby lowers them by 71% (64% to 79%); difference 34 points (14 to 65).
+US, even: going to rule 0 lowers neighbors per site by 40% (13% to 57%); a good lot nearby lowers them by 65% (57% to 73%); difference 25 points (6 to 54).
+VA, built-up: going to rule 0 lowers neighbors per site by 19% (-127% to 61%); a good lot nearby lowers them by 74% (49% to 90%); difference 56 points (5 to 205).
+VA, even: going to rule 0 lowers neighbors per site by 18% (-141% to 62%); a good lot nearby lowers them by 65% (37% to 79%); difference 47 points (-2 to 193).
+The hypothesis "the lot matters more than the region" is not clear: an interval includes zero (the estimates favor the lot).
+Virginia on real buildings (for information, not part of the rule): going to rule 0 lowers neighbors by 19% (-130% to 63%), a good lot nearby by 71% (45% to 86%); difference 53 points (-0 to 200).
+PNNL spots that pass the test for a possible lot: rule 100 58%, rule 50 52%, rule 0 53%.
+Sites without any possible lot within 2 km: 34 of 2,727.
+Virginia, rule 100, only lots within 2 km of the same mapped substation (206 of 206 sites have one): a good lot lowers neighbors by 63% (35% to 81%).
+Virginia, rule 50, only lots within 2 km of the same mapped substation (206 of 206 sites have one): a good lot lowers neighbors by 79% (69% to 86%).
+Virginia, rule 0, only lots within 2 km of the same mapped substation (202 of 206 sites have one): a good lot lowers neighbors by 71% (58% to 86%).
+Example (median fall, chosen by rule), a site in Rockingham County: 542 people within 500 m at the planned spot, 60 at a good lot 0.9 km away.
+
+NOTES
+- nursing homes could not be read (1/datastore/query/4pq5-n9py/0 (HTTP 403)); the text at the top says how to add the file by hand

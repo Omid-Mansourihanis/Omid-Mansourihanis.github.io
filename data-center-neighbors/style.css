@@ -1,0 +1,101 @@
+/* The colors are the ones crews paint on the ground before they dig: white for a proposed site, pink for survey marks, red for
+   electric lines, here on turf. Stick No Bills is a stencil face; Public Sans is the typeface of US government sites. */
+@font-face{font-family:Stencil;src:url(fonts/stick-no-bills-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Public;src:url(fonts/public-sans-latin-variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--deep:#133d32;--turf:#1f5747;--town:#4d8070;--park:#1d6b4b;--water:#143d5c;--zone:#0a2c23;--near1:#ffc9e0;--near2:#ff86bc;--near3:#ff2f8b;--chalk:#d9eae1;--red:#ff7261;--shade:#08231c;
+ --hall-lo:#8fb3a3;--hall-hi:#ffffff;--old-lo:#6d9384;--old-hi:#c4d9ce;--ink:#0e2f27;--pale:#e4efe8;--rose:#ffd2e4;--mark:#d0146f;--mute:#48635a;--line:#cfdcd4;--col:clamp(330px,28.5vw,430px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.55 Public,"Public Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Stencil,"Stick No Bills","Arial Narrow",Arial,sans-serif;font-weight:600}
+h1{font-size:clamp(38px,min(3.55vw,6.4vh),54px);line-height:1;margin:0 0 .32em}
+h2{font-size:clamp(32px,3.5vw,50px);line-height:1.04;margin:0 0 .5em;text-wrap:balance;max-width:22em}
+h3{font-size:20px;line-height:1.3;font-weight:700;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}a{color:inherit;text-underline-offset:3px}b{font-weight:700}
+button,select{font:600 15.5px/1.2 Public,"Public Sans",Arial,sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:4px;min-height:44px;padding:8px 15px;cursor:pointer}
+select{padding:6px 10px}option{background:#fff;color:var(--ink)}
+button.main{background:#fff;color:var(--ink);border-color:#fff}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}#stage :focus-visible,.turf :focus-visible{outline-color:#fff}
+figure{margin:0}figcaption{font-size:14.5px;line-height:1.45;color:var(--mute);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- the map ---------- */
+#stage{position:relative;height:100svh;min-height:620px;color:#fff;background:var(--deep);overflow:hidden}
+#view{position:absolute;inset:0}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline-offset:-4px;opacity:0;transition:opacity .5s}
+.ready #gl{opacity:1}#gl.pick{cursor:pointer}#gl.on{cursor:move}#gl.grab{cursor:grabbing}
+#labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#labels span{position:absolute;left:0;top:0;white-space:nowrap;visibility:hidden;text-shadow:0 0 3px var(--deep),0 0 4px var(--deep),0 0 8px var(--deep),0 0 8px var(--deep)}
+#labels .town{font-size:14px;font-weight:600}
+#labels .river{color:#a5cbeb;font-style:italic;font-weight:500}
+#labels .land{font:600 24px/1 Stencil,"Arial Narrow",Arial,sans-serif;color:var(--chalk);opacity:.85}
+#labels .ring{font-size:14px;font-weight:600;background:var(--deep);padding:1px 7px;border-radius:3px;text-shadow:none}
+#labels .ring b{font:600 21px/1.1 Stencil,"Arial Narrow",Arial,sans-serif;color:var(--near2);margin-right:5px}#labels .ring .r250{color:var(--near3)}#labels .ring .r1000{color:var(--near1)}
+#labels .drag{background:#fff;color:var(--ink);font-size:14.5px;font-weight:600;padding:6px 12px;border-radius:4px;text-shadow:none}#labels .drag::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+#labels .sub{font-size:13.5px;font-weight:600;color:#ffb7ac}
+#labels .school{font-size:13.5px;font-weight:600;background:rgba(19,61,50,.86);padding:1px 8px 1px 7px;border-radius:3px;text-shadow:none}#labels .school i{display:inline-block;width:9px;height:9px;border:2px solid #fff;background:var(--near3);margin-right:7px;transform:rotate(45deg)}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:#fff;color:var(--ink);font-size:14px;line-height:1.35;padding:7px 11px;border-radius:4px;max-width:270px;opacity:0;transition:opacity .12s;z-index:3;box-shadow:0 0 0 1.5px var(--ink)}
+.tip.on{opacity:1}.tip b{display:block}#tip2{position:fixed;z-index:9}
+#text{position:absolute;left:max(28px,env(safe-area-inset-left));top:0;bottom:0;width:var(--col);display:flex;flex-direction:column;justify-content:center;pointer-events:none;padding:20px 0}
+#text>*{pointer-events:auto}
+#say{font-size:18px;line-height:1.45;min-height:4.35em;margin-bottom:clamp(10px,2.3vh,24px);text-wrap:pretty}
+#count{margin:0 0 16px;line-height:1}
+#n{font:600 clamp(72px,min(7.4vw,14vh),112px)/.84 Stencil,"Stick No Bills","Arial Narrow",Arial,sans-serif;color:var(--near2);display:block;margin-left:-.03em}
+#unit{display:block;font-size:18px;font-weight:600;line-height:1.35;margin-top:9px;text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#note{font-size:15px;line-height:1.45;margin:13px 0 0;color:var(--chalk)}#note{min-height:2.9em}.moving :is(#note,#trade){opacity:.3}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;white-space:nowrap}#places{margin-top:14px}
+#key{position:absolute;right:18px;top:74px;margin:0;display:flex;gap:4px 14px;font-size:14px;line-height:1.3;background:var(--deep);padding:5px 10px;border-radius:4px;flex-wrap:wrap}
+#key span{display:flex;align-items:center;gap:6px;white-space:nowrap}#key i{width:11px;height:11px;border-radius:50%;background:var(--c,var(--chalk));flex:none}#key .far{width:7px;height:7px}#key .wire{width:16px;height:2px;border-radius:0;background:var(--red)}
+#hint,#wait{position:absolute;left:64%;top:50%;transform:translate(-50%,-50%);margin:0}
+#hint{background:#fff;color:var(--ink);padding:10px 16px;border-radius:4px;opacity:0;transition:opacity .2s;pointer-events:none}#hint.on{opacity:1}
+#wait{font-size:16px;font-weight:600}#wait i{display:block;height:4px;width:240px;margin-bottom:10px;background:linear-gradient(90deg,#fff calc(var(--p,0)*100%),rgba(255,255,255,.25) 0)}
+.ready #wait{display:none}body:not(.ready) :is(#zoom,#bar,#key,#trade){visibility:hidden}
+.failed #view{background:linear-gradient(90deg,var(--deep) 31%,transparent 46%),url(still.jpg) 60% 50%/cover}.failed #gl{display:none}.failed :is(#acts,#trade,#bar,#zoom,#key){display:none}
+#zoom{position:absolute;right:18px;top:18px;display:flex;gap:8px}#zoom button{background:var(--deep);min-width:44px;padding:6px 12px}
+#bar{position:absolute;right:18px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:flex-end;font-size:15px;pointer-events:none;width:max-content;max-width:calc(100% - var(--col) - 78px);left:auto}#bar>*{pointer-events:auto}
+.seg{display:flex;width:max-content;max-width:100%;border:2px solid currentColor;border-radius:4px;overflow:hidden}#stage .seg{background:var(--deep)}
+.seg button{border:0;border-radius:0;min-height:40px;padding:6px 14px}.seg button+button{border-left:2px solid}.seg button:focus-visible{outline-offset:-5px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}.light button[aria-pressed=true]{background:var(--ink);color:#fff}
+#lotset{display:flex;gap:18px;align-items:center;background:var(--deep);border-radius:4px;padding:0 14px 0 12px}#lotset label,.tools label{display:flex;align-items:center;gap:9px;font-weight:600}
+input[type=checkbox]{width:20px;height:20px;accent-color:#fff;margin:0}
+#trade{margin:16px 0 0}#trade figcaption{font-size:14px;line-height:1.4;color:var(--chalk);margin:0 0 4px}#trade figcaption b{color:#fff}
+#trade svg{display:block;width:100%;height:clamp(92px,16.5vh,150px);overflow:visible;touch-action:manipulation}
+#trade text{font:500 13px Public,Arial,sans-serif;fill:var(--chalk)}#trade .b{font-weight:700;fill:#fff}
+#trade circle{fill:var(--chalk);opacity:.5}#trade .g{fill:#fff;opacity:1}#trade .at{fill:none;stroke:var(--near2);stroke-width:3;opacity:1}#trade .hi{fill:none;stroke:#fff;stroke-width:2;opacity:1}
+#trade .ax{stroke:var(--chalk);stroke-width:1.5;opacity:.6}#trade .now{stroke:var(--near2);stroke-width:1.5;stroke-dasharray:5 4}#trade .me{fill:#fff}
+
+/* ---------- the findings ---------- */
+.band{padding-block:clamp(44px,6.5vw,92px);padding-inline:max(5vw,18px)}.in{max-width:1240px;margin:auto}
+.white{background:#fff}.pale{background:var(--pale);--bg:var(--pale)}.rose{background:var(--rose)}.turf{background:var(--deep);color:#fff}.turf figcaption{color:var(--chalk)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4.5vw,72px);align-items:center}
+.split+.split{margin-top:clamp(36px,5vw,68px)}.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.wide{grid-template-columns:minmax(0,8fr) minmax(0,4fr);align-items:start}
+.words>:last-child{margin-bottom:0}.lead{font-size:18px;max-width:74ch}.words .seg{margin-top:20px}
+figure svg{display:block;width:100%;overflow:visible}
+svg text{font:500 14px Public,"Public Sans",Arial,sans-serif;fill:var(--ink)}svg .q{fill:var(--mute)}svg .big{font:600 25px Stencil,"Arial Narrow",Arial,sans-serif}svg .s{font-weight:700;font-size:15.5px}
+figure svg text{paint-order:stroke;stroke:var(--bg,#fff);stroke-width:5px;stroke-linejoin:round}#trade text{stroke:none}svg .grid{stroke:var(--line);stroke-width:1}svg .zero{stroke:var(--ink);stroke-width:1.5}.pale{--line:#c3d5ca}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 34px}.four p{font-size:16px;margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(28px,5vw,72px)}
+.files{list-style:none;margin:10px 0 0;padding:0;border-top:1.5px solid var(--line);max-width:980px}.files li{padding:11px 0;border-bottom:1.5px solid var(--line)}.files a{font-weight:700}#method h3{margin-top:26px}
+.credit{font-size:14.5px;line-height:1.55;color:var(--mute);max-width:100ch;margin-top:22px}.credit+.credit{margin-top:0}
+.tools{gap:12px 22px;margin-bottom:14px}.tools span{font-size:15px;font-weight:500}input[type=range]{width:clamp(130px,15vw,210px);height:44px;margin:0;accent-color:var(--near2);cursor:pointer}
+#us{position:relative}#usmap{display:block;width:100%;aspect-ratio:975/610;touch-action:pan-y}
+#us-say{margin:16px 0 0;min-height:5.6em}
+#pairs{display:grid;gap:15px}#pairs>div{display:grid;gap:4px}#pairs b{font-size:15.5px}#pairs span{display:grid;grid-template-columns:minmax(0,1fr) 7.6em;gap:10px;align-items:center;font-size:14.5px;line-height:1.2}
+#pairs i{display:block;height:11px;border-radius:0 3px 3px 0;width:var(--w);min-width:3px;background:#fff}#pairs i.p{background:var(--near2)}
+
+@media (min-width:2000px) and (min-height:1000px){:root{--col:570px}h1{font-size:72px}#say,#unit{font-size:23px}#n{font-size:150px}#note{font-size:18px}#trade figcaption{font-size:17px}#trade svg{height:200px}#text{left:44px}#labels .town,#labels .ring,#labels .school,#key,.tip{font-size:16px}}
+@media (min-width:900px) and (max-width:1419px){#bar{font-size:14px;gap:10px 12px}#bar :is(button,select){font-size:14px;padding-inline:9px}#lotset{gap:12px}}
+@media (max-width:899px){
+ h1{font-size:clamp(34px,10.4vw,52px)}
+ #stage{height:auto;min-height:0;display:flex;flex-direction:column;padding:20px 18px 26px;overflow:visible}#text{display:contents}
+ #view{position:relative;inset:auto;order:3;height:min(56svh,520px);margin:0 -18px 16px;overflow:hidden}h1{order:1}#say{order:2;font-size:17px;margin-bottom:12px}#count{order:4;margin-bottom:14px}#acts{order:5}#note{order:6}#places{order:6}#trade{order:7}
+ #bar{position:static;order:8;justify-content:flex-start;margin-top:20px;width:auto;max-width:none}#lotset{padding:0;flex-wrap:wrap;gap:12px 18px}
+ #n{font-size:84px}#zoom{right:12px;top:12px}#key{left:12px;right:auto;top:auto;bottom:10px;max-width:calc(100% - 24px);font-size:13px}#hint,#wait{left:50%}
+ .failed #view{background:url(still.jpg) 50% 50%/cover}.split,.flip,.wide,.two{grid-template-columns:minmax(0,1fr)}.flip .words{order:-1}.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+ #c-nova{height:560px!important}
+ body{font-size:16.5px}.four{grid-template-columns:minmax(0,1fr)}#stage .seg{width:100%}#stage .seg button{flex:1;padding:6px 8px;font-size:14.5px}.lead{font-size:17px}
+ [data-mode=lot] #key .c{display:none}.tools label:last-child{width:100%}input[type=range]{flex:1}
+}
