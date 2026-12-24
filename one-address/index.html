@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One address, many windows</title>
+<meta name="description" content="Health studies often give everyone within 500 meters of a home the same green number. Move from the circle to the street, the building, its side and the window, and see what each step catches.">
+<meta property="og:title" content="One address, many windows">
+<meta property="og:description" content="What a 500 meter circle catches of the trees seen from 61,658 windows, and what that does to the size of a health study.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/one-address/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/one-address/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c5dbee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c5dbee'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%2316264d' stroke-width='2.5'/%3E%3Crect x='11' y='10' width='10' height='12' fill='%2316683e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/rokkitt-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2026-12-23">
+<script type="module" src="js/app.js?v=2026-12-23"></script>
+</head>
+<body>
+<main>
+<section id="stage" aria-label="One building and its windows">
+  <canvas id="map" tabindex="0" role="application" aria-label="A building in the middle of a 500 meter circle of streets. Its windows are colored by the trees that a measure gives them. Arrow keys turn the view, plus and minus zoom."></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="text">
+    <h1>One address, many windows</h1>
+    <p id="say" aria-live="polite">Loading the building.</p>
+    <p id="miss"><b id="missn">&nbsp;</b><span id="misst"></span></p>
+    <fieldset id="steps">
+      <legend>What the study knows, and how much of the difference between windows it catches</legend>
+      <label><input type="radio" name="step" value="0" checked><i></i><span>Streets within 500 m</span><b></b></label>
+      <label><input type="radio" name="step" value="1"><i></i><span>The nearest street</span><b></b></label>
+      <label><input type="radio" name="step" value="2"><i></i><span>The building</span><b></b></label>
+      <label><input type="radio" name="step" value="3"><i></i><span>The side of the building</span><b></b></label>
+      <label><input type="radio" name="step" value="4"><i></i><span>The window itself</span><b></b></label>
+    </fieldset>
+    <p class="btns"><button id="closer" class="main" type="button">Move closer</button><button id="other" type="button">Another building</button></p>
+  </div>
+  <figure id="stamp"><div>
+    <canvas id="view" width="480" height="286" role="img" aria-label="What the chosen window looks out on"></canvas>
+    <figcaption><b id="stampn">&nbsp;</b><span id="stampt"></span></figcaption>
+  </div></figure>
+  <div id="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">&minus;</button></div>
+  <figure id="sheet">
+    <figcaption><span id="sheett"></span><span class="key">0 <i id="ramp"></i> 100</span></figcaption>
+    <canvas id="flat" role="img" aria-label="All windows of the building, laid out side by side"></canvas>
+  </figure>
+  <p id="hint" role="status"></p>
+</section>
+
+<section class="band paper">
+  <div class="wrap two">
+    <div>
+      <h2>The circle catches 4.5% of the difference between windows. The side of the building catches 52%</h2>
+      <p>Health studies often describe a home by what lies inside a circle around it. A nationwide <a href="https://hsph.harvard.edu/news/living-near-trees-linked-with-lower-heart-disease-risk-in-cities">study of heart disease in 88,788 nurses</a>, for example, used what street images show within 500 m of each address.</p>
+      <p>This page asks a narrow question about such circles: how much do they know about the view from a window? The answer here comes from 61,658 window positions in 667 buildings of East Palo Alto, Menlo Park, Palo Alto and Redwood City, California. For each position, a program followed 2,000 lines of sight and counted how many end on a tree or shrub.</p>
+      <p>A smaller circle does not help: 250 m catches 4.5%, 1,000 m 3.4%. Satellite greenness within 500 m catches 4.3%.</p>
+    </div>
+    <figure>
+      <div id="c-share"></div>
+      <figcaption>Each row has 100 panes. Green ones are the share of the variance in trees seen that the measure catches, over all windows. The line below them is the 95% interval, from redrawing the 42 census tracts 4,000 times.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band air">
+  <div class="wrap">
+    <h2>In every one of the 667 buildings, the windows differ more than all 667 circles do</h2>
+    <p class="lead">From one building to the next, the circles predict 33 to 51 lines of 100 that end on a tree. In the median building, the window that sees the most trees is 67 points above the one that sees the fewest, and the best side is 22 points above the worst. Press a line to open that building.</p>
+    <figure class="wide"><canvas id="c-all" role="img" aria-label="667 vertical lines, one for each building, from its window with the fewest trees to the one with the most. The line that the circle predicts rises only from 33 to 51."></canvas></figure>
+  </div>
+</section>
+
+<section class="band ink" id="study">
+  <div class="wrap">
+    <h2>If the view is what matters, the circle makes a study about 22 times larger</h2>
+    <p class="lead">Suppose the trees seen from a person's own window have a weak link with some health score. Below, 100 made-up studies try to find it, five times over, each time with a different measure. People are placed at random windows of the 667 buildings. A filled envelope is a study that found the link.</p>
+    <div class="ctl">
+      <label for="n"><span>People in each study</span><b id="nv"></b><input id="n" type="range" min="0" max="100" value="50"></label>
+      <label for="k"><span>Difference between places</span><b id="kv"></b><input id="k" type="range" min="1" max="6" step="0.5" value="1"></label>
+      <label for="r"><span>True link with the view</span><select id="r"><option value="0.05">very weak, r = 0.05</option><option value="0.1" selected>weak, r = 0.10</option><option value="0.2">modest, r = 0.20</option></select></label>
+      <button id="again" type="button">Draw 100 new studies</button>
+    </div>
+    <div id="c-study" aria-live="off"></div>
+    <p id="kt" class="lead"></p>
+    <p class="small">"Found" means a two-sided test at the 5% level in the right direction. The size needed is for finding the link in 8 of 10 studies. If what counts is the average of a whole side and not one window, the circle catches 8.6%, and the study grows about 12 times.</p>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap">
+    <h2>What this page cannot tell you</h2>
+    <div class="cols">
+      <div><h3>The circle may be right for other things</h3><p>Walking, heat and air belong to the neighborhood. A circle can describe them well. This page is only about the view.</p></div>
+      <div><h3>Four cities next to each other</h3><p>Places differ little here, and that is hard on the circle. In a national study it should do better; the slider above shows how much better, under the assumption that windows inside a neighborhood differ as they do here. Inside single cities the circle catches between 0% and 7%.</p></div>
+      <div><h3>Windows without people</h3><p>Real window positions are unknown, so every 4 m of wall counts, blank or glazed. Nobody's address or health is in the data. The studies above are made up.</p></div>
+      <div><h3>The levels are probably too high</h3><p>The surface comes from airborne laser scans on a 2 m grid. At street level the same method finds more nature than photos do (median 0.47 against 0.24), though it ranks places much like the photos.</p></div>
+      <div><h3>The street values are estimates</h3><p>They come from a model fitted on 567 street photos and satellite greenness. With the photos alone, in the 409 buildings that have at least three within 500 m, the circle catches 3.1%.</p></div>
+      <div><h3>Not a random sample of homes</h3><p>167 of the buildings are subsidized or senior housing, and 500 are residential buildings nearby that were chosen to resemble them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band air last">
+  <div class="wrap two">
+    <div>
+      <h2>How the shares were computed</h2>
+      <p>Preliminary results, not peer reviewed. The windows come from <a href="../window-nvp/">Window Nature View Potential</a>, the streets from <a href="../street-nvp/">Street Nature View Potential</a>. "Trees" are trees, shrubs and the little open water there is; lawns are left out.</p>
+      <p>Every building counts the same, and so does every window inside it. For the building and its side, the share is the variance between group averages over the variance between all windows. For the circle and the nearest street, it is the variance that a straight line on their greenery explains. The greenery of a circle is the average over a point every 10 m of its streets. A building has four sides, turned to its own walls.</p>
+      <p>Groups catch something by chance. If the windows of each building are shuffled, its four sides still catch 32%: 27% from the building and 5% by luck. 33 buildings with less than 2 km of mapped streets around them are left out.</p>
+      <p>In the study, a measure that catches a share s of the view needs about 1/s times as many people. That holds if the measure works only through the view and other causes are unrelated to it.</p>
+    </div>
+    <div>
+      <h3>Take the data</h3>
+      <ul>
+        <li><a href="data/shares.csv" download>Shares with intervals</a> (CSV)</li>
+        <li><a href="data/buildings.csv" download>One row for each building</a> (CSV)</li>
+        <li><a href="code/one_address.py" download>The script that made both</a> (Python; it needs only the files on this website)</li>
+        <li><a href="../window-nvp/notebook/StreetNVP_06_window_nvp.ipynb" download>The notebook behind the windows</a></li>
+      </ul>
+      <h3>Sources</h3>
+      <p>Buildings and streets &copy; OpenStreetMap contributors, ODbL. Laser scans: USGS 3D Elevation Program. Greenness: modified Copernicus Sentinel data. Street photos: Mapillary contributors, CC BY-SA 4.0. Housing lists: U.S. Department of Housing and Urban Development. Buildings carry page numbers; no name or address is stored.</p>
+      <p>Nature View Potential comes from indoor research by Eva Bianchi and Sarah Billington at Stanford.</p>
+      <p><a href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, PhD candidate in GIScience, Texas Tech University, 2026.</p>
+    </div>
+  </div>
+</section>
+</main>
+</body>
+</html>
