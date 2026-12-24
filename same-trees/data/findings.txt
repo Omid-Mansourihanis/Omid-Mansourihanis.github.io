@@ -1,0 +1,111 @@
+SAME TREES, OTHER CORNERS 01: BOGOTA
+Run on 24 December 2026. Preliminary, not peer reviewed.
+
+WHAT WAS COMPARED
+13,336 trees and shrubs planted in Bogotá since 2021 (open map of the Jardín Botánico), against other plans with the same number of trees on 498,705 free corners. Yardstick: the Urban Mental Health model of InVEST. "Cases" are cases of depression the model expects to be prevented once the trees have grown, among adults living there, if all trees live.
+
+THE PLANS (cases with 95% interval; per 1,000 trees; times the plan as planted; share in estrato 1 and 2)
+Map of depression: ever diagnosed
+  as planted: 205 (64 to 358); 15.3; x 1.00; 41%; 3,033,924 adults with a new tree within 300 m
+  any corner: 284 (89 to 497); 21.3; x 1.39; 35%; 5,997,169 adults with a new tree within 300 m
+  least green first: 728 (227 to 1,274); 54.6; x 3.56; 59%; 1,593,357 adults with a new tree within 300 m
+  better corners, same localities: 1,048 (327 to 1,833); 78.6; x 5.12; 52%; 3,165,323 adults with a new tree within 300 m
+  estrato 1 and 2 first: 997 (311 to 1,743); 74.7; x 4.87; 97%; 2,031,710 adults with a new tree within 300 m
+  most cases: 1,099 (342 to 1,921); 82.4; x 5.37; 55%; 2,970,170 adults with a new tree within 300 m
+Map of depression: at risk (screening)
+  as planted: 266 (83 to 466); 20.0; x 1.00; 56%; 3,033,924 adults with a new tree within 300 m
+  any corner: 360 (112 to 630); 27.0; x 1.35; 49%; 5,997,169 adults with a new tree within 300 m
+  least green first: 1,073 (334 to 1,879); 80.5; x 4.03; 70%; 1,593,357 adults with a new tree within 300 m
+  better corners, same localities: 1,544 (481 to 2,703); 115.8; x 5.80; 80%; 2,628,684 adults with a new tree within 300 m
+  estrato 1 and 2 first: 1,732 (539 to 3,032); 129.9; x 6.51; 99%; 2,069,169 adults with a new tree within 300 m
+  most cases: 1,747 (544 to 3,059); 131.0; x 6.57; 95%; 2,272,404 adults with a new tree within 300 m
+
+NOT ALL IN ONE PLACE (best corners with at most this many trees per 500 m square)
+  ever diagnosed: 15: 79% of the cases, x 4.25, 5,288,000 adults; 25: 89% of the cases, x 4.77, 4,440,886 adults; 50: 96% of the cases, x 5.15, 3,602,830 adults; 100: 99% of the cases, x 5.32, 3,112,514 adults; 200: 100% of the cases, x 5.36, 2,975,421 adults; 500: 100% of the cases, x 5.37, 2,970,170 adults; no cap: 100% of the cases, x 5.37, 2,970,170 adults
+  at risk (screening): 15: 69% of the cases, x 4.50, 5,251,656 adults; 25: 81% of the cases, x 5.32, 4,254,179 adults; 50: 93% of the cases, x 6.12, 3,095,155 adults; 100: 99% of the cases, x 6.49, 2,479,813 adults; 200: 100% of the cases, x 6.57, 2,272,784 adults; 500: 100% of the cases, x 6.57, 2,272,404 adults; no cap: 100% of the cases, x 6.57, 2,272,404 adults
+
+ROOM FOR A TREE (within 300 m of home, the median adult; worth: value of a new tree there, 1 = city average)
+  estrato 1: 429 trees in the census, 176 free corners (0.7% of the adults have none); NDVI 0.214; worth 0.71 (diagnosed), 1.08 (at risk)
+  estrato 2: 622 trees in the census, 257 free corners (0.3% of the adults have none); NDVI 0.192; worth 1.11 (diagnosed), 1.33 (at risk)
+  estrato 3: 829 trees in the census, 362 free corners (0.0% of the adults have none); NDVI 0.190; worth 0.99 (diagnosed), 0.80 (at risk)
+  estrato 4 to 6: 1,190 trees in the census, 385 free corners (0.1% of the adults have none); NDVI 0.264; worth 0.92 (diagnosed), 0.57 (at risk)
+  If a tree needed a sidewalk of this width, the best plan would prevent, per 1,000 trees (diagnosed / at risk):
+    1.5 m: 98.6 / 164.5; 825,837 free corners; 0.1% of all adults without one
+    2 m: 91.8 / 150.8; 708,180 free corners; 0.2% of all adults without one
+    3 m: 82.4 / 131.0; 498,705 free corners; 0.2% of all adults without one
+    4 m: 73.6 / 116.3; 379,120 free corners; 0.3% of all adults without one
+  Share of the recent street trees that stand on a sidewalk at least this wide: 1.5 m: 74%, 2 m: 71%, 3 m: 53%, 4 m: 31%
+
+THE THREE QUESTIONS
+Corner or district? "The corner matters more than the district": it holds in all 24 versions. Share of the whole gain that better corners in the same localities bring: 74% to 96% over the 24 versions.
+Which map of depression? The choice of the map matters for the plan: planning with the wrong one loses up to 11%. Under the best plan, estrato 1 and 2 get 55% of the prevented cases (ever diagnosed) and 95% of the prevented cases (at risk).
+Effect size: it scales every plan alike. The order of the plans is the same at 0.887, 0.931 and 0.977.
+
+WHAT TURNS THE ANSWER (one change at a time: same corners in the best plan; loss when planned without it)
+  map of depression: 58% of the corners stay; 11.3% lost
+  radius 100 m: 53% of the corners stay; 12.8% lost
+  radius 500 m: 66% of the corners stay; 5.2% lost
+  every tree in full: 42% of the corners stay; 10.7% lost
+  effect flattens: 45% of the corners stay; 19.7% lost
+Share of the best possible over the 24 versions (lowest, mean, highest):
+  safe plan: 68%, 88%, 96%
+  most cases, at risk: 66%, 84%, 100%
+  most cases, diagnosed: 61%, 79%, 100%
+  most adults nearby: 47%, 67%, 96%
+  least green first: 45%, 64%, 82%
+  any corner: 13%, 22%, 38%
+  as planted: 6%, 20%, 49%
+
+ONE TREE FROM SPACE
+A grown street tree (3.0 to 8.1 m tall) covers 50.7 m2 as closed tree cover would (95% interval 41.4 to 60.4), from 2,392 trees that stand at least 15 m from any other. NDVI of closed tree cover 0.68. On a usual paved street it adds 30.0 m2 of full green. Left-out localities: predicted 27.2, measured 27.8; predicted 26.1, measured 25.6.
+Less green added per 0.1 of NDVI around the tree: 5.07 m2 by the rule, -7.26 by the windows alone (-12.94 to -1.04).
+53% of the 1,481,585 census records were last updated before 2010; 33% are from 2022 or later.
+
+CHECK AGAINST INVEST 3.21.0
+  diagnosed, as planted: InVEST 204.47, notebook 204.70 (+0.11%)
+  diagnosed, better corners, same localities: InVEST 1044.29, notebook 1047.93 (+0.35%)
+  diagnosed, most cases: InVEST 1094.63, notebook 1098.51 (+0.35%)
+  at risk, as planted: InVEST 265.81, notebook 266.08 (+0.10%)
+  at risk, better corners, same localities: InVEST 1538.12, notebook 1543.70 (+0.36%)
+  at risk, most cases: InVEST 1740.75, notebook 1747.34 (+0.38%)
+
+FELLED AND PLANTED (cases, every tree at one size; break-even = gained / lost; new trees that make up for one felled)
+  2025, ever diagnosed, whole city: planted 6,525, felled 1,727; gained 255.2, lost 70.9, break-even 3.60; new trees for one: 1.05
+  2025, ever diagnosed, people in estrato 1 and 2: planted 6,525, felled 1,727; gained 103.5, lost 9.4, break-even 11.01; new trees for one: 0.34
+  2025, ever diagnosed, people in estrato 3 to 6: planted 6,525, felled 1,727; gained 151.8, lost 61.5, break-even 2.47; new trees for one: 1.53
+  2025, at risk (screening), whole city: planted 6,525, felled 1,727; gained 330.8, lost 72.8, break-even 4.54; new trees for one: 0.83
+  2025, at risk (screening), people in estrato 1 and 2: planted 6,525, felled 1,727; gained 182.0, lost 16.6, break-even 10.96; new trees for one: 0.34
+  2025, at risk (screening), people in estrato 3 to 6: planted 6,525, felled 1,727; gained 148.8, lost 56.2, break-even 2.65; new trees for one: 1.43
+  2024 to 2026, ever diagnosed, whole city: planted 13,269, felled 4,517; gained 518.0, lost 186.0, break-even 2.79; new trees for one: 1.05
+  2024 to 2026, ever diagnosed, people in estrato 1 and 2: planted 13,269, felled 4,517; gained 206.3, lost 29.5, break-even 6.98; new trees for one: 0.42
+  2024 to 2026, ever diagnosed, people in estrato 3 to 6: planted 13,269, felled 4,517; gained 311.7, lost 156.4, break-even 1.99; new trees for one: 1.47
+  2024 to 2026, at risk (screening), whole city: planted 13,269, felled 4,517; gained 662.4, lost 196.4, break-even 3.37; new trees for one: 0.87
+  2024 to 2026, at risk (screening), people in estrato 1 and 2: planted 13,269, felled 4,517; gained 363.2, lost 51.8, break-even 7.01; new trees for one: 0.42
+  2024 to 2026, at risk (screening), people in estrato 3 to 6: planted 13,269, felled 4,517; gained 299.2, lost 144.6, break-even 2.07; new trees for one: 1.42
+  2025, localities with a loss even at equal size: Usaquén, Rafael Uribe Uribe
+  2025, localities where two new trees do not make up for one felled: Santa Fe, Barrios Unidos
+
+WHO CAN SEE THE TREE (within 100 m; people whose street-side rooms face it, mean per tree)
+  as planted: 61.4; trees nobody sees from home 19%
+  any corner: 39.3; trees nobody sees from home 22%
+  least green first: 33.8; trees nobody sees from home 0%
+  better corners, same localities: 61.6; trees nobody sees from home 0%
+  most cases: 68.4; trees nobody sees from home 0%
+  safe plan: 59.0; trees nobody sees from home 0%
+  Starting from the plan with the most cases, people who see a new tree, times as many, if this share of the cases is given up:
+    ever diagnosed: 1%: x 1.27, 2%: x 1.39, 5%: x 1.62, 10%: x 1.82
+    at risk (screening): 1%: x 1.25, 2%: x 1.39, 5%: x 1.62, 10%: x 1.87
+  Inside that plan a high corner (90th percentile) is worth 1.3 times a low one (10th) in InVEST and is seen by 4.8 times as many people.
+
+LIMITS
+- The effect size pools observational studies from other places. It may not be causal and may not hold in Bogotá.
+- The survey gives depression by estrato, not by block; the full table by locality is not used.
+- Lifetime diagnosis and screening are both imperfect stand-ins for depression today.
+- Room for a tree is judged from maps; pipes, cables and shop fronts are not in them.
+- 28% of the city's own spots lie off mapped sidewalks, unpaved medians and parks. The city plants for other reasons too: river banks, replacement of felled trees, shade, habitat.
+- The list of felled trees may have gaps, so the losses may be larger. New trees need years to grow; felled ones are gone at once.
+- Some planted records are shrubs; they are counted as trees that will grow to the size of a usual street tree.
+
+NOTES FROM THE RUN
+- the map server of DANE did not work (host='geoportal.dane.gov.co', port=443): Max retries exceede; the census counts come from the copy of Esri Colombia
+- names of neighborhoods could not be read (no answer from https://serviciosgis.catastrobogota.gov.co/arcgis/rest/services/Mapa_Referencia/Mapa_); codes are used

@@ -1,0 +1,26 @@
+Same trees, other corners: sources and licenses
+
+Data
+- Trees planted and felled, and the tree census: Jardín Botánico de Bogotá José Celestino Mutis, open map server, read on
+  24 December 2026. https://geoportal.jbb.gov.co/agc/rest/services/SIGAU/ArboladoActividad/MapServer
+- Sidewalks, medians, buildings and localities: Unidad Administrativa Especial de Catastro Distrital (IDECA), Mapa de Referencia,
+  CC BY 4.0. https://datosabiertos.bogota.gov.co
+- Parks: Instituto Distrital de Recreación y Deporte (IDRD), CC BY 4.0. https://datosabiertos.bogota.gov.co
+- People, ages and estrato by block: DANE, Censo Nacional de Población y Vivienda 2018, from the copy of Esri Colombia.
+- Depression by estrato: Estudio de Salud Mental en Bogotá D.C. 2023, Secretaría Distrital de Salud and UNODC, executive report,
+  page 28.
+- Greenness: contains modified Copernicus Sentinel data, 2024 to 2026.
+- Effect of greenness: Liu et al. (2023), Environmental Research. https://doi.org/10.1016/j.envres.2023.116303
+
+The files in data/ are results made from these sources. They hold no data about single persons or households.
+
+Model
+- InVEST 3.21.0, Urban Mental Health, Natural Capital Alliance, Stanford University. Used by the notebook as a check, not included here.
+
+Code
+- The page and the notebook: (c) 2026 Omid Mansourihanis. No libraries are included.
+
+Fonts, SIL Open Font License 1.1 (fonts/OFL.txt)
+- Ancízar Sans and Ancízar Serif, the typefaces of the Universidad Nacional de Colombia.
+
+The colors are those of two street trees of Bogotá: the yellow chicalá and the purple sietecueros.

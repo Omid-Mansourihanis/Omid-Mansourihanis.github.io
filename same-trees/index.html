@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Same trees, other corners</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/same-trees/">
+<meta name="description" content="Bogotá has planted 13,336 trees since 2021. Move them to better corners of the same localities, plant your own, and see what a model of urban nature and mental health makes of it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/same-trees/">
+<meta property="og:title" content="Same trees, other corners">
+<meta property="og:description" content="Bogotá has planted 13,336 trees since 2021. Move them to better corners and see who gains.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/same-trees/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A map of Bogotá in shades of plum with thousands of yellow dots, one for every planted tree.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd42e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23591762'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23ffd42e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ancizar-serif-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2026-12-24">
+</head>
+<body>
+<main>
+<section id="stage" aria-label="A map of Bogotá with the trees planted since 2021">
+ <div id="panel">
+  <h1>Same trees, other corners</h1>
+  <p id="say">Bogotá has planted 13,336 trees and shrubs since 2021, each a yellow dot here. Where the city is darker, a tree would do more against depression, according to a model.</p>
+  <p id="count"><output id="n" aria-live="off">205</output><span id="unit">cases of depression prevented once they are grown, if the model holds (95% interval 64 to 358)</span></p>
+  <button id="go" class="main">Move them to better corners</button>
+  <div id="plans" role="group" aria-label="Where the 13,336 trees go"></div>
+  <p id="own" hidden></p>
+  <p id="foot"></p>
+  <p id="live" class="sr" aria-live="polite"></p>
+ </div>
+ <div id="map">
+  <div id="tools">
+   <label>Depression <select id="risk"><option value="diagnosed">ever diagnosed</option><option value="at risk">at risk (screening)</option></select></label>
+   <label>Show <select id="layer"><option value="0">worth of a tree</option><option value="1">where adults live</option><option value="2">greenness</option></select></label>
+   <label class="goto">Go to <select id="place"><option value="">the whole city</option></select></label>
+   <label class="check"><input type="checkbox" id="felled">Felled trees</label>
+  </div>
+  <div id="view">
+   <canvas id="gl" tabindex="0" role="application" aria-label="Map of Bogotá. Darker neighborhoods are places where a new tree is worth more. Use the arrow keys to move the circle and Enter to plant a tree."></canvas>
+   <canvas id="over" aria-hidden="true"></canvas>
+   <div id="tip" class="tip" aria-hidden="true"></div>
+   <p id="hint" aria-hidden="true">Hold Ctrl to zoom with the wheel</p>
+   <div id="wait" role="status">Reading the city</div>
+   <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="all" hidden>Whole city</button></div>
+   <div id="legend"><p id="l-title"></p><div id="l-bar"></div><p id="l-ends"><span></span><span></span><span></span></p><p id="l-keys"></p></div>
+   <p id="marks"><span id="north" aria-label="North is left"><svg viewBox="0 0 30 12" width="30" height="12" aria-hidden="true"><path d="M30 6H3M9 1 3 6l6 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>N</b></span><span id="scale"><i></i><b></b></span></p>
+  </div>
+ </div>
+</section>
+
+<section class="band white"><div class="in split">
+ <div class="words">
+  <h2>Choosing for the poorest neighborhoods costs little</h2>
+  <p>Colombia sorts homes into six classes, the <i lang="es">estratos</i>, to set utility bills. Estrato 1 and 2 are the lowest.</p>
+  <p id="t-poor"></p>
+  <p>It matters which map of depression you trust. More people in estrato 4 to 6 say they were once diagnosed. More people in estrato 1 and 2 are at risk when they are screened.</p>
+  <div class="seg" role="group" aria-label="Map of depression"><button data-risk="diagnosed">Ever diagnosed</button><button data-risk="at risk">At risk in a screening</button></div>
+ </div>
+ <figure><svg id="c-plans" role="img" style="height:372px"></svg><figcaption>Cases of depression prevented by 13,336 trees, by the estrato of the people. How strongly green affects depression is uncertain. A weaker or stronger effect would shrink or stretch all bars together, from 0.31 to 1.75 times.</figcaption></figure>
+</div></section>
+
+<section class="band plum" id="guesses"><div class="in">
+ <h2>Change the guesses, and the corner still matters more than the locality</h2>
+ <div class="split">
+  <div class="words">
+   <p>The model rests on four guesses. Change one, and all plans are worked out anew.</p>
+   <div id="knobs"></div>
+  </div>
+  <div>
+   <p id="t-world" class="lead" aria-live="polite"></p>
+   <figure><svg id="c-world" role="img" style="height:118px"></svg></figure>
+   <figure class="gap"><svg id="c-24" role="img" style="height:240px"></svg><figcaption>Each dot is one of the 24 combinations. The yellow one is yours.</figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
+<section class="band pale"><div class="in">
+ <h2>Two good reasons to give up a few cases</h2>
+ <div class="two">
+  <div>
+   <h3>Spread the trees over more streets</h3>
+   <p id="t-cap"></p>
+   <figure><svg id="c-cap" role="img" style="height:300px"></svg><figcaption>Best plan with a limit on trees per 500 m square.</figcaption></figure>
+  </div>
+  <div>
+   <h3>Put them where people see them from home</h3>
+   <p id="t-view" aria-live="polite"></p>
+   <figure><svg id="c-view" role="img" style="height:262px"></svg><label id="give"><span>Cases given up</span><input type="range" id="give-in" min="0" max="15" step="0.5" value="2"><b id="give-out">2%</b></label><figcaption>Compared with the plan that prevents the most cases. Counted for people whose street-side rooms face the tree, within 100 m.</figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
+<section class="band white" id="lost"><div class="in split flip">
+ <figure><svg id="c-lost" role="img" style="height:640px"></svg><figcaption>Year 2025, every tree counted at the size of a grown street tree. <span class="roomy">In brackets: trees felled and planted. </span>Localities with few felled trees give shaky numbers.</figcaption></figure>
+ <div class="words">
+  <h2>For the place alone, two new trees for one felled are almost always enough</h2>
+  <p>The city also fells trees, for example where it builds. Each permit asks for <a href="https://bogota.gov.co/en/node/240552">at least two new trees for one felled</a>.</p>
+  <p id="t-lost"></p>
+  <p>Usaquén is another matter. It lost 552 trees in 2025 and got 756, on spots that are worth less, and comes out behind even if all were the same size.</p>
+  <p>A felled tree was usually grown. A new one needs years, so size and time have to be added to this balance.</p>
+  <button id="see-felled">Show the felled trees on the map</button>
+ </div>
+</div></section>
+
+<section class="band pale"><div class="in split">
+ <div class="words">
+  <h2>The poorest neighborhoods have the least room for a tree</h2>
+  <p>The plans use only corners with a sidewalk at least 3 m wide, an unpaved median or soft ground in a park. The city's tree census has a class for exactly such sidewalks.</p>
+  <div class="seg" role="group" aria-label="Width of sidewalk that a tree needs" id="width"></div>
+  <p id="t-width" aria-live="polite"></p>
+  <p>Only 53% of the street trees with a recent record stand on a sidewalk that wide, so the rule is strict.</p>
+ </div>
+ <figure><svg id="c-room" role="img" style="height:300px"></svg><figcaption>Trees in the census and free corners within 300 m of home, for the median adult of each estrato. Sidewalks of 3 m or more.</figcaption></figure>
+</div></section>
+
+<section class="band sun"><div class="in">
+ <h2>What this page cannot tell you</h2>
+ <div class="four">
+  <div><h3>If trees prevent depression</h3><p>The link between green streets and depression comes from <a href="https://doi.org/10.1016/j.envres.2023.116303">studies that observed people</a> in other places. It may have other causes, and it may be weaker or stronger in Bogotá.</p></div>
+  <div><h3>What the city was aiming for</h3><p>Trees along a river hold the bank and shelter birds. Others replace felled ones or give shade. 28% of the city's spots are not on a sidewalk, median or park at all. A low number here is no verdict on them.</p></div>
+  <div><h3>Whether there is room</h3><p>Pipes, cables, driveways and shop fronts are missing from the maps. When you plant a tree yourself, the page does not check the sidewalk either.</p></div>
+  <div><h3>Who is ill</h3><p>The city's survey gives depression by estrato, so everyone in an estrato counts the same. No file here holds anything about a person or a household.</p></div>
+ </div>
+</div></section>
+
+<section class="band white" id="method"><div class="in">
+ <h2>How it was worked out</h2>
+ <div class="two">
+  <div>
+   <p>The yardstick is the Urban Mental Health model of <a href="https://naturalcapitalalliance.stanford.edu/software/invest">InVEST</a>, open software made by the Natural Capital Alliance at Stanford. It compares the greenness within 300 m of home before and after a change. The notebook runs the same equation in reverse, which gives the worth of a tree at every spot in one go. InVEST 3.21.0 itself then repeated six of the plans and agreed within 0.4%.</p>
+   <p>Greenness is NDVI from Sentinel-2. People come from the 2018 census by block, scaled to 2024. Depression comes from the city's 2023 mental health survey: 10.92% of adults were ever diagnosed, 17.16% were at risk in a screening. The effect is an odds ratio of 0.931 for each 0.1 of NDVI (0.887 to 0.977), turned into a risk ratio.</p>
+   <p>One tree was measured in Bogotá. Around 2,392 street trees that stand alone, a grown one covers about 51 square meters as closed tree cover would. A satellite sees much less change when the ground below is green already, and that is why trees on grass count for little here. If they counted in full, better corners in the same localities would bring 2.2 times as planted in place of 5.1.</p>
+  </div>
+  <div>
+   <p>The other plans choose among 498,705 free corners, at least 5 m from any tree in the census and 8 m from each other. The dots travel the shortest way: each planted tree is paired with a corner so that the total distance is small. This is only a drawing and changes no result.</p>
+   <p>The questions and the rules for answering them were written before the first run. "The corner matters more than the locality" had to hold in all 24 versions of the model, and it does.</p>
+   <p>The trees you plant are weighed by the page itself, from pictures with 20 m pixels. For the better plans that comes within 2% of the notebook. For trees on green ground it can be about 20% too high.</p>
+   <p>The list of planted trees was checked for one year: the botanical garden's <a href="https://jbb.gov.co/documentos/planeacion/2026/marzo/Informe_Indicadores_PMR_2025.pdf">report for 2025</a> counts 6,007, its map has 5,865. The list of felled trees may have gaps. Some of the planted records are shrubs.</p>
+   <p><b>Preliminary results, not peer reviewed.</b></p>
+  </div>
+ </div>
+ <h3>Take the data</h3>
+ <ul class="files">
+  <li><a href="data/safe_plan_corners.csv">13,336 corners that do well in all 24 versions</a>, with their locality, their kind and what a tree is worth there</li>
+  <li><a href="data/plans.csv">The plans</a>, <a href="data/worlds_24.csv">the 24 versions of the model</a> and <a href="data/felled_and_planted.csv">felled against planted by locality</a></li>
+  <li><a href="notebook/BOG_01_same_trees.ipynb">The notebook</a> that made all of this, ready for Google Colab, and <a href="data/findings.txt">its findings</a></li>
+ </ul>
+ <p class="credit">Trees planted and felled, and the tree census: <a href="https://geoportal.jbb.gov.co/agc/rest/services/SIGAU/ArboladoActividad/MapServer">Jardín Botánico de Bogotá José Celestino Mutis</a>, read on 24 December 2026. Sidewalks, medians, buildings and localities: Unidad Administrativa Especial de Catastro Distrital (IDECA), CC BY 4.0. Parks: IDRD, CC BY 4.0. People, ages and estrato: DANE, census 2018, from the copy of Esri Colombia. Depression: Estudio de Salud Mental en Bogotá D.C. 2023, Secretaría Distrital de Salud and UNODC, executive report, page 28. Greenness: contains modified Copernicus Sentinel data, 2024 to 2026. Effect: Liu and colleagues, Environmental Research, 2023. Typefaces: Ancízar Sans and Ancízar Serif of the Universidad Nacional de Colombia, SIL Open Font License. The colors are those of two street trees of Bogotá, the yellow chicalá and the purple sietecueros.</p>
+ <p class="credit">Made by <a href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, Texas Tech University, 2026. An independent project, not connected with the city, the botanical garden or Stanford.</p>
+</div></section>
+</main>
+<div id="tip2" class="tip" aria-hidden="true"></div>
+<script type="module" src="js/app.js?v=2026-12-24"></script>
+</body>
+</html>
