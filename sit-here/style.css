@@ -45,7 +45,7 @@ tr.section th { background: #fafafa; font-weight: bold; }
 
 /* map */
 .map-options { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; margin-bottom: 8px; }
-#map-box { position: relative; }
+#map-box { position: relative; z-index: 0; }
 #map { height: 500px; border: 1px solid #999999; background: #cfdde6; font: 13px/1.4 Arial, Helvetica, sans-serif; }
 /* the street map is paler than usual, so that the points stand out */
 .street-tiles { filter: saturate(0.45) brightness(1.05); }

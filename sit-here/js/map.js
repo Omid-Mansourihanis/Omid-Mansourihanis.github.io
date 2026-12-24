@@ -63,6 +63,25 @@ function addBackgrounds() {
   });
 }
 
+// in the view of the whole city, everything outside its shore is paler
+function fadeSurroundings(geojson) {
+  const rings = [[[-60, 35], [-60, 46], [-88, 46], [-88, 35]]];
+  geojson.features.forEach(function (f) {
+    if (f.properties.kind !== 'shore') return;
+    const polygons = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    polygons.forEach(function (p) { rings.push(p[0]); });
+  });
+  const pane = map.createPane('fade');
+  pane.style.zIndex = 250;
+  pane.style.pointerEvents = 'none';
+  L.polygon(rings.map(function (ring) { return ring.map(function (c) { return [c[1], c[0]]; }); }), {
+    pane: 'fade', renderer: L.canvas({ pane: 'fade' }), interactive: false, stroke: false, fillColor: '#ffffff', fillOpacity: 0.6
+  }).addTo(map);
+  function update() { pane.style.display = map.getZoom() < 13 ? '' : 'none'; }
+  map.on('zoomend', update);
+  update();
+}
+
 function createMap(onSelect) {
   map = L.map('map', { preferCanvas: true, renderer: L.canvas({ tolerance: 5 }), minZoom: 9, maxZoom: 20 });
   map.fitBounds([[40.50, -74.25], [40.915, -73.71]]);
@@ -78,6 +97,7 @@ function createMap(onSelect) {
         return { color: '#b9b9b9', weight: 1, fill: false };
       }
     }).addTo(map);
+    fadeSurroundings(geojson);
   });
   L.control.scale().addTo(map);
 
