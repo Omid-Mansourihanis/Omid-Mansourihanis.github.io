@@ -15,7 +15,7 @@ The site presents my research in geospatial machine learning, urban analytics, s
 ├── one-address/                            # One address, many windows: what a 500 m circle knows about the view from a window
 ├── data-center-neighbors/                  # Same megawatts, different neighbors: who lives next to a data center, and what a move changes
 ├── draw-a-neighborhood/                    # Draw a neighborhood: where the design of Chicago's blocks changes
-├── sit-here/                               # Sit here: sun and shade on New York's street benches, in 3D
+├── sit-here/                               # Sit Here: map of sun and shade on New York's street benches
 ├── street-nvp/                             # Street Nature View Potential map (Bay Area)
 ├── window-nvp/                             # Window Nature View Potential in 3D (Bay Area)
 ├── zoning-nvp/                             # SB 79 station zoning and window views; uses the three.js copy in sari-zoning-3d/vendor
