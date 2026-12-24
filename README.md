@@ -12,6 +12,7 @@ The site presents my research in geospatial machine learning, urban analytics, s
 ├── portfolio/
 │   ├── index.html                          # Mapping and Research Portfolio (generated page)
 │   └── img/                                # Portfolio figures and thumbnails
+├── lift-a-neighborhood/                    # Lift a neighborhood: a 3D model of Chicago whose neighborhoods can be pulled out
 ├── one-address/                            # One address, many windows: what a 500 m circle knows about the view from a window
 ├── data-center-neighbors/                  # Same megawatts, different neighbors: who lives next to a data center, and what a move changes
 ├── draw-a-neighborhood/                    # Draw a neighborhood: where the design of Chicago's blocks changes

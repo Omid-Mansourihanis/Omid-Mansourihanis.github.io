@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lift a neighborhood out of Chicago</title>
+<link rel="canonical" href="https://omid-mansourihanis.github.io/lift-a-neighborhood/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/lift-a-neighborhood/">
+<meta property="og:title" content="Lift a neighborhood out of Chicago">
+<meta property="og:description" content="Pull a neighborhood up out of a 3D model of Chicago and see which threads to the city hold and which ones snap.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/lift-a-neighborhood/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D model of Chicago at dusk with Hyde Park lifted out of it. Colored threads still tie it to the city, close together on the far side and few on the near side.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6e6d4">
+<meta name="description" content="Pull a Chicago neighborhood up out of the city and see which threads hold and which ones snap.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e9d3c6'/%3E%3Cpath d='M8 46l24-9 24 9-24 10z' fill='%23465080'/%3E%3Cpath d='M8 24l24-9 24 9-24 10z' fill='%23fff6e6'/%3E%3Cpath d='M8 24v6l24 10v-6zM56 24v6L32 40v-6z' fill='%23b9a59c'/%3E%3Cpath d='M14 29v19M22 32v19M50 29v19' stroke='%23d98a45' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css?v=2026-12-24">
+<link rel="stylesheet" href="style.css?v=2026-12-24">
+</head>
+<body data-mode="wait">
+<main id="stage">
+  <canvas id="model" tabindex="0" role="application" aria-label="Three-dimensional model of Chicago. Up and down arrows lift the neighborhood and put it back. Left and right arrows turn the model. Plus and minus zoom."></canvas>
+  <svg id="blade" aria-hidden="true"><path/><path/></svg>
+  <div id="names"></div>
+
+  <header>
+    <h1 id="head"><span>Lift</span> <label class="pick"><span id="who">Hyde Park</span><select id="pick" aria-label="Neighborhood to lift"><option>Hyde Park</option></select></label> <span>out of Chicago</span></h1>
+    <p id="acts" hidden><button id="b-pull" class="main">Pull it up</button><button id="b-cut">Cut your own piece</button><button id="b-save">Save picture</button></p>
+    <div id="say" aria-live="polite"><p>Setting up the model of the city. <span id="wait"></span></p></div>
+  </header>
+
+  <aside id="silk" hidden>
+    <h2 id="silk-head">Threads that hold</h2>
+    <ul></ul>
+    <p id="silk-note">Point at a quality to see its threads alone. Press it to leave it out.</p>
+  </aside>
+
+  <p id="tell" role="status"></p>
+  <footer><p>Preliminary results, not peer reviewed. <button id="b-about">About the model</button></p><p class="by"><a href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, Texas Tech University</p></footer>
+</main>
+
+<dialog id="about" aria-labelledby="about-head">
+  <h2 id="about-head">About the model</h2>
+  <div>
+    <h3>The threads</h3>
+    <p>Each thread crosses the edge of the piece at one spot and stands for one of seven qualities of city blocks named in <i>Responsive Environments</i> (Bentley and others, 1985). At that spot the page averages the blocks within a five-minute walk on each side and takes the gap between the two. The gap is ranked against 5,000 Chicago streets. The wider the gap, the sooner the thread snaps. Where the two sides are closer than at half of those streets, it never does.</p>
+    <p>The piece leans toward the side that still holds it.</p>
+    <h3>The comparison</h3>
+    <p>The same outline is put down in up to 200 other parts of the city and read the same way.</p>
+    <h3>The scores</h3>
+    <p>Every census block has a score from 0 to 100 on each quality, built from national open data in a study by Omid Mansourihanis and Ali Soltani, now under review. Housing, income and building age are known by block group, not by block, so a street on a block group border is ranked only against other streets on such borders.</p>
+    <p>Variety counts the mix of housing types, incomes, and race and Hispanic origin. It does not measure mixed land use, and it can be left out. Parks, rail yards and airports score low because the scores describe built fabric, so a park edge lets go easily.</p>
+    <h3>The model</h3>
+    <p>Building outlines are the City of Chicago's from 2015. Heights are the number of stories times about 12 feet. About 15 percent of the buildings over 700 square feet have no story count, and those take the height of similar buildings nearby. Trees and lit windows are decoration. For a typical block, shares and the floor area ratio count the land out to the middle of the streets around it.</p>
+    <p>The official lines are the city's community areas, most of them first mapped at the University of Chicago in the 1920s. Blocks come from the 2020 census, streets and parks from the City of Chicago, lakeshore from the U.S. Census Bureau.</p>
+  </div>
+  <form method="dialog"><button class="main">Back to the city</button></form>
+</dialog>
+<script src="core.js?v=2026-12-24"></script>
+<script src="earcut.js?v=2026-12-24"></script>
+<script src="engine.js?v=2026-12-24"></script>
+<script src="piece.js?v=2026-12-24"></script>
+<script src="app.js?v=2026-12-24"></script>
+</body>
+</html>
