@@ -7,7 +7,7 @@ const SIDE = ['north', 'east', 'south', 'west'], LAT = 37.45, LON = -122.17, RAD
 const LMID = [1, 2, 3, 4, 5, 6, 7.5, 9.5, 14], DMID = [2.5, 4.5, 7, 10.5, 15.5, 23, 34, 60], T0 = 300, T1 = 1260, STEP = 20;
 const INK = '#251d47', SOFT = '#554d78', LINE = '#c3bddd', CHAIR = '#c4492f', GREENS = ['#86c98a', '#6dba76', '#55aa65', '#45995a', '#398b50', '#2f7d46', '#297140', '#226338'];
 const S = {b: null, f: 1, day: 0, min: 960, play: false, digital: false};
-let B = new Map(), ROOMS = new Map(), SUN = [], DAYS = [], POS = [], room = null, hasGL = false, calBase = null, cells = [], ranked = [];
+let B = new Map(), ROOMS = new Map(), SUN = [], DAYS = [], POS = [], room = null, hasRoom = false, calBase = null, cells = [], ranked = [];
 
 /* ---- the sun (the formulas of the notebook) ---- */
 const doy = md => { const [m, d] = md.split('-').map(Number); return Math.round((Date.UTC(2025, m-1, d) - Date.UTC(2025, 0, 1))/864e5) + 1; };
@@ -28,7 +28,7 @@ function update(jump){
   if (!room) return; const md = DAYS[S.day], s = sun(md, S.min), i = at(S.day, S.min), m = s.el < 5 || i < 0 ? {k: s.el < 0 ? 'night' : 'low'} : meets(room.l[i]);
   const h = (s.az - room.az)*RAD, e = Math.max(s.el, .1)*RAD, on = ['direct', 'leaf', 'dense', 'far'].includes(m.k), foliage = on && m.k !== 'direct', wind = i >= 0 ? SUN[i][5] : 3.5;
   const digital = S.digital && m.k !== 'leaf' && m.k !== 'night';
-  if (hasGL) Room[jump ? 'jump' : 'set']({sun: [Math.sin(h)*Math.cos(e), Math.cos(h)*Math.cos(e), Math.sin(e)], sunOn: on ? 1 : 0, leafMix: foliage ? 1 : 0, ...(foliage ? {leaf: LMID[m.L], dist: DMID[m.D]} : {}), wind: wind/4, day: Math.max(.0, Math.min(1, (s.el + 5)/24))**.7, digital: digital ? 1 : 0});
+  if (hasRoom) Room[jump ? 'jump' : 'set']({sun: [Math.sin(h)*Math.cos(e), Math.cos(h)*Math.cos(e), Math.sin(e)], sunOn: on ? 1 : 0, leafMix: foliage ? 1 : 0, ...(foliage ? {leaf: LMID[m.L], dist: DMID[m.D]} : {}), wind: wind/4, day: Math.max(.0, Math.min(1, (s.el + 5)/24))**.7, digital: digital ? 1 : 0});
   const out = i >= 0 ? ` The sun is out ${Math.round(SUN[i][4]*100)}% of the time at this hour.` : '';
   const T = {leaf: ['leaf light', () => `Through about ${Math.round(LMID[m.L])} m of leaves, ${Math.round(DMID[m.D])} m from the window.${out}`], direct: ['direct sun', () => `No tree in the way.${out}`],
     dense: ['the shade of a tree', () => 'Behind more than 10 m of leaves almost no sun gets through.'], far: ['sun through a distant tree', () => 'More than 40 m away: too blurred for a leaf pattern.'],
@@ -79,7 +79,7 @@ function enter(id, f, keep){
   if (fresh) floors(); else $('floors').querySelectorAll('input').forEach(r => r.checked = +r.value === f);
   $('about').textContent = `${b.g === 't' ? 'Subsidized or senior housing' : 'Comparison building'}, ${b.c}, ${b.fl} floor${b.fl > 1 ? 's' : ''}`;
   let s = 0; for (let k = b.t[f-1]; k >= b.n[s]; s++) k -= b.n[s]; $('h').textContent = fmt(room.h); $('hw').lastElementChild.textContent = `Floor ${f}, ${SIDE[s]}. Median of all windows: 140`;
-  if (hasGL) Room.setView(room.v); if (!keep){ const i = best(); if (i !== null){ S.day = DAYS.indexOf(SUN[i][0]); S.min = SUN[i][1]; } }
+  if (hasRoom) Room.setView(room.v); if (!keep){ const i = best(); if (i !== null){ S.day = DAYS.indexOf(SUN[i][0]); S.min = SUN[i][1]; } }
   front(); calendar(); update(fresh); try { history.replaceState(null, '', `#b${id}-${f}`); } catch (e) { /* the frame may refuse */ } return true; }
 const fromHash = () => { const m = /^#b(\d+)-(\d+)$/.exec(location.hash); return m ? enter(+m[1], +m[2]) : false; };
 
@@ -106,7 +106,7 @@ const allAt = e => { const {c, l, dx} = plot(); return Math.max(0, Math.min(rank
 const tip = (e, t) => { const q = $('tip'); q.classList.toggle('on', !!t); if (!t) return; q.textContent = t; q.style.transform = `translate(${Math.min(innerWidth - q.offsetWidth - 8, Math.max(8, e.clientX - q.offsetWidth/2))}px,${e.clientY - q.offsetHeight - 14}px)`; };
 async function get(name, size, bar){ const r = await fetch('data/' + name); if (!r.ok) throw new Error(`${name}: ${r.status}`); if (!r.body || !bar) return r.json(); const rd = r.body.getReader(), dec = new TextDecoder(); let n = 0, s = ''; for (;;){ const {done, value} = await rd.read(); if (done) break; n += value.length; s += dec.decode(value, {stream: true}); bar(Math.min(1, n/size)); } return JSON.parse(s + dec.decode()); }
 async function start(){
-  hasGL = Room.init($('c-room')); if (!hasGL){ const p = document.createElement('p'); p.id = 'nogl'; p.textContent = 'This browser cannot draw the room (it has no WebGL 2). The calendar and the numbers still work.'; $('room').append(p); $('digital').hidden = true; }
+  hasRoom = Room.init($('c-room')); if (!hasRoom){ const p = document.createElement('p'); p.id = 'nogl'; p.textContent = 'This browser cannot draw the room. The calendar and the numbers still work.'; $('room').append(p); $('digital').hidden = true; }
   const bar = $('load').firstElementChild, [bl, sn, rm] = await Promise.all([get('buildings.json'), get('sun.json'), get('rooms.json', 3704385, v => bar.style.width = v*100 + '%')]);
   SUN = sn; DAYS = [...new Set(sn.map(s => s[0]))]; POS = DAYS.map(() => []); sn.forEach((s, i) => POS[DAYS.indexOf(s[0])][Math.round((s[1]-T0)/STEP)] = i); rm.forEach(r => ROOMS.set(r.k, r)); bl.forEach(b => { b.fl = b.h.length; B.set(b.id, b); });
   ranked = bl.map(b => { const v = b.h.flat().sort((x, y) => x-y); return {id: b.id, lo: v[0], hi: v.at(-1), md: v[v.length >> 1]}; }).sort((a, b) => a.hi-b.hi); $('load').remove();
