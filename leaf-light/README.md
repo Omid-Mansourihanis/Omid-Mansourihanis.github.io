@@ -31,10 +31,19 @@ Hours of leaf light a year, 63,196 window positions in 700 buildings (East Palo 
 | Step | Setting |
 |---|---|
 | Windows | the positions of Window NVP: every 4 m along the walls, on every floor |
-| Lines to the sun | every 20 minutes, every tenth day of the year, sun at least 5 degrees up |
+| Lines to the sun | every 20 minutes, every tenth day of the year, sun at least 5 degrees up and 10 degrees off the plane of the glass |
 | Leaf light | the line passes at most 10 m of foliage, the nearest of it within 40 m, and nothing solid |
 | Weather | each hour is weighted by how often the sun is out at that time of the year, ten years of NASA POWER data |
 | Room | one window per floor, the one closest to the average view of its floor |
+
+## Checks
+
+- Rays through made-up trees and buildings gave the exact answer for 99.3% of the sun positions.
+- For 2,548 windows, the hours with a tree first in line with the sun were counted a second way, from the view rays of Window NVP: median 503 hours against 506, rank correlation 1.000.
+- Every fifth day instead of every tenth changes the typical window by 4 hours a year, and nine of ten windows by at most 13.
+- The medians, shares and the interval under Results in short were counted again from `data/buildings.json` and the census tracts of Window NVP, and agree.
+
+The first three were run on all window positions of the notebook, see below.
 
 ## Read with care
 
@@ -55,7 +64,13 @@ Hours of leaf light a year, 63,196 window positions in 700 buildings (East Palo 
 | `js/room.js` | draws the room, the leaves and the digital shadow in WebGL 2 |
 | `js/app.js` | the calendar, the front of the building and the chart |
 
-The script that counted the hours from the laser scans is not in this folder yet. The results by floor, side, building and group above can be recomputed from `data/buildings.json`.
+## Notebook
+
+`notebook/StreetNVP_08_leaf_light.ipynb` counted the hours, in Google Colab. It needs the Google Drive folder that the [Window NVP notebook](../window-nvp/notebook/) writes.
+
+Its steps 1 to 10 use all 92,584 window positions of the first version of Window NVP, in which tree crowns over a roof had counted as roof and added floors that do not exist. Their median is 118 hours. Step 11 keeps the 63,196 positions below the real roofs, as the page does, and puts every number of the page next to its own count. The 23,350 windows on first floors are the same in both, and so are their hours.
+
+The step that packs the results into the files in `data/` is not in the notebook.
 
 ## Credits and licenses
 
