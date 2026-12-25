@@ -1,0 +1,11 @@
+Leaf light. Omid Mansourihanis, 2026.
+
+Data
+  Window positions, views and building groups: Window NVP (../window-nvp/), Omid Mansourihanis, 2026.
+  Buildings: (c) OpenStreetMap contributors, Open Database License 1.0, https://www.openstreetmap.org/copyright
+  Laser scans: USGS 3D Elevation Program, public domain.
+  Housing lists behind the groups: U.S. Department of Housing and Urban Development, public domain.
+  Sunshine and wind: NASA Langley Research Center, POWER Project, https://power.larc.nasa.gov
+
+Fonts
+  fonts/: Alegreya Sans, (c) The Alegreya Sans Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt).
