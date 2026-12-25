@@ -10,7 +10,7 @@ These are preliminary results, not peer reviewed.
 
 **https://omid-mansourihanis.github.io/leaf-light/**
 
-Everything runs in the browser from the files in this folder. There is no server, no key and no library. To try it locally, serve this folder with any static server (for example `python -m http.server`) and open `http://localhost:8000`. The drawing of the room needs WebGL 2; the calendar and the numbers work without it. Add `#b<building>-<floor>` to the address to open one room, for example `#b541-1`. Building numbers are those of [Window NVP](../window-nvp/).
+Everything runs in the browser from the files in this folder. There is no server, no key and no library. To try it locally, serve this folder with any static server (for example `python -m http.server`) and open `http://localhost:8000`. The room is drawn by the processor, not by the graphics card, so the page also works on computers with a weak one. Add `#b<building>-<floor>` to the address to open one room, for example `#b541-1`. Building numbers are those of [Window NVP](../window-nvp/).
 
 ## Results in short
 
@@ -63,7 +63,8 @@ The first three were run on all window positions of the notebook, see below.
 | `data/buildings.json` | 700 buildings: number `id`, group `g` (t subsidized or senior, c comparison), city `c`, windows on the north, east, south and west side `n`, hours of leaf light by floor and window `h`, the window with a room on each floor `t` |
 | `data/rooms.json` | 1,598 rooms: `k` building and floor, `az` facing, `h` hours a year, `l` what the sun meets at each of the 1,230 moments, `v` the view, 41 x 25 cells |
 | `data/sun.json` | the 1,230 moments: day, minute, height and direction of the sun, share of the time the sun is out, wind (m/s) |
-| `js/room.js` | draws the room, the leaves and the digital shadow in WebGL 2 |
+| `js/draw.js` | draws the room, the leaves and the digital shadow, pixel by pixel, in a worker |
+| `js/room.js` | the leaf patterns, the movement of the sun, and the size of the picture for the speed of the computer |
 | `js/app.js` | the calendar, the front of the building and the chart |
 
 ## Notebook
