@@ -1,0 +1,12 @@
+The letter and the view. Omid Mansourihanis, 2026.
+
+Data
+  Lots, General Plan and the list of large energy projects: City of San José.
+  Buildings: (c) OpenStreetMap contributors, Open Database License 1.0, https://www.openstreetmap.org/copyright
+  Laser scan: USGS 3D Elevation Program, public domain.
+  People: US Census Bureau, 2020 Census, public domain.
+  Greenness: contains modified Copernicus Sentinel data 2023.
+
+Code from others
+  js/earcut.js: earcut 3.0.1, (c) Mapbox, ISC License.
+  fonts/: Barlow and Barlow Condensed, (c) 2017 The Barlow Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt).

@@ -12,6 +12,7 @@ The site presents my research in geospatial machine learning, urban analytics, s
 ├── portfolio/
 │   ├── index.html                          # Mapping and Research Portfolio (generated page)
 │   └── img/                                # Portfolio figures and thumbnails
+├── letter-and-view/                        # The letter and the view: who gets the notice about a planned data center in San José, and who would see it
 ├── read-a-neighborhood/                    # Read a neighborhood: every Chicago block in five levels on seven design qualities
 ├── same-trees/                             # Same trees, other corners: what Bogotá's new trees could do for mental health elsewhere
 ├── lift-a-neighborhood/                    # Lift a neighborhood: a 3D model of Chicago whose neighborhoods can be pulled out
