@@ -68,7 +68,7 @@ The first three were run on all window positions of the notebook, see below.
 
 `notebook/StreetNVP_08_leaf_light.ipynb` counted the hours, in Google Colab. It needs the Google Drive folder that the [Window NVP notebook](../window-nvp/notebook/) writes.
 
-Its steps 1 to 10 use all 92,584 window positions of the first version of Window NVP, in which tree crowns over a roof had counted as roof and added floors that do not exist. Their median is 118 hours. Step 11 keeps the 63,196 positions below the real roofs, as the page does, and puts every number of the page next to its own count. The 23,350 windows on first floors are the same in both, and so are their hours.
+Its steps 1 to 10 use all 92,584 window positions of the first version of Window NVP, in which tree crowns over a roof had counted as roof and added floors that do not exist. Their median is 118 hours. Step 11 keeps the 63,196 positions below the real roofs, as the page does, and puts every number of the page next to its own count. The 23,350 windows on first floors are in both, with the same median (211 hours) and quartiles.
 
 The step that packs the results into the files in `data/` is not in the notebook.
 
