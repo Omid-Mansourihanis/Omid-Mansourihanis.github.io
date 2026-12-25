@@ -42,8 +42,7 @@ Hours of leaf light a year, 63,196 window positions in 700 buildings (East Palo 
 - For 2,548 windows, the hours with a tree first in line with the sun were counted a second way, from the view rays of Window NVP: median 503 hours against 506, rank correlation 1.000.
 - Every fifth day instead of every tenth changes the typical window by 4 hours a year, and nine of ten windows by at most 13.
 - The medians, shares and the interval under Results in short were counted again from `data/buildings.json` and the census tracts of Window NVP, and agree.
-
-- The notebook, run on 25 December 2026, gives the numbers of the page from the rays themselves. Two sides differ a little: south 335 hours instead of 337, west 160 instead of 159. Some walls face exactly between two sides, and in 35 buildings the data file of the page and a count from the rounded wall directions put such windows on different sides. All other numbers agree after rounding.
+- The notebook, run on 25 December 2026, gives the numbers of the page from the rays themselves. Two sides differ a little: south 335 hours instead of 337, west 160 instead of 159. Some walls face exactly between two sides, and in 35 buildings the data file of the page and a count from the rounded wall directions put such windows on different sides. All other numbers agree within one hour or one percentage point.
 - With 400,000 redraws of the census tracts instead of 2,000, the interval is 2.8 to 12.5 points.
 
 The first three were run on all window positions of the notebook, see below.
