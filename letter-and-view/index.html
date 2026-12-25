@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The letter and the view</title>
+<meta name="claude:search" content="A cardboard-style 3D model of San José neighborhoods around planned data centers. Drag the building on its lot, change its floors, plant trees and move the notice line, and see which homes would see the building and which get a letter about it. Click a home to look out of its window. Charts and limits follow below.">
+<meta name="description" content="Around planned data centers in San José, who gets a letter about the project, and who would see the building from a window? Drag the building and find out.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/letter-and-view/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/letter-and-view/">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/letter-and-view/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="The letter and the view">
+<meta property="og:description" content="Around planned data centers in San José: who gets a letter about the project, and who would see it from a window?">
+<meta name="theme-color" content="#c99f66">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='7' width='28' height='19' fill='%23fff' stroke='%231d4fa8' stroke-width='2.5'/%3E%3Cpath d='M3 8l13 10L29 8' fill='none' stroke='%23d8382c' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage" aria-label="Model of the neighborhood">
+  <div id="model">
+  <canvas id="map" tabindex="0" role="application" aria-label="A model of the homes, trees and streets within one kilometer of a planned data center. Blue homes would see it and get a letter, red homes would see it and get none. Arrow keys turn the model, plus and minus zoom."></canvas>
+  <div id="tags" aria-hidden="true"><span id="t-old">1,000 ft: the old line, still used for appeals</span><span id="t-line"></span><span id="t-block"></span><span id="t-home"></span></div>
+  <div id="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">&minus;</button></div>
+  <p id="hint" role="status">Drag the black building. Click a home.</p>
+  <figure id="card" hidden>
+    <canvas id="view" width="640" height="400" role="img" aria-label="The view from a window of the chosen home"></canvas>
+    <figcaption><b id="c-1"></b><span id="c-2"></span></figcaption>
+    <button id="c-x" type="button" aria-label="Put the postcard away">&times;</button>
+  </figure>
+  </div>
+  <form id="panel" onsubmit="return false">
+    <h1>Who gets the letter, who gets the view</h1>
+    <p>Under new rules, San José mails a notice about a large energy project to everyone within 1,500 feet of its lot. This model asks who would see the building from a window.</p>
+    <label class="pick" for="site"><span>Planned data center</span><select id="site"></select></label>
+    <p id="note"></p>
+    <div id="result" aria-live="polite">
+      <p id="r-all">Building the model.</p>
+      <div id="r-bar"><i id="r-in"></i><i id="r-out"></i></div>
+      <p id="r-two"><span class="in"><b id="r-inn">&nbsp;</b> get the letter</span><span class="out"><b id="r-outn">&nbsp;</b> get none</span></p>
+    </div>
+    <label class="slide" for="line"><span>The letter goes to</span><b id="line-v">1,500 ft</b><input id="line" type="range" min="500" max="3200" step="100" value="1500" list="ticks"></label><datalist id="ticks"><option value="1000"></option><option value="1500"></option></datalist>
+    <fieldset class="seg"><legend>Floors, same floor area</legend><button id="fl-" type="button" aria-label="One floor less">&minus;</button><output id="fl">3</output><button id="fl+" type="button" aria-label="One floor more">+</button></fieldset>
+    <fieldset class="seg" id="row"><legend>New trees along the lot</legend><label><input type="radio" name="row" value="0" checked><span>none</span></label><label><input type="radio" name="row" value="5"><span>16 ft</span></label><label><input type="radio" name="row" value="12"><span>40 ft</span></label></fieldset>
+    <fieldset class="seg" id="bare"><legend>Trees already there</legend><label><input type="radio" name="bare" value="0" checked><span>as they are</span></label><label><input type="radio" name="bare" value="1"><span>bare</span></label></fieldset>
+    <p class="btns"><button id="stand" class="main" type="button">Stand at a window</button><button id="far" type="button">Far side of the lot</button><button id="reset" type="button">Start over</button></p>
+  </form>
+  <ul id="key"><li class="both">sees it, gets the letter</li><li class="view">sees it, gets none</li><li class="letter">gets the letter, no view</li><li class="none">neither</li></ul>
+</section>
+
+<section class="band white" id="s-line">
+  <div class="wrap">
+    <h2>Moving the line from 1,000 to 1,500 feet takes the letter from <span data-n="in1000"></span> to <span data-n="in1500"></span> of the people who would see a building</h2>
+    <div class="two">
+      <figure>
+        <div id="c-dist"></div>
+        <figcaption>People who would see one of <span data-n="count"></span> planned buildings from a window, by the distance of their home from the lot. Each column is 100 feet wide. Move the line with the slider here or in the model.</figcaption>
+      </figure>
+      <div class="side">
+        <label class="slide" for="line2"><span>The letter goes to</span><b id="line2-v">1,500 ft</b><input id="line2" type="range" min="500" max="3200" step="100" value="1500"></label>
+        <dl><dt id="d-share"></dt><dd>of the people who would see a building get the letter</dd><dt id="d-people"></dt><dd>people get a letter in all</dd></dl>
+        <p>The old line has not gone. A permit can be appealed by the applicant and by owners of property within 1,000 feet, says the city's staff report. About <span data-n="between"></span> people who would see a building live between the two lines, where the letter comes but an owner is too far away to appeal. Anyone can appeal the environmental review.</p>
+        <p>Only homes within 3,281 feet (1 km) were tried. Some homes farther out would probably see a building too, so the true shares are a little lower.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band kraft">
+  <div class="wrap">
+    <h2>Half the height cuts the number of viewers by <span data-n="cuthalf"></span>. A row of 40 foot trees cuts it by <span data-n="cutrow"></span></h2>
+    <div class="two">
+      <figure><div id="c-case"></div><figcaption>People who would see a building, all <span data-n="count"></span> together. Half the height keeps the footprint, so it also halves the floor area. In the model above, fewer floors make the building wider instead.</figcaption></figure>
+      <div class="side">
+        <p>A row of trees 40 feet tall along the whole edge of the lot hides the lower walls from the homes next door. From farther away the top still shows above it.</p>
+        <p>The same building on the far side of its own lot loses <span data-n="farcut"></span> of its viewers. With the 40 foot row it loses <span data-n="bothcut"></span>, at the same height and floor area.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band blue">
+  <div class="wrap">
+    <h2>The trees that already stand in these neighborhoods hide the buildings from <span data-n="hid"></span> of the people who would otherwise see one</h2>
+    <div id="c-trees"></div>
+    <p class="lead">The first count uses trees as the laser scan found them and treats every crown as solid. The second takes all of them away. Winter branches and gaps between leaves put the truth somewhere in between.</p>
+  </div>
+</section>
+
+<section class="band white">
+  <div class="wrap">
+    <h2><span data-n="few"></span> of the lots have almost nobody in view</h2>
+    <div class="two">
+      <figure><div id="c-proj"></div><figcaption>People who would see each planned building. The number of floors is assumed where it is marked with a star. The building on Alviso-Milpitas Road was approved before the new rules, so the new line does not apply to it.</figcaption></figure>
+      <figure><div id="c-lots"></div><figcaption>People within 1,500 feet of every industrial lot of 10 acres or more in San José, <span data-n="lots"></span> lots, each a small mark. Blue marks are the lots of the planned buildings. <span data-n="topname"></span> has more neighbors than <span data-n="toprank"></span> of all these lots.</figcaption></figure>
+    </div>
+    <p class="more">The project on Embedded Way is on the city's list with 18 megawatts. City staff had proposed the new rules from 20 megawatts up. On 8 December the council lowered this to 10 for data centers, which brings the project under them. About <span data-n="embbetween"></span> people who would see it live between 1,000 and 1,500 feet.</p>
+  </div>
+</section>
+
+<section class="band kraft">
+  <div class="wrap">
+    <h2>How firm is this</h2>
+    <div class="two">
+      <figure><div id="c-check"></div><figcaption>Share of the viewers who live beyond 1,500 feet and get no letter, when one choice changes at a time.</figcaption></figure>
+      <div class="side">
+        <p>The share without a letter depends on the guesses, above all on the trees. Read it as a range. The rules for what counts as a view were written down before the first run.</p>
+        <p>It also depends on one lot. <span data-n="topshare"></span> of all viewers live around <span data-n="topname"></span>, where homes stand right across the street. The city's parcel map still shows the whole campus there. The lot is drawn as the campus block between the streets named in the <a target="_blank" rel="noopener" href="https://insider.govtech.com/california/news/massive-san-jose-data-center-could-begin-operations-by-2029">news</a>. It has the right size and holds one building, as in the city's description. Moving the new building by 20 m changes the count by 3% at most.</p>
+        <p>The number of floors matters more, and no source found so far gives it for this lot. With two floors the model counts about 800 viewers around it, with three about 1,020, with four about 1,420.</p>
+        <p>The model above counts again in your browser, on a coarser copy of the same data. At the start its total is within about 6% of the study's for the lots with many neighbors, and single homes can differ. Trees are drawn simpler than they were counted.</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div><h3>These are not the real designs</h3><p>No plans were used. Each project is one plain block with the floor area on the city's list, in the middle of its lot. Generators, tanks, substations and masts are missing. A floor counts as 27 feet, as in the projects that give a height.</p></div>
+      <div><h3>Windows are guessed</h3><p>Every 4 m of wall counts as a window, blank or glazed. In a house, one window with a view is enough. In a larger building, the share of its windows stands for the share of its people. Where houses nearly touch, the scan can miss the neighbor's wall. Around Embedded Way and Disk Drive this could concern up to 1 in 11 of the people counted.</p></div>
+      <div><h3>The scan is from April 2020</h3><p>Homes built since then are missing, and trees have grown or gone. People come from the 2020 Census and are spread over the homes of each block, so the number for a single home is only an estimate.</p></div>
+      <div><h3>Seeing is not harm</h3><p>The page counts who would have a building in view. It does not say that a view is bad, and it is no advice for or against any project.</p></div>
+      <div><h3>The letter is not the only notice</h3><p>The line is drawn from the edge of the lot and says who must get a letter. The city can mail to more people. Signs on the lot, an email list, the city's website and public meetings reach others.</p></div>
+      <div><h3>Some lots are left out</h3><p>Projects downtown share a block with new towers of housing, where this method says little. <span id="missing"></span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band white last">
+  <div class="wrap two">
+    <div>
+      <h2>How it was counted</h2>
+      <p>Preliminary results, not peer reviewed. The projects come from the city's list of data centers and large energy projects of 14 December 2026, their lots from the city's parcel map.</p>
+      <p>From every window position a line goes to each piece of the new walls that faces it. It runs over a 2 m surface of ground, roofs and trees from the airborne laser scan of April 2020 and may pass under the crowns of trees. The pieces it reaches are added up as they look from the window. A window sees the building from one square degree, about five full moons.</p>
+      <p>Checked against exact geometry, the visible size was within 4% of the size of the open view.</p>
+      <p>The notice radius of 1,500 feet is in Section K of Council Policy 6-39, the <a target="_blank" rel="noopener" href="https://www.sjeconomy.com/how-we-help/programs-and-services/why-data-centers-in-san-jose/data-centers-and-large-energy-project-uniform-standards">Large Energy Projects standards</a> adopted on 8 December 2026 (Resolution RES2026-368). It replaces 1,000 feet. The text read for this page is the city clerk's copy without the changes made that evening. The draft minutes list those changes, and none of them touches the radius.</p>
+      <details><summary>All cases as a table</summary><div class="tw"><table id="t-cases"></table></div></details>
+    </div>
+    <div>
+      <div id="take" hidden>
+      <h3>Take the data</h3>
+      <ul>
+        <li><a href="data/who_sees_it.csv" download>People in view, by project and case</a> (CSV)</li>
+        <li><a href="notebook/SJ_01_letter_and_view.ipynb" download>The notebook that made the counts</a> (for Google Colab, no key needed)</li>
+        <li><a href="code/build_data.py" download>From the notebook to this page</a> (Python)</li>
+      </ul>
+      </div>
+      <h3>Sources</h3>
+      <p>Lots and General Plan: City of San José. People: US Census Bureau, 2020. Buildings: &copy; OpenStreetMap contributors, ODbL. Laser scan: USGS 3D Elevation Program. Greenness: modified Copernicus Sentinel data 2023.</p>
+      <p>The view from the outside of walls follows <a target="_blank" rel="noopener" href="https://omid-mansourihanis.github.io/window-nvp/">Window Nature View Potential</a>, which goes back to indoor research by Eva Bianchi and Sarah Billington at Stanford.</p>
+      <p><a target="_blank" rel="noopener" href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, PhD candidate in GIScience, Texas Tech University, 2026.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
