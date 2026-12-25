@@ -43,6 +43,9 @@ Hours of leaf light a year, 63,196 window positions in 700 buildings (East Palo 
 - Every fifth day instead of every tenth changes the typical window by 4 hours a year, and nine of ten windows by at most 13.
 - The medians, shares and the interval under Results in short were counted again from `data/buildings.json` and the census tracts of Window NVP, and agree.
 
+- The notebook, run on 25 December 2026, gives the numbers of the page from the rays themselves. Two sides differ a little: south 335 hours instead of 337, west 160 instead of 159. Some walls face exactly between two sides, and in 35 buildings the data file of the page and a count from the rounded wall directions put such windows on different sides. All other numbers agree after rounding.
+- With 400,000 redraws of the census tracts instead of 2,000, the interval is 2.8 to 12.5 points.
+
 The first three were run on all window positions of the notebook, see below.
 
 ## Read with care
@@ -50,7 +53,7 @@ The first three were run on all window positions of the notebook, see below.
 - This is geometry from a laser scan, not light measured in rooms. Blinds, curtains, glass and balconies are not in it.
 - Real window positions are unknown. The room, the chair and the shape of the leaves are invented.
 - The limits of 10 m and 40 m are a choice. With half of both the median falls to about half, with double of both it grows by about 40%.
-- If all trees dropped their leaves from December to March, the median window would get 104 hours instead of 140. With a second weather source, Open-Meteo, the count was about 45% higher.
+- If all trees dropped their leaves from December to March, the median window would get 104 hours instead of 140. With a second weather source, Open-Meteo, the count was about 46% higher.
 - The digital shadow on the page is a sketch of an idea that the Billington Lab at Stanford has tested ([Altaf and Billington, 2025](https://doi.org/10.1177/00139165251347579)), not their prototype.
 - Comparison buildings are matched on city, floors, distance and size only.
 
