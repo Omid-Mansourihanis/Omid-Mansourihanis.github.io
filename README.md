@@ -12,23 +12,7 @@ The site presents my research in geospatial machine learning, urban analytics, s
 ├── portfolio/
 │   ├── index.html                          # Mapping and Research Portfolio (generated page)
 │   └── img/                                # Portfolio figures and thumbnails
-├── look-away/                              # How long can you look away: the time for a glance on the way to a corner, at 11,843 approaches in Greater Boston
-├── leaf-light/                             # Leaf light: when the sun reaches a window through a tree, for 700 buildings next to Stanford
-├── letter-and-view/                        # The letter and the view: who gets the notice about a planned data center in San José, and who would see it
-├── read-a-neighborhood/                    # Read a neighborhood: every Chicago block in five levels on seven design qualities
-├── same-trees/                             # Same trees, other corners: what Bogotá's new trees could do for mental health elsewhere
-├── lift-a-neighborhood/                    # Lift a neighborhood: a 3D model of Chicago whose neighborhoods can be pulled out
-├── one-address/                            # One address, many windows: what a 500 m circle knows about the view from a window
-├── data-center-neighbors/                  # Same megawatts, different neighbors: who lives next to a data center, and what a move changes
-├── draw-a-neighborhood/                    # Draw a neighborhood: where the design of Chicago's blocks changes
-├── sit-here/                               # Sit Here: map of sun and shade on New York's street benches
-├── street-nvp/                             # Street Nature View Potential map (Bay Area)
-├── window-nvp/                             # Window Nature View Potential in 3D (Bay Area)
-├── zoning-nvp/                             # SB 79 station zoning and window views; uses the three.js copy in sari-zoning-3d/vendor
-├── sari-zoning-3d/                         # Sari Building Rules in 3D (English in en/, Persian at the root)
-├── forward-view-lab/index.html            # Forward View Lab: interactive 3D rays (English, Persian at #fa); uses the three.js copy in sari-zoning-3d/vendor
-├── simulations/
-│   └── covid-nowruz-sari/index.html        # Interactive COVID-19 and Nowruz simulation (standalone page)
+├── (other folders)                         # Standalone pages, opened by direct link; not listed on the home page and marked noindex
 └── assets/
     ├── documents/
     │   └── Omid-Mansourihanis-CV.pdf       # Academic CV linked from the site
