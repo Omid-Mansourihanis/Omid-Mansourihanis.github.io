@@ -1,0 +1,11 @@
+How long can you look away? Omid Mansourihanis, 2026.
+
+Data
+  Buildings, streets, signals and signs: (c) OpenStreetMap contributors, Open Database License 1.0, https://www.openstreetmap.org/copyright
+    The files in data/ are derived from it and are available under the same license.
+  Building heights, second building map, signals and stop lines of Cambridge: City of Cambridge GIS, public domain,
+    https://github.com/cambridgegis/cambridgegis_data
+  Crash records behind one comparison: Massachusetts Department of Transportation. No crash record is in this folder.
+
+Fonts
+  fonts/: Overpass, (c) 2021 The Overpass Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt).

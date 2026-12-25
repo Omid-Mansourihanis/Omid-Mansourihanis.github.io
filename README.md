@@ -12,6 +12,7 @@ The site presents my research in geospatial machine learning, urban analytics, s
 ├── portfolio/
 │   ├── index.html                          # Mapping and Research Portfolio (generated page)
 │   └── img/                                # Portfolio figures and thumbnails
+├── look-away/                              # How long can you look away: the time for a glance on the way to a corner, at 11,843 approaches in Greater Boston
 ├── leaf-light/                             # Leaf light: when the sun reaches a window through a tree, for 700 buildings next to Stanford
 ├── letter-and-view/                        # The letter and the view: who gets the notice about a planned data center in San José, and who would see it
 ├── read-a-neighborhood/                    # Read a neighborhood: every Chicago block in five levels on seven design qualities

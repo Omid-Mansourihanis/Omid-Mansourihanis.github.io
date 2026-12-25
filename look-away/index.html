@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How long can you look away?</title>
+<meta name="claude:search" content="An interactive drive toward real street corners in Boston, Cambridge, Somerville and Brookline. The windshield goes dark while the driver looks away, then shows whether the car still stops for a cyclist who comes from behind a building. Sliders set the glance, the speeds and the reaction time, and a map colors 11,843 approaches. Looks like a car with green highway signs. A driver attention, glance time and blind corner explorer.">
+<meta name="description" content="Drive up to real corners in Greater Boston and look away for a moment. The page shows how long a glance can last before the buildings leave no time to stop for a cyclist. Preliminary results, not peer reviewed.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/look-away/">
+<meta property="og:title" content="How long can you look away?">
+<meta property="og:description" content="At 78% of 11,843 approaches in four towns of Greater Boston, a two-second glance is too long to stop for a cyclist who comes from behind a building.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/look-away/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/look-away/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#20252a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300664f'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='4' fill='none' stroke='white' stroke-width='1.6'/%3E%3Cpath d='M6 16q10-10 20 0q-10 10-20 0z' fill='white'/%3E%3Cpath d='M7 25L25 7' stroke='%2300664f' stroke-width='5'/%3E%3Cpath d='M7 25L25 7' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<main>
+<section id="stage" aria-label="Drive up to a real corner">
+  <div id="car">
+    <div id="shield">
+      <canvas id="c-road" role="img" aria-label="View through the windshield toward a real corner. A cyclist comes from behind a building."></canvas>
+      <div id="away" aria-hidden="true"><b>Eyes on the screen</b><span id="away-s">0.0</span> s</div>
+      <div id="up1" class="sign up" hidden>Look up</div>
+      <div id="title" class="sign"><h1>How long can you look away?</h1><p>Real corners in Greater Boston</p></div>
+      <div id="tag" hidden></div>
+      <div id="verdict" role="status" hidden></div>
+    </div>
+    <div id="strip" role="group" aria-label="The last seconds before the two paths cross">
+      <div id="names"><span id="n-other">Cyclist</span><span>Your car</span><span>Your eyes</span></div>
+      <div id="rows">
+        <div class="row"><i id="b-hid"><span></span></i><i id="b-seen"><span></span></i></div>
+        <div class="row"><i id="b-react"><span></span></i><i id="b-brake"><span></span></i></div>
+        <div class="row" id="r-eyes"><i id="b-away" tabindex="0" role="slider" aria-label="When the glance starts" aria-valuemin="0"><span></span></i></div>
+        <div id="warned" hidden>look up</div>
+        <div id="window" hidden><span id="look"></span></div><div id="head" hidden></div>
+        <div id="axis" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div id="go">
+      <button id="drive" class="main" type="button">Drive, look away for 2.0 s</button>
+      <button id="self" type="button">Drive it yourself</button>
+      <button id="halt" type="button" hidden>Back to the start</button>
+      <button id="hold" class="main" type="button" hidden>Hold to look away</button>
+      <label id="warn-l"><input id="warn" type="checkbox"><span>The car says when to look up</span></label>
+    </div>
+  </div>
+
+  <aside id="screen" aria-label="Map and settings">
+    <div id="mapbox">
+      <div id="up2" class="sign up" hidden>Look up</div>
+      <canvas id="c-map" tabindex="0" aria-label="Map of the approaches. Drag to move, scroll to zoom, press a colored line to drive there. Arrow keys move, plus and minus zoom."></canvas>
+      <div id="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">&minus;</button></div>
+      <div id="far"><button id="here" type="button">This corner</button><button id="towns" type="button">All four towns</button></div>
+    </div>
+    <ul id="key"><li><i style="--k:#5e0b14"></i>too late in any case</li><li><i style="--k:#d6202a"></i>glance too long</li><li><i style="--k:#93a5ad"></i>glance fits</li></ul>
+    <div id="corner">
+      <div><h2 id="where">Loading</h2><p id="cross">&nbsp;</p></div>
+      <p id="answer"><strong id="spare">0.0</strong><span id="means"></span></p>
+      <p id="note"></p>
+    </div>
+    <div id="set">
+      <label class="s" for="glance">Glance</label><input id="glance" type="range" min="0" max="6" step="0.1" value="2"><output id="o-glance" for="glance">2.0 s</output>
+      <span class="s" id="l-v">Car, mph</span><div id="speeds" role="radiogroup" aria-labelledby="l-v"><label><input type="radio" name="v" value="0"><span>15</span></label><label><input type="radio" name="v" value="1"><span>20</span></label><label><input type="radio" name="v" value="2" checked><span>25</span></label><label><input type="radio" name="v" value="3"><span>30</span></label><label><input type="radio" name="v" value="4"><span>35</span></label></div>
+      <label class="s" for="who">Crossing</label><div id="cross-row"><select id="who"><option value="0">slow cyclist, 8 mph</option><option value="1" selected>cyclist, 12 mph</option><option value="2">fast cyclist, 16 mph</option><option value="3">e-bike, 20 mph</option><option value="4">car, 25 mph</option></select><div id="side" role="group" aria-label="Comes from"><button type="button">left</button><button type="button">right</button></div></div>
+      <label class="s" for="react">Reaction</label><input id="react" type="range" min="0.3" max="2.5" step="0.1" value="1.5"><output id="o-react" for="react">1.5 s</output>
+    </div>
+    <p id="all">&nbsp;</p>
+    <div id="more"><button id="other" type="button">Another corner</button><button id="mit" type="button">First corner</button><a id="photo" target="_blank" rel="noopener" href="https://www.google.com/maps">Street photos</a></div>
+  </aside>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>A two-second glance is too long at 78 of 100 approaches</h2>
+      <p>An approach is one way of driving up to a junction. Counted are the 11,843 in Boston, Cambridge, Somerville and Brookline where the driver can go straight on and the map shows no signal, stop or yield sign. The car does 25 mph, the cyclist 12 mph, and only buildings are in the way.</p>
+      <p>At 21 of 100, even a driver who never looks away sees the cyclist too late.</p>
+      <p class="note">Two yardsticks, both made for other purposes: a <a target="_blank" rel="noopener" href="https://www.transportation.gov/briefing-room/us-dot-releases-guidelines-minimize-vehicle-distractions">US guideline</a> asks that tasks on in-car screens need no glance longer than 2 seconds. <a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/eli/reg_del/2023/2590/oj/eng">European rules</a> let a car wait up to 6 seconds at 20 to 50 km/h before it warns a driver who looks down.</p>
+    </div>
+    <figure>
+      <svg id="curve" role="img" aria-label="Share of approaches where a glance is too long, for glances of 0 to 6 seconds: 21% at 0, 58% at 1, 78% at 2 and 94% at 6 seconds with the first settings"></svg>
+      <figcaption><b>Share of approaches where the glance is too long.</b> <span id="curve-set"></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band sky">
+  <div class="wrap split tall">
+    <div id="town-l">
+      <h2>Half of the approaches in each town leave less than this</h2>
+      <p>The sign gives the median time for a glance: what is left after the time to react and stop, for a car at 25 mph and a cyclist at 12 mph.</p>
+      <p>A two-second glance is too long at 80% of the approaches in Boston, 82% in Cambridge, 86% in Somerville and 55% in Brookline. This says where, not why.</p>
+      <div class="sign miles" role="table" aria-label="Median time for a glance in each town">
+        <div role="row"><span role="cell">Boston</span><b role="cell">0.8 s</b></div><div role="row"><span role="cell">Cambridge</span><b role="cell">0.5 s</b></div><div role="row"><span role="cell">Somerville</span><b role="cell">0.5 s</b></div><div role="row"><span role="cell">Brookline</span><b role="cell">1.7 s</b></div>
+      </div>
+    </div>
+    <figure id="town-r">
+      <div id="allbox"><canvas id="c-all" tabindex="0" aria-label="Map of all approaches in the four towns. Drag to move, plus and minus zoom, press a line to drive there."></canvas>
+        <div class="tools"><button id="zin2" type="button" aria-label="Zoom in">+</button><button id="zout2" type="button" aria-label="Zoom out">&minus;</button><button id="all2" type="button">All</button></div></div>
+      <figcaption><b>Every line is one approach.</b> <span class="k"><i style="--k:#5e0b14"></i>too late in any case</span> <span class="k"><i style="--k:#d6202a"></i>glance too long</span> <span class="k"><i style="--k:#93a5ad"></i>glance fits</span> Press a line to drive there.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>The faster the rider, the more corners leave no time at all</h2>
+      <p>The bars show the share of approaches where a driver at 25 mph comes too late without looking away once.</p>
+      <p>Slowing to 20 mph brings the 21% for a cyclist down to 11%. A two-second glance is then still too long at 71%.</p>
+      <p>A car that never looks away, sees as far as the driver and brakes by itself after 0.3 seconds, a value I picked, would come too late at under 1%.</p>
+    </div>
+    <div class="bars" role="table" aria-label="Share of approaches with no time for any glance">
+      <div role="row"><span role="cell">Slow cyclist<small>8 mph</small></span><u role="cell"><i style="--w:4.8"></i><b>5%</b></u></div>
+      <div role="row"><span role="cell">Cyclist<small>12 mph</small></span><u role="cell"><i style="--w:21.4"></i><b>21%</b></u></div>
+      <div role="row"><span role="cell">Fast cyclist<small>16 mph</small></span><u role="cell"><i style="--w:40.8"></i><b>41%</b></u></div>
+      <div role="row"><span role="cell">E-bike<small>20 mph</small></span><u role="cell"><i style="--w:55.9"></i><b>56%</b></u></div>
+      <div role="row"><span role="cell">Car<small>25 mph</small></span><u role="cell"><i style="--w:68.1"></i><b>68%</b></u></div>
+    </div>
+  </div>
+</section>
+
+<section class="band green">
+  <div class="wrap split">
+    <div>
+      <h2>A car could know where to ask for your eyes</h2>
+      <p>One limit for all streets warns too late at one corner and for nothing at the next. A car that carries this map could ask for the driver's eyes one second before the red part of the lane, and stay quiet elsewhere.</p>
+      <p>This is an idea, not a tested system. Whether drivers already look up at these places is a question for recordings of real drives.</p>
+    </div>
+    <div><button id="try" type="button">Drive with the warning</button></div>
+  </div>
+</section>
+
+<section class="band pale">
+  <div class="wrap">
+    <h2>How it is counted</h2>
+    <div class="three">
+      <div><h3>Time in view</h3><p>Car and cyclist are set to reach the same point of the junction at the same moment. Going back from there, the line from the driver's eyes to the cyclist is tested against every building outline until a wall cuts it.</p></div>
+      <div><h3>Time to stop</h3><p>1.5 seconds to react, then braking at 0.7 g, a hard stop on a dry road. At 25 mph the car uses up as much road as it covers in 2.3 seconds at steady speed. Both are my choice. You can change the reaction time above.</p></div>
+      <div><h3>Time for a glance</h3><p>What is left. It counts for the worst moment: the glance starts just before the cyclist comes into view. On the street this is the red part of the lane, where the driver has to look up.</p></div>
+    </div>
+
+    <h2>What the checks say</h2>
+    <div class="three">
+      <div><h3>Made-up corners</h3><p>At 450 corners with a known answer the largest error was 0.0004 seconds.</p></div>
+      <div><h3>A second map</h3><p>With the building map of the City of Cambridge, a two-second glance is too long at 81% of its approaches instead of 82%. Single corners differ more: 86% of 3,509 sight times agree within half a second. At Amherst and Hayward the city's map leaves 0.4 seconds, not 0.2.</p></div>
+      <div><h3>Crash records</h3><p>At 30 junctions without a signal, police noted an obstructed view in a crash between 2021 and 2025. Their median time in view, for two cars at 25 mph, is 1.53 seconds. At 135 where they noted only inattention it is 1.95. That is the expected direction, but it could be chance (95% interval of the difference from &minus;0.75 to +0.10).</p></div>
+    </div>
+
+    <ul class="care" aria-label="Read with care">
+      <li>Only buildings block the view here. Trees, parked cars, fences and hills are missing, so the real time is often shorter.</li>
+      <li>The one who crosses keeps a steady speed and does not stop, even where a stop sign is on the map. People on foot are not included.</li>
+      <li>The map does not know every stop sign. In Cambridge, where it shows nothing for the driver, the city's data has a painted stop line in 36% of the cases. The check with the city's map leaves those out and still gives 81%.</li>
+      <li>Too late means that the car has not come to a stop before the point where the paths cross. The other may just have passed. It is not a crash risk.</li>
+      <li>Drivers slow down, lean forward and look twice. The page counts what the street leaves them, not what they do.</li>
+      <li>Outlines of buildings are real. Heights are real in Cambridge and invented in the other towns. Windows, colors, street widths and lane lines are drawn.</li>
+      <li>The settings matter. With reaction times from 1 to 2.5 seconds, softer braking or other places in the lane, the 78% lies between 70% and 87%.</li>
+      <li>Preliminary results, not peer reviewed.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band end">
+  <div class="wrap">
+    <p>&ldquo;Required attention&rdquo; is a term of <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.trf.2026.103658">Reimer, Angell, Noble, Mehler, Skrypchuk, Feit and Fitch (2026)</a>, who list map data on road design among the possible sources for it. This page works out one such piece from open maps. It is not their work and not connected with MIT.</p>
+    <p>Buildings and streets: &copy; <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL, data of December 24, 2026. Building heights, second building map and stop lines: City of Cambridge GIS. Crash records: Massachusetts Department of Transportation. Typeface: Overpass, SIL Open Font License, an open relative of the letters on US highway signs.</p>
+    <p>The <a target="_blank" rel="noopener" href="https://github.com/Omid-Mansourihanis/Omid-Mansourihanis.github.io/tree/main/look-away">files and the notebook</a> behind this page are open. More of my work: <a target="_blank" rel="noopener" href="https://omid-mansourihanis.github.io/">omid-mansourihanis.github.io</a></p>
+    <p>Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University, 2026.</p>
+  </div>
+</footer>
+</main>
+<noscript><p style="padding:20px">This page draws its street and map with JavaScript.</p></noscript>
+<script src="js/core.js?v=1"></script>
+<script src="js/scene.js?v=1"></script>
+<script src="js/map.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
