@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leaf light</title>
+<meta name="claude:search" content="An interactive room that shows when the sun reaches a window through a tree and throws a moving leaf shadow on the floor. Pick one of 700 buildings near Stanford, step into a floor, and drag through a calendar of the year to move the sun. Violet room, lemon sunlight, green calendar. Also called komorebi or dappled light, a daylight and window view explorer.">
+<meta name="description" content="When does the sun reach a window through a tree? Step into a drawn room behind 1,598 window positions near Stanford, move the sun through the year, and see where a digital leaf shadow would have the most to give.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/leaf-light/">
+<meta property="og:title" content="Leaf light">
+<meta property="og:description" content="The hours when the sun reaches a window through a tree, for 63,196 window positions near Stanford.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/leaf-light/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/leaf-light/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#9d97bb">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239d97bb'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%23ffe48a'/%3E%3Cpath d='M8 24C8 13 14 8 24 8 24 18 19 24 8 24Z' fill='%232f7d46'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%23251d47' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage" aria-label="A room behind the chosen window">
+  <div id="left"><div id="room">
+    <canvas id="c-room" role="img" aria-label="Drawing of a room with the sunlight that comes through the window at the chosen time"></canvas>
+    <div id="title">
+      <h1>Leaf light</h1>
+      <p>When does the sun reach this window through a tree?</p>
+    </div>
+    <div id="load"><i></i></div>
+  </div>
+  <p id="now" aria-live="off"><b>Loading the light of 1,598 windows</b><span>&nbsp;</span></p></div>
+  <div id="panel">
+    <div id="head">
+      <label for="n">Building <input id="n" type="number" min="1" max="700" value="541" inputmode="numeric" autocomplete="off"></label>
+      <button id="other" type="button">Another one</button>
+      <p id="about">&nbsp;</p>
+    </div>
+    <figure>
+      <div id="front">
+        <fieldset id="floors" aria-label="Floor"></fieldset>
+        <canvas id="c-front" height="80" aria-hidden="true"></canvas>
+        <div id="sides" aria-hidden="true"></div>
+      </div>
+      <figcaption>Darker green: more leaf light. The framed windows have a room.</figcaption>
+    </figure>
+    <div id="hours"><strong id="h">0</strong><span id="hw"><b>hours of leaf light a year</b><span>&nbsp;</span></span></div>
+    <figure id="cal">
+      <div class="key"><span><i style="--k:#49a05c"></i>leaf light</span><span><i style="--k:#ffdf6e"></i>direct sun</span><span><i style="--k:#5b5880"></i>too many leaves</span><span><i style="--k:#bdb6d8"></i>something solid</span></div>
+      <canvas id="c-cal" tabindex="0" role="application" aria-label="Calendar of the sun at this window. Left and right arrow keys change the time, up and down the day."></canvas>
+    </figure>
+    <div id="btns">
+      <button id="play" class="main" type="button">Play the day</button>
+      <button id="next" type="button">Next leaf light</button>
+      <button id="digital" type="button" aria-pressed="false">Digital shadow</button>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Which window you get matters more than which building</h2>
+    <p>Each column is one building, from the window with the least leaf light to the window with the most; the dot is the median. 87% of the variation lies between windows of the same building. In 93% of the 700 buildings one window gets less than 50 hours a year and another more than 300.</p>
+    <p>Click a column to step inside.</p>
+    <canvas id="c-all" role="img" aria-label="700 buildings, each drawn as a column from its lowest to its highest number of hours of leaf light a year. Nearly all columns start below 50 hours and end above 300."></canvas>
+  </div>
+</section>
+
+<section class="band shade">
+  <div class="wrap two">
+    <div>
+      <h2>High floors look over the leaves</h2>
+      <p>Hours of leaf light a year at the median window.</p>
+      <div class="bars">
+        <div>Floor 1<u><i style="--w:47"></i><b>211 h</b></u></div>
+        <div>Floor 2<u><i style="--w:36"></i><b>162 h</b></u></div>
+        <div>Floor 3<u><i style="--w:23.1"></i><b>104 h</b></u></div>
+        <div>Floor 4+<u><i style="--w:6.5"></i><b>29 h</b></u></div>
+      </div>
+    </div>
+    <div>
+      <h2>North windows get the least</h2>
+      <p>The sun reaches them only early and late on summer days.</p>
+      <div class="bars">
+        <div>North<u><i style="--w:10.9"></i><b>49 h</b></u></div>
+        <div>East<u><i style="--w:46.1"></i><b>207 h</b></u></div>
+        <div>South<u><i style="--w:75"></i><b>337 h</b></u></div>
+        <div>West<u><i style="--w:35.4"></i><b>159 h</b></u></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band night">
+  <div class="wrap two">
+    <div>
+      <h2>Where a digital shadow has the most to give</h2>
+      <p>In <a target="_blank" rel="noopener" href="https://billington-lab.squarespace.com/projects/biophilic-design-interventions">Biophilic Illusions</a> the Billington Lab at Stanford tested a digital tree shadow that moves with the wind. In an online study with 345 participants, people felt more relaxed with it (<a target="_blank" rel="noopener" href="https://journals.sagepub.com/doi/10.1177/00139165251347579">Altaf and Billington, 2025</a>).</p>
+      <p>The real shadow is not shared evenly. In subsidized and senior buildings more windows get almost none of it than in the comparison buildings nearby. This says where, not why.</p>
+      <p>Most buildings have both kinds of window under one roof, so a field test could compare rooms in the same building.</p>
+      <button id="give" type="button">Show me a window without it</button>
+    </div>
+    <div>
+      <p><b>Windows with less than 50 hours of leaf light a year</b></p>
+      <div class="bars">
+        <div>Subsidized or senior housing, 175 buildings<u><i style="--w:75"></i><b>33%</b></u></div>
+        <div>Comparison buildings, 525<u><i style="--w:56.9"></i><b>25%</b></u></div>
+      </div>
+      <p class="note">Mean share per building. The difference is 8 points, with a 95% interval from 3 to 12 (whole census tracts resampled).</p>
+      <p class="note">A green view is not the same thing. Half of all windows have 40% trees or more in view, and about one in eight of those still gets less than 50 hours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How the hours were counted</h2>
+    <div class="three">
+      <div><h3>Lines to the sun</h3><p>From 63,196 window positions a line goes to the sun, every 20 minutes on every tenth day of the year, over the laser-scanned surface of <a target="_blank" rel="noopener" href="https://omid-mansourihanis.github.io/window-nvp/">Window NVP</a>. A line of sight stops at the first tree. This one goes on through the foliage, adds up the meters, and stops only at something solid.</p></div>
+      <div><h3>Leaves that show</h3><p>An hour counts when the sun passes at most 10 meters of foliage, the nearest of it within 40 meters. Street trees in full leaf let only 1 to 5% of the direct sun through (Konarska and others, 2014). And the sun is a disc, so a shadow blurs by about 1 centimeter for every meter of distance: 40 meters away, single leaves are gone.</p></div>
+      <div><h3>Real weather</h3><p>Each hour is weighted by how often the sun is out at that time of the year, from ten years of NASA POWER data. The median window gets 140 hours of leaf light a year. Under a sky that is always clear it would get 233.</p></div>
+    </div>
+    <ul class="care" aria-label="Read with care">
+      <li>This is geometry from a laser scan, not light measured in rooms. Blinds, curtains, glass and balconies are not in it.</li>
+      <li>Real window positions are unknown: every 4 meters of wall count as a window. The room shows one typical window per floor, the one closest to the average view of its floor.</li>
+      <li>The room, the chair and the shape of the leaves are invented. How dense and how sharp the shadow is follows the meters of foliage and their distance at that moment.</li>
+      <li>The digital shadow is my sketch of the idea, not the prototype of the lab.</li>
+      <li>Which trees drop their leaves is unknown. If all did from December to March, the median window would get 104 hours instead of 140.</li>
+      <li>The weather cell is about 100 kilometers wide and reaches the foggy coast. A second source, Open-Meteo, has more sun; with it the count was about 46% higher.</li>
+      <li>The limits of 10 and 40 meters are my choice. With half of both the median falls to about half, with double of both it grows by about 40%. The order of the windows hardly changes (rank correlation above 0.92).</li>
+      <li>Comparison buildings are matched on city, floors, distance and size only. Results are preliminary and not peer reviewed.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band shade end">
+  <div class="wrap">
+    <p>Building numbers are those of <a target="_blank" rel="noopener" href="https://omid-mansourihanis.github.io/window-nvp/">Window NVP</a>. The view in the window comes from its lines of sight. Nature View Potential is indoor research by Eva Bianchi and Sarah Billington at Stanford.</p>
+    <p>Buildings: © OpenStreetMap contributors, ODbL. Laser scans: USGS 3D Elevation Program. Housing lists: U.S. Department of Housing and Urban Development. Weather: NASA Langley Research Center, POWER Project. Typeface: Alegreya Sans, SIL Open Font License.</p>
+    <p>Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University, 2026.</p>
+  </div>
+</footer>
+</main>
+<div id="tip" role="status"></div>
+<script src="js/room.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
