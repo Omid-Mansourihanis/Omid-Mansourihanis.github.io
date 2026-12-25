@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Read a neighborhood</title>
+<meta name="claude:search" content="An interactive map of Chicago that scores every city block on seven urban design qualities in five levels, from light to dark blue. A person picks or draws a neighborhood and gets one overall index for it, its place among the 77 community areas, and seven small maps side by side. The area inside the line stands up as an axonometric model of real buildings. Also a neighborhood report, urban design atlas or block score map.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/read-a-neighborhood/">
+<meta name="description" content="Every block of Chicago in five levels on seven urban design qualities. Pick a neighborhood or draw a line around one, and read its index.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/read-a-neighborhood/">
+<meta property="og:title" content="Read a neighborhood: seven design qualities, block by block">
+<meta property="og:description" content="Every block of Chicago in five levels on seven urban design qualities. Pick a neighborhood or draw a line around one, and read its index.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/read-a-neighborhood/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A model of Hyde Park, Chicago, inside an orange line. Its blocks run from light to dark blue by level. Beside it: level 4 of 5.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Cpath d='M12 12h18v18H12z' fill='%230b2f63'/%3E%3Cpath d='M34 12h18v18H34z' fill='%235f9ae0'/%3E%3Cpath d='M12 34h18v18H12z' fill='%239ec3ef'/%3E%3Cpath d='M34 34h18v18H34z' fill='%232464b5'/%3E%3Cpath d='M7 7h50v50H7z' fill='none' stroke='%23ff6a13' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css?v=2026-12-24">
+<style>
+/* Blue is for scores only. The line is orange, never red, and levels are numbers, never letters: both already mean something on a map of Chicago neighborhoods. */
+:root{color-scheme:light;--paper:#fff;--ink:#14171a;--mute:#47525a;--line:#d6dbdf;--soft:#eef1f3;--mark:#ff6a13;--mark-ink:#b34700;
+--l0:#e9ebec;--l1:#cfe1f6;--l2:#9ec3ef;--l3:#5f9ae0;--l4:#2464b5;--l5:#0b2f63;--park:#dde7d2;
+--big:"Big Shoulders","Big Shoulders Display","Arial Narrow",Arial,sans-serif;--text:Franklin,"Libre Franklin","Franklin Gothic Medium",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 var(--text);overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:var(--big);font-weight:800;line-height:1.02}
+button,select{font:600 15px/1.15 var(--text);color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--soft)}button.main{background:var(--mark);border-color:var(--mark)}button.main:hover{background:#ff8238}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+main{display:grid;grid-template:"map side" minmax(0,1fr) "maps side" auto / minmax(0,1fr) clamp(340px,28vw,410px);height:100%}
+#stage{grid-area:map;position:relative;overflow:hidden;background:#eef0f1;min-height:300px}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ink{touch-action:none;cursor:grab;outline-offset:-4px}#ink.hold{cursor:grabbing}#ink.draw{cursor:crosshair}
+.bar{position:absolute;left:14px;top:14px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100% - 28px)}
+.two{display:flex}.two button{border-radius:0;margin-left:-1.5px}.two button:first-child{border-radius:4px 0 0 4px;margin:0}.two button:last-child{border-radius:0 4px 4px 0}
+.two button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bar .sq{width:44px;padding:0;font-size:22px;font-weight:500}
+#key{position:absolute;left:14px;bottom:14px;background:var(--paper);border-radius:4px;padding:9px 12px 8px;font-size:13px;line-height:1.25;display:grid;gap:5px}
+#k-steps{display:grid;grid-template-columns:repeat(5,34px);gap:2px}#key .two button{min-height:32px;padding:3px 0;font-size:14px;flex:1}
+#key b{height:22px;display:grid;place-items:center;font:700 15px/1 var(--big)}
+#key p{display:flex;justify-content:space-between}#key .also{justify-content:flex-start;gap:14px}.also i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(20,23,26,.18)}
+#tip{position:absolute;left:0;top:0;pointer-events:none;width:252px;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:10px 12px 11px;font-size:13.5px;line-height:1.3;visibility:hidden;z-index:3}
+#tip b{display:block;font:700 18px/1.1 var(--big)}#tip dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;margin:8px 0 0;align-items:center}#tip dt{font-weight:500}#tip dt.on{font-weight:800}#tip dd{margin:0}
+.pips{display:inline-grid;grid-template-columns:repeat(5,12px);gap:2px;vertical-align:-1px}.pips i{height:12px;background:var(--l0)}.say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#hint{position:absolute;left:50%;top:74px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 15px;border-radius:4px;font-size:15px;width:max-content;max-width:calc(100% - 32px);visibility:hidden}
+#wait{position:absolute;inset:0;margin:auto;height:max-content;width:max-content;font:700 24px/1.2 var(--big);text-align:center}
+#wait img{width:min(640px,88vw);height:auto;border:1.5px solid var(--ink);margin-bottom:10px}.ready #wait{display:none}body:not(.ready) :is(.bar,#key,.acts,#area,#blocks,#does){visibility:hidden}
+</style>
+<section id="stage" aria-label="Map">
+<canvas id="map" aria-hidden="true"></canvas>
+<canvas id="ink" tabindex="0" aria-label="Map of Chicago's blocks in five levels. Arrow keys move it, plus and minus zoom. To choose a neighborhood without drawing, use the list beside the map."></canvas>
+<div class="bar"><div class="two" id="views" role="group" aria-label="View"><button id="v-plan" aria-pressed="false">Plan</button><button id="v-model" aria-pressed="true">Model</button></div>
+<button class="sq" id="z-in" aria-label="Zoom in">+</button><button class="sq" id="z-out" aria-label="Zoom out">&minus;</button></div>
+<figure id="key"><div class="two" role="group" aria-label="Color each"><button id="by-block" aria-pressed="true">Blocks</button><button id="by-area" aria-pressed="false">Areas</button></div><div id="k-steps" aria-hidden="true"></div><p><span id="k-low">lowest fifth</span><span id="k-high">highest fifth</span></p><p id="k-of">of Chicago's blocks</p><p class="also"><span><i style="background:var(--park)"></i>park</span><span><i style="background:var(--l0)"></i>not scored</span></p></figure>
+<div id="tip" role="status"></div><p id="hint" role="status"></p>
+<p id="wait">Loading Chicago's blocks <span></span></p>
+</section>
+
+<style>
+#maps{grid-area:maps;display:grid;grid-template-columns:repeat(8,minmax(118px,1fr));overflow-x:auto;gap:0;border-top:1.5px solid var(--ink)}
+#maps button{border:0;border-radius:0;border-right:1px solid var(--line);padding:9px 10px 11px;display:grid;grid-template-rows:auto 1fr auto auto;gap:4px;text-align:left;align-content:start;background:var(--paper);min-height:0}
+#maps button:hover{background:var(--soft)}
+#maps button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}.drawing #maps{opacity:.3;pointer-events:none}
+#maps canvas{width:100%;aspect-ratio:1.18;display:block}
+#maps b{font:700 17px/1.02 var(--big);align-self:start}
+#maps small{font:400 13px/1.2 var(--text)}
+#maps .at{position:relative}#maps .at i{position:absolute;width:12px;height:12px;margin:-6px;border:2.5px solid var(--mark);border-radius:50%;background:#fff;visibility:hidden}
+</style>
+<nav id="maps" aria-label="The same place in each of the seven qualities"></nav>
+
+<aside id="side" aria-live="polite">
+<style>
+#side{grid-area:side;overflow-y:auto;border-left:1.5px solid var(--ink);padding:20px 24px 18px;display:flex;flex-direction:column;gap:16px}
+.page{font-size:14.5px;font-weight:600;color:var(--mute);margin-bottom:-8px}.pick{position:relative;display:block}.pick h1{font-size:clamp(36px,3.5vw,48px);padding-right:34px;text-wrap:balance}
+.pick h1::after{content:"";position:absolute;right:8px;top:.42em;width:12px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.pick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.pick:focus-within{outline:3px solid var(--mark);outline-offset:4px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+#story{font-size:17px;line-height:1.38;max-width:36ch}
+#side h2{font-size:27px;margin-bottom:2px}#side h3{font:700 17px/1.2 var(--big)}
+.ask{color:var(--mute)}.src{font-size:14px;line-height:1.4}
+#ladder{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:end;padding-top:24px;margin:4px 0 8px}
+#ladder b{height:30px;display:grid;place-items:center;font:700 19px/1 var(--big)}#ladder b.on{height:46px;font-size:27px}
+#ladder i{position:absolute;width:16px;height:12px;margin-left:-8px;background:var(--mark);clip-path:polygon(0 0,100% 0,50% 100%)}
+#ladder span{position:absolute;top:1px;font-size:13px;font-weight:600;white-space:nowrap}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);gap:12px}
+#mix{display:flex;gap:2px;height:30px;margin:7px 0 6px}#mix b{display:grid;place-items:center;font:700 15px/1 var(--big);overflow:hidden}
+.rank{list-style:none;margin:4px 0 0;padding:0;display:grid}
+.rank button{border:0;border-top:1px solid var(--line);border-radius:0;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;width:100%;text-align:left;align-items:center;min-height:36px;padding:3px 2px;font-weight:500}
+details{border-top:1.5px solid var(--ink);padding-top:2px}summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+summary::before{content:"+";font-size:22px;width:22px}details[open] summary::before{content:"\2212"}
+details p{font-size:15px;margin:0 0 10px}
+.check{display:flex;gap:9px;align-items:center;min-height:40px;font-size:15px;font-weight:600;cursor:pointer}.check input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+footer{margin-top:auto;font-size:13.5px;line-height:1.4;color:var(--mute)}a{color:inherit;text-underline-offset:3px}
+@media(min-width:1000px) and (max-width:1330px){#maps{grid-template-columns:repeat(8,minmax(97px,1fr))}#maps button{padding:9px 7px 10px}#maps b{font-size:15.5px}}
+@media(max-width:999px){html,body{height:auto}main{height:auto;grid-template:"map" min(62vh,560px) "maps" auto "side" auto / minmax(0,1fr)}
+#maps{grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1.5px solid var(--ink)}#maps button{grid-template:"m n" 1fr "m l" auto "m r" auto/64px minmax(0,1fr);column-gap:9px;row-gap:3px;padding:9px 8px;border-bottom:1px solid var(--line)}#maps .at{grid-area:m;align-self:center}#maps b{font-size:16px}#side{border:0;overflow:visible;padding:20px 18px}#k-steps{grid-template-columns:repeat(5,28px)}}
+@media(max-width:619px){#maps{grid-template-columns:repeat(8,124px)}#maps button{display:grid;grid-template:auto 1fr auto auto/minmax(0,1fr);gap:4px;border-bottom:0}#maps .at{grid-area:auto}#maps b{font-size:17px}}
+</style>
+<p class="page">Read a neighborhood by seven design qualities</p>
+<label class="pick" for="pick"><h1 id="name">Hyde Park</h1><select id="pick" aria-label="Choose a neighborhood"><option>Hyde Park</option></select></label>
+<p class="acts"><button id="b-draw" class="main">Draw a line</button><button id="b-city">Whole city</button></p>
+<p id="story"></p>
+<section id="area">
+<h2 id="what">Overall index</h2><p class="ask" id="ask"></p>
+<div id="ladder"></div><p id="level"></p>
+</section>
+<section id="blocks"><h3 id="mix-head">Its blocks</h3><div id="mix"></div><p class="ends"><span>lowest fifth of Chicago</span><span>highest fifth</span></p></section>
+<section id="list" hidden><h3>Highest community areas</h3><ul class="rank" id="top"></ul><h3 style="margin-top:14px">Lowest</h3><ul class="rank" id="low"></ul></section>
+<section id="does"><h3>What it counts</h3><p id="counts"></p></section>
+<p class="ask src" id="src">A higher level does not mean a better neighborhood. It says how much of these qualities open data can see in the blocks. The seven qualities come from <i>Responsive Environments</i> (Bentley, Alcock, Murrain, McGlynn and Smith, 1985).</p>
+<details><summary>How to read it</summary>
+<p>Drag to move the map, scroll to zoom, and drag with the right button to turn the model. Point at a block to see all of its levels.</p>
+<p>Each quality is split into five equal groups of blocks. Level 5 is the highest fifth of Chicago. A neighborhood's index is the average of its blocks, and its level is its place among the 77 community areas.</p>
+<p>The index counts what open data can show about the design of blocks, not how people feel there.</p>
+<p>The index describes built blocks. Left out are blocks that are at least half park, and blocks where buildings cover less than 3% of the land.</p>
+<label class="check"><input type="checkbox" id="c-empty"> Count parks and empty blocks too</label>
+<p>Variety counts the mix of homes, incomes, and race and Hispanic origin. No national map records land use for every block, so it does not count mixed use.</p>
+<label class="check"><input type="checkbox" id="c-var"> Leave Variety out of the index</label>
+<p>Homes, incomes and building ages are known for block groups, not for single blocks. A small drawing reaches the ends of the scale more easily than a large one.</p>
+<p>Scores: Mansourihanis and Soltani, manuscript under review. Blocks: 2020 Census. Buildings: City of Chicago, 2015, with heights of about 12 feet a story. Map data: City of Chicago and Chicago Metropolitan Agency for Planning, MIT License.</p>
+<p>The same scores in other ways: <a href="../draw-a-neighborhood/">Draw a neighborhood</a> tests its line, <a href="../lift-a-neighborhood/">Lift a neighborhood</a> pulls it out of a 3D model.</p>
+</details>
+<footer>Preliminary results, not peer reviewed.<br><a href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, Texas Tech University</footer>
+</aside>
+</main>
+<script src="core.js?v=2026-12-24"></script>
+<script src="earcut.js?v=2026-12-24"></script>
+<script src="map.js?v=2026-12-24"></script>
+<script src="app.js?v=2026-12-24"></script>
+</body>
+</html>
