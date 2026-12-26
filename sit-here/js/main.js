@@ -12,6 +12,9 @@ const state = {
   hours: [],             // hours of direct sun on the chosen day
   colorBy: 'now'
 };
+// The map: map3d, or mapFlat where 3D is not possible. Until it is ready its functions do nothing.
+const nothing = function () {};
+let cityMap = { color: nothing, showLeaningBars: nothing, mark: nothing, showStreet: nothing, showPopup: nothing, closePopup: nothing, wholeCity: nothing };
 let timer = null;
 
 function $(id) { return document.getElementById(id); }
@@ -72,7 +75,7 @@ function setMinute(minute) {
   updateCodes();
   updateCounts();
   updateLegend();
-  if (state.colorBy === 'now') colorMarkers();
+  cityMap.color();
   if (dayChart) dayChart.draw();
   updateBenchPictures();
 }
@@ -84,7 +87,6 @@ function setDay(day) {
   updateHours();
   drawDayChart();
   setMinute(state.minute);
-  if (state.colorBy === 'hours') colorMarkers();
   if (state.selected >= 0) showBenchDetails(state.selected);
 }
 
@@ -98,8 +100,8 @@ async function selectBench(i, options) {
   state.street = null;
   state.panorama = null;
   $('bench-message').textContent = options.message || '';
-  markSelected(i, options.zoom !== false);
-  if (options.popup !== false) showPopup(i);
+  cityMap.mark(i, options.zoom !== false);
+  if (options.popup !== false) cityMap.showPopup(i); else cityMap.closePopup();
   showBenchDetails(i);
   updateBenchPictures();
   if (options.keepHash !== true) {
@@ -109,6 +111,7 @@ async function selectBench(i, options) {
     const street = await loadStreet(i);
     if (state.selected !== i) return;                 // another bench was chosen meanwhile
     state.street = street;
+    cityMap.showStreet(i, street);
     state.panorama = makePanorama(i, street);
     updateBenchPictures();
   } catch (e) {
@@ -208,16 +211,16 @@ function connectControls() {
   $('play').onclick = function () { if (timer) stopAnimation(); else startAnimation(); };
 
   document.querySelectorAll('input[name=color]').forEach(function (radio) {
-    radio.onchange = function () { state.colorBy = radio.value; colorMarkers(); updateLegend(); };
+    radio.onchange = function () { state.colorBy = radio.value; cityMap.color(); updateLegend(); };
   });
-  $('bars').onchange = function () { showLeaningBars(this.checked); };
+  $('bars').onchange = function () { cityMap.showLeaningBars(this.checked); };
   $('search').oninput = showSearchResults;
   $('search-form').onsubmit = function (e) {
     e.preventDefault();
     const first = $('results-list').querySelector('button');
     if (first) first.click();
   };
-  $('whole-city').onclick = function () { map.closePopup(); map.fitBounds([[40.50, -74.25], [40.915, -73.71]]); };
+  $('whole-city').onclick = function () { cityMap.wholeCity(); };
 
   document.querySelectorAll('[data-bench]').forEach(function (button) {
     button.onclick = function () {
@@ -254,20 +257,46 @@ function connectControls() {
   });
 }
 
+function loadFile(tag, attributes) {
+  return new Promise(function (resolve, reject) {
+    const element = Object.assign(document.createElement(tag), attributes);
+    element.onload = resolve;
+    element.onerror = function () { reject(new Error('could not load ' + (attributes.src || attributes.href))); };
+    document.head.append(element);
+  });
+}
+
+async function openMap(onSelect) {
+  if (await map3d.create(onSelect)) return map3d;
+  $('mapnote').textContent = 'This browser cannot draw the map in 3D, so it is flat here.';
+  await loadFile('link', { rel: 'stylesheet', href: 'lib/leaflet.css' });
+  await loadFile('script', { src: 'lib/leaflet.js' });
+  await loadFile('script', { src: 'js/map-flat.js?v=2026-12-26' });
+  mapFlat.create(onSelect);
+  return mapFlat;
+}
+
 async function start() {
   await loadSeats();
   updateCodes();
   updateHours();
-  createMap(function (i) { selectBench(i, { zoom: false }); });
-  colorMarkers();
   connectControls();
   setDay(JULY_21);
   drawHistograms();
   drawTwoBenches();
-  $('loading').remove();
   const linked = seats.findIndex(function (s) { return '#' + hashOf(s) === location.hash; });
   if (linked >= 0) selectBench(linked);
-  else selectBench(seats.findIndex(function (s) { return s.id === FIRST_BENCH; }), { zoom: false, popup: false, keepHash: true });
+  else selectBench(seats.findIndex(function (s) { return s.id === FIRST_BENCH; }), { popup: false, keepHash: true });
+  $('loading').textContent = 'Loading the map...';
+
+  // the rest of the page works while the map is being loaded
+  cityMap = await openMap(function (i) { selectBench(i, { zoom: false }); });
+  $('loading').remove();
+  cityMap.color();
+  cityMap.showLeaningBars($('bars').checked);
+  cityMap.mark(state.selected, true);
+  if (state.street) cityMap.showStreet(state.selected, state.street);
+  if (linked >= 0) cityMap.showPopup(state.selected);
 }
 
 start().catch(function (error) {

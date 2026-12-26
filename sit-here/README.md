@@ -10,7 +10,7 @@ These are preliminary results, not peer reviewed. Nobody has checked them on the
 
 **https://omid-mansourihanis.github.io/sit-here/**
 
-The calculations run in the browser from the files in this folder. Only the map backgrounds come from outside: a street map from OpenStreetMap and the city's aerial photo of 2024. Neither needs a key. If one cannot be loaded the page shows the other, and if both fail it shows the outline of the city.
+The calculations run in the browser from the files in this folder. Only the map comes from outside: streets and buildings from OpenStreetMap through [OpenFreeMap](https://openfreemap.org), and the city's aerial photo of 2024. Neither needs a key. The buildings on the map are for orientation only; the calculation uses the city's own list of buildings. If they cannot be loaded, or if the browser cannot draw in 3D, the map is flat.
 
 To try it on your computer, serve this folder with any static server (for example `python -m http.server`) and open `http://localhost:8000`. Add the number of a bench to the address to open it, for example `#SEAT-2025-0658`.
 
@@ -68,11 +68,12 @@ The page works out where the sun stands on any day and hour with NOAA's formulas
 | `js/sun.js` | The position of the sun over New York |
 | `js/data.js` | Loads and unpacks the data, and looks up sun or shade |
 | `js/geometry.js` | Finds the first wall, tree or deck between a seat and the sun |
-| `js/map.js` | The city map and its backgrounds |
+| `js/map.js` | The map in 3D: buildings, pins, 3D or 2D, street map or aerial photo |
+| `js/map-flat.js` | The flat map for browsers that cannot draw in 3D |
 | `js/bench.js` | Table, text and day bar of the selected bench |
 | `js/plan.js`, `js/panorama.js` | The street plan and the view from the seat |
 | `js/charts.js` | Charts and histograms |
-| `lib/` | Leaflet 1.9.4 and Chart.js 4.4.9 with their licenses |
+| `lib/` | MapLibre GL JS 5.24.2, Leaflet 1.9.4 and Chart.js 4.4.9 with their licenses |
 
 ## Limitations
 
@@ -88,6 +89,6 @@ The page works out where the sun stands on any day and hour with NOAA's formulas
 - Seats: Seating Locations, NYC DOT, through NYC Open Data ([esmy-s8q5](https://data.cityofnewyork.us/d/esmy-s8q5)). Building footprints: NYC Office of Technology and Innovation ([5zhs-2jue](https://data.cityofnewyork.us/d/5zhs-2jue)). Heat vulnerability and ZIP areas: NYC Department of Health ([4mhf-duep](https://data.cityofnewyork.us/d/4mhf-duep), [pri4-ifjk](https://data.cityofnewyork.us/d/pri4-ifjk)). City outlines: [NYC Health](https://github.com/nychealth/NYC_geography).
 - Land cover of New York City 2021: The Nature Conservancy and University of Vermont Spatial Analysis Laboratory, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), from [Zenodo](https://zenodo.org/records/14053441). `sky.json`, the files in `near/` and the sun and view columns of `seats.json` are built on it and are shared under the same license.
 - LiDAR: USGS 3D Elevation Program, public domain.
-- Map backgrounds: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; aerial photo of 2024, NYC Office of Technology and Innovation.
+- Map: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, through [OpenFreeMap](https://openfreemap.org) and [OpenMapTiles](https://www.openmaptiles.org/); aerial photo of 2024, NYC Office of Technology and Innovation.
 
 Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University.

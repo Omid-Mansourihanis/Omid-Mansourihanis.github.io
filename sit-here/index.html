@@ -12,8 +12,8 @@
 <meta property="og:url" content="https://omid-mansourihanis.github.io/sit-here/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23f0a500' stroke='%23333333' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="lib/leaflet.css">
-<link rel="stylesheet" href="style.css?v=2026-12-24">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=2026-12-26">
 </head>
 <body>
 
@@ -53,7 +53,9 @@ At 2 PM on a clear 21 July, 64 of every 100 benches are in direct sun.</p>
 </div>
 
 <h2 id="city">1. Map</h2>
-<p>Each point is a bench. Click a point to see its details in section 2. The hour and the date above change the whole page. The control at the top left of the map switches between a street map and an aerial photo.</p>
+<p>Each pin is a bench. Its color shows sun or shade at the chosen hour. Click a pin to see its details in section 2. The hour and the date above change the whole page.
+Drag to move the map and scroll to zoom. To turn and tilt it, drag with the right mouse button (or with Ctrl), or use two fingers on a phone.
+The control at the top left switches between 3D and 2D, and between a street map and an aerial photo.</p>
 <p id="loading">Loading the data (about 3 MB)...</p>
 
 <div class="map-options">
@@ -75,6 +77,7 @@ At 2 PM on a clear 21 July, 64 of every 100 benches are in direct sun.</p>
   <div id="legend"><b id="legend-title"></b><ul id="legend-rows"></ul></div>
 </div>
 <p class="small" id="mapnote"></p>
+<p class="small">The buildings on this map are from OpenStreetMap and are only for orientation. The calculation uses the city's list of buildings (section 4). Trees and elevated tracks are drawn only around the selected bench.</p>
 
 <p>Examples:
   <button class="link" type="button" data-bench="SEAT.2025.0658">W 135 Street, north side</button>,
@@ -247,23 +250,23 @@ Open them on the map: <button class="link" type="button" data-bench="SEAT.2025.0
   <li>NYC Department of Transportation, NYC Office of Technology and Innovation, and NYC Department of Health, through NYC Open Data: seating locations, building footprints, heat vulnerability, district borders</li>
   <li>USGS 3D Elevation Program: airborne LiDAR</li>
   <li>The Nature Conservancy and University of Vermont Spatial Analysis Lab: land cover of New York City 2021 (CC BY-NC-SA 4.0)</li>
-  <li>Map backgrounds: street map from OpenStreetMap contributors; aerial photo of 2024 from NYC Office of Technology and Innovation</li>
-  <li>Libraries: Leaflet 1.9.4, Chart.js 4.4.9</li>
+  <li>Map: streets and buildings from OpenStreetMap contributors, through OpenFreeMap and OpenMapTiles; aerial photo of 2024 from NYC Office of Technology and Innovation</li>
+  <li>Libraries: MapLibre GL JS 5.24.2, Chart.js 4.4.9, and Leaflet 1.9.4 for browsers that cannot draw the map in 3D</li>
 </ul>
 <p>Files behind this page: <a href="data/seats.json" download>benches with their location, hours of sun and shares of the view (JSON, 1.2 MB)</a>. The columns, the other files and the code are described in the <a href="https://github.com/Omid-Mansourihanis/Omid-Mansourihanis.github.io/tree/main/sit-here">folder on GitHub</a>.</p>
 
 <footer>Omid Mansourihanis, Texas Tech University, 2026. <a href="https://omid-mansourihanis.github.io/">omid-mansourihanis.github.io</a></footer>
 
-<script src="lib/leaflet.js"></script>
+<script src="lib/maplibre-gl.js"></script>
 <script src="lib/chart.js"></script>
-<script src="js/sun.js?v=2026-12-24"></script>
-<script src="js/data.js?v=2026-12-24"></script>
-<script src="js/geometry.js?v=2026-12-24"></script>
-<script src="js/map.js?v=2026-12-24"></script>
-<script src="js/bench.js?v=2026-12-24"></script>
-<script src="js/plan.js?v=2026-12-24"></script>
-<script src="js/panorama.js?v=2026-12-24"></script>
-<script src="js/charts.js?v=2026-12-24"></script>
-<script src="js/main.js?v=2026-12-24"></script>
+<script src="js/sun.js?v=2026-12-26"></script>
+<script src="js/data.js?v=2026-12-26"></script>
+<script src="js/geometry.js?v=2026-12-26"></script>
+<script src="js/map.js?v=2026-12-26"></script>
+<script src="js/bench.js?v=2026-12-26"></script>
+<script src="js/plan.js?v=2026-12-26"></script>
+<script src="js/panorama.js?v=2026-12-26"></script>
+<script src="js/charts.js?v=2026-12-26"></script>
+<script src="js/main.js?v=2026-12-26"></script>
 </body>
 </html>
