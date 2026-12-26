@@ -45,7 +45,7 @@ tr.section th { background: #fafafa; font-weight: bold; }
 
 /* map */
 .map-options { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; margin-bottom: 8px; }
-.map-options label { white-space: nowrap; }
+.map-options span label { white-space: nowrap; }
 #map-box { position: relative; z-index: 0; }
 #map { height: 500px; border: 1px solid #999999; background: #cfdde6; font: 13px/1.4 Arial, Helvetica, sans-serif; }
 #map .maplibregl-popup-content { padding: 8px 12px; border: 1px solid #999999; border-radius: 0; box-shadow: none; font: 13px/1.5 Arial, Helvetica, sans-serif; }

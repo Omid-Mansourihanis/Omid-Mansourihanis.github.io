@@ -4,7 +4,7 @@ A map of the benches that New York City's Department of Transportation (DOT) has
 
 These are preliminary results, not peer reviewed. Nobody has checked them on the street.
 
-![Map of New York City with one point for each bench, colored by sun or shade at 2 PM on 21 July](preview.jpg)
+![Part of the map around West 135 Street in 3D, with a pin for each bench, colored by sun or shade at 2 PM on 21 July](preview.jpg)
 
 ## Live page
 

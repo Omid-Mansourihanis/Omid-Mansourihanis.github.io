@@ -199,7 +199,10 @@ const map3d = {
     };
     map.on('move', function () { self.updatePins(); });
     ['points', 'pins'].forEach(function (layer) {
-      map.on('click', layer, function (e) { onSelect(e.features[0].properties.i); });
+      map.on('click', layer, function (e) {
+        if (self.tip) self.tip.remove();
+        onSelect(e.features[0].properties.i);
+      });
       map.on('mousemove', layer, function (e) {
         const i = e.features[0].properties.i;
         map.getCanvas().style.cursor = 'pointer';
