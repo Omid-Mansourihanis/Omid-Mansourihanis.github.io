@@ -98,5 +98,4 @@ addEventListener('resize', () => { if (A.site) { frame(); to.d = Math.max(to.d, 
 fetch('data/summary.json').then(r => r.json()).then(d => {
   D = d; const P = [...d.projects].sort((a, b) => b.see - a.see); $('site').innerHTML = ''; for (const p of P) { const o = document.createElement('option'); o.value = p.id; o.textContent = `${p.full}${p.mw ? ', ' + p.mw : ''}`; $('site').append(o); } setChart = charts(d, setLine); $('missing').textContent = !d.projects.some(p => p.id === 'charlotte') ? 'The site on Charlotte Drive is being counted again and will follow.' : ''; if (scene) open((d.projects.find(p => p.id === 'embedded') || P[0]).id); else setLine(1500);
 });
-if (window.top === window) $('take').hidden = false;   // files can be saved only where the page stands alone
 if (/[?&]test/.test(location.search)) window.__app = {A, scene};
