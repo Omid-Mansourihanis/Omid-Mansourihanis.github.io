@@ -45,9 +45,19 @@ tr.section th { background: #fafafa; font-weight: bold; }
 
 /* map */
 .map-options { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; margin-bottom: 8px; }
+.map-options span label { white-space: nowrap; }
 #map-box { position: relative; z-index: 0; }
 #map { height: 500px; border: 1px solid #999999; background: #cfdde6; font: 13px/1.4 Arial, Helvetica, sans-serif; }
-/* the street map is paler than usual, so that the points stand out */
+#map .maplibregl-popup-content { padding: 8px 12px; border: 1px solid #999999; border-radius: 0; box-shadow: none; font: 13px/1.5 Arial, Helvetica, sans-serif; }
+#map .maplibregl-popup-close-button { width: 24px; min-height: 24px; padding: 0; font-size: 17px; }
+#map .maplibregl-popup-content b { padding-right: 14px; }
+#map .tip { pointer-events: none; }
+#map .tip .maplibregl-popup-content { padding: 4px 8px; }
+#map .tip b { padding: 0; }
+#map .maplibregl-ctrl-group { border: 1px solid #999999; border-radius: 0; box-shadow: none; }
+#map .maplibregl-ctrl-group button { min-height: 0; padding: 0; }
+#map .maplibregl-ctrl-attrib { font-size: 12px; }
+/* in the flat map the street map is paler than usual, so that the points stand out */
 .street-tiles { filter: saturate(0.45) brightness(1.05); }
 .leaflet-control-layers { font: 13px/1.6 Arial, Helvetica, sans-serif; }
 #legend {
@@ -95,6 +105,7 @@ footer { margin-top: 34px; border-top: 1px solid #cccccc; padding-top: 10px; fon
   #controls button { padding: 3px 7px; }
   #day-text { min-width: 82px; }
   #panorama { height: 220px; }
+  #map .maplibregl-ctrl-attrib { font-size: 10px; }
   #legend { position: static; border-top: 0; }
   #legend ul { display: flex; flex-wrap: wrap; gap: 0 14px; }
   button { min-height: 34px; }
