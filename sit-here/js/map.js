@@ -25,15 +25,20 @@ function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
 }
 
-// What the popup says about a seat.
+// What the popup says about a seat, at the chosen hour and date.
+function popupText(i) {
+  const steps = countCode(dayCodes(i, state.day), SUN);
+  return LABELS[state.codes[i]] + ' at ' + clockText(state.minute) + '. '
+    + (steps ? durationText(steps) + ' of' : 'No') + ' direct sun on ' + dateText(state.day) + '.';
+}
+
 function popupContent(i) {
   const box = document.createElement('div');
   const name = document.createElement('b');
   name.textContent = seatName(seats[i]);
   const text = document.createElement('div');
-  const steps = countCode(dayCodes(i, state.day), SUN);
-  text.textContent = LABELS[state.codes[i]] + ' at ' + clockText(state.minute) + '. '
-    + (steps ? durationText(steps) + ' of' : 'No') + ' direct sun on ' + dateText(state.day) + '.';
+  text.className = 'popup-text';
+  text.textContent = popupText(i);
   const link = document.createElement('a');
   link.href = '#bench';
   link.textContent = 'Details of this bench';
@@ -255,7 +260,7 @@ const map3d = {
     const sun = sunPosition(state.day, state.minute);
     const isUp = sun.elevation > 0;
     map.setLight({
-      anchor: 'map', color: '#ffffff', intensity: isUp ? 0.35 : 0.2,
+      anchor: 'map', color: '#ffffff', intensity: isUp ? 0.24 : 0.15,
       position: [1.5, isUp ? sun.azimuth : 180, isUp ? Math.min(90 - sun.elevation, 80) : 30]
     });
   },

@@ -76,6 +76,7 @@ function setMinute(minute) {
   updateCounts();
   updateLegend();
   cityMap.color();
+  document.querySelectorAll('.popup-text').forEach(function (text) { text.textContent = popupText(state.selected); });
   if (dayChart) dayChart.draw();
   updateBenchPictures();
 }
