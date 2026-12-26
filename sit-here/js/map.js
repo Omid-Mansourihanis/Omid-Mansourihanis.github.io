@@ -106,7 +106,6 @@ const map3d = {
     }
     const map = this.map;
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-left');
-    map.addControl(this.viewControl(), 'top-left');
     map.addControl(new maplibregl.ScaleControl({ maxWidth: 90 }), 'bottom-left');
     map.on('error', function (e) { console.warn(e.error ? e.error.message : e); });
     await new Promise(function (resolve) {
@@ -137,8 +136,7 @@ const map3d = {
         paint: {
           'fill-extrusion-color': '#e4e0d8',
           'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 5],
-          'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-          'fill-extrusion-opacity': 0.92
+          'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0]
         }
       });
     }
@@ -189,13 +187,18 @@ const map3d = {
 
   connect: function (onSelect) {
     const map = this.map, self = this;
+    const options = document.getElementById('view-options');
+    options.hidden = false;
+    options.onchange = function (e) {
+      if (e.target.name === 'tilt') self.setTilt(e.target.value === '3d'); else self.setPhoto(e.target.value === 'photo');
+    };
     map.on('move', function () { self.updatePins(); });
     ['points', 'pins'].forEach(function (layer) {
       map.on('click', layer, function (e) { onSelect(e.features[0].properties.i); });
       map.on('mousemove', layer, function (e) {
         const i = e.features[0].properties.i;
         map.getCanvas().style.cursor = 'pointer';
-        if (!self.tip) self.tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8, className: 'tip' });
+        if (!self.tip) self.tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, focusAfterOpen: false, offset: 8, className: 'tip' });
         self.tip.setLngLat(e.lngLat).setHTML(escapeHtml(seatName(seats[i])) + '<br>' + LABELS[state.codes[i]]).addTo(map);
       });
       map.on('mouseleave', layer, function () {
@@ -203,22 +206,6 @@ const map3d = {
         if (self.tip) self.tip.remove();
       });
     });
-  },
-
-  // 3D or flat, street map or aerial photo
-  viewControl: function () {
-    const self = this;
-    const box = document.createElement('div');
-    box.className = 'maplibregl-ctrl map-choice';
-    box.innerHTML = '<div><label><input type="radio" name="tilt" value="3d" checked> 3D</label> '
-      + '<label><input type="radio" name="tilt" value="2d"> 2D</label></div>'
-      + '<div><label><input type="radio" name="ground" value="map" checked> Street map</label></div>'
-      + '<div><label><input type="radio" name="ground" value="photo"> Aerial photo, 2024</label></div>';
-    box.onchange = function (e) {
-      if (e.target.name === 'tilt') self.setTilt(e.target.value === '3d');
-      else self.setPhoto(e.target.value === 'photo');
-    };
-    return { onAdd: function () { return box; }, onRemove: function () { box.remove(); } };
   },
 
   setTilt: function (is3d) {
@@ -302,7 +289,7 @@ const map3d = {
 
   showPopup: function (i) {
     this.closePopup();
-    this.popup = new maplibregl.Popup({ offset: [0, this.map.getZoom() < PIN_ZOOM ? -8 : -44], anchor: 'bottom', maxWidth: '260px' })
+    this.popup = new maplibregl.Popup({ offset: [0, this.map.getZoom() < PIN_ZOOM ? -8 : -44], anchor: 'bottom', maxWidth: '260px', focusAfterOpen: false })
       .setLngLat([seats[i].lon, seats[i].lat]).setDOMContent(popupContent(i)).addTo(this.map);
   },
 
@@ -388,8 +375,11 @@ async function loadStyle(note) {
     const answer = await fetch('https://tiles.openfreemap.org/styles/positron', { signal: AbortSignal.timeout(8000) });
     if (!answer.ok) throw new Error('style ' + answer.status);
     const style = await answer.json();
-    const paint = { park: '#d9e8cd', water: '#bcd5e3', landcover_wood: '#d3e4c6' };
-    style.layers.forEach(function (l) { if (paint[l.id]) l.paint['fill-color'] = paint[l.id]; });
+    const fills = { park: '#d3e4c4', water: '#bcd5e3', landcover_wood: '#cde0bd', landuse_residential: '#e4e3de', building: '#dad7cf' };
+    style.layers.forEach(function (l) {
+      if (fills[l.id]) l.paint['fill-color'] = fills[l.id];
+      if (l.id === 'background') l.paint['background-color'] = '#e9e8e3';
+    });
     return style;
   } catch (e) {
     console.warn(e);
