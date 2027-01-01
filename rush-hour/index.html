@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rush hour, block by block</title>
+<meta name="description" content="131,507 real census blocks in four U.S. cities, graded by Monday morning traffic, with moving cars on the streets of four neighborhoods.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2383878e'/%3E%3Cpath d='M16 2v6M16 13v6M16 24v6' stroke='white' stroke-width='2.6'/%3E%3Crect x='4.5' y='5' width='7' height='12' rx='2.4' fill='%23f2c42d'/%3E%3Crect x='20.5' y='15' width='7' height='12' rx='2.4' fill='%23d63c20'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/city_ny.json" as="fetch" type="application/json" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<main>
+<section id="hero">
+  <header id="head">
+    <h1>Rush hour, block by block</h1>
+    <p>131,507 real blocks in New York, Chicago, Los Angeles and Houston, graded by their Monday morning traffic</p>
+  </header>
+
+  <div id="stage">
+    <canvas id="map" tabindex="0" role="img" aria-label="Map"></canvas>
+    <div id="sign"></div>
+    <div id="wait" role="status">Loading the map</div>
+    <div id="tip" role="status" hidden></div>
+    <div id="tools">
+      <button id="tour" type="button">Play the tour</button>
+      <button id="play" type="button">Pause</button>
+    </div>
+    <div id="zoom"><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button></div>
+    <div id="mark"><svg id="north" viewBox="0 0 24 30" width="24" height="30" role="img" aria-label="North"><path d="M12 1l7 17-7-4-7 4z"/><text x="12" y="29.5" text-anchor="middle">N</text></svg><div id="scale"><i></i><span></span></div><p>&copy; <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, U.S. Census Bureau</p></div>
+  </div>
+
+  <div id="panel">
+    <div id="stops" role="tablist" aria-label="Three steps">
+      <button role="tab" id="t0" aria-controls="p0" aria-selected="true" type="button">City</button>
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" type="button">Neighborhood</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" type="button">Model</button>
+    </div>
+
+    <div class="stop" id="p0" role="tabpanel" aria-labelledby="t0">
+      <h2 id="h0"></h2>
+      <p>Each shape is a real census block. Its color is its grade: the speed of traffic at 7 to 9 on Monday mornings, divided by the speed on the same streets when they are empty.</p>
+      <div id="rows" role="radiogroup" aria-label="City"></div>
+      <p class="small">If the city had 100 blocks, this many would stand at each grade:</p>
+      <div id="counts" role="img"></div>
+      <p id="say"></p>
+    </div>
+
+    <div class="stop" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+      <h2 id="h1"></h2>
+      <p>The blocks, streets and buildings are real. The color of a block is its measured grade. The cars show the grade of each street, and wide streets carry more lanes of them.</p>
+      <div class="cities" role="radiogroup" aria-label="Neighborhood"></div>
+      <div id="lanes" role="group" aria-label="Show one grade only"><canvas id="six" aria-hidden="true"></canvas><div class="cap" aria-hidden="true"><span>share of empty-road speed</span><span>blocks</span></div></div>
+      <p id="half"></p>
+      <p class="small">The speed of each street is an estimate from the blocks beside it. <span id="hint">Click a block or a street. Drag to move the map.</span></p>
+    </div>
+
+    <div class="stop" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <h2>Now hide the traffic</h2>
+      <p id="told">The cars are gone and the grades are hidden. A model has to tell good, medium and poor blocks apart from 46 other facts: buildings, streets, people, commutes, land use, crashes and air.</p>
+      <div class="cities" role="radiogroup" aria-label="Neighborhood"></div>
+      <div class="row"><button id="ask" class="main" type="button">Ask the model</button><button id="whole" type="button" hidden>See the whole city</button></div>
+      <div class="plate" id="plate" role="status" hidden></div>
+      <p id="verdict" class="small"></p>
+    </div>
+
+    <button id="next" type="button">Next: a neighborhood</button>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="lean" role="table" aria-label="How much the expected congestion index changes, in steps of the index">
+      <div class="axis" role="row"><span role="columnheader">Block has</span><b role="columnheader">Steps</b><u aria-hidden="true"><em>faster</em><em>slower</em></u></div>
+      <div role="row"><span role="cell">Taller buildings</span><b role="cell">+0.56</b><u aria-hidden="true"><i style="--w:56"></i></u></div>
+      <div role="row"><span role="cell">More crashes nearby</span><b role="cell">+0.51</b><u aria-hidden="true"><i style="--w:51"></i></u></div>
+      <div role="row"><span role="cell">More residents</span><b role="cell">+0.28</b><u aria-hidden="true"><i style="--w:28"></i></u></div>
+      <div role="row"><span role="cell">More land built over</span><b role="cell">+0.16</b><u aria-hidden="true"><i style="--w:16"></i></u></div>
+      <div role="row"><span role="cell">More transit commuters</span><b role="cell">+0.07</b><u aria-hidden="true"><i style="--w:7"></i></u></div>
+      <div role="row"><span role="cell">A larger area</span><b role="cell">&minus;0.32</b><u class="less" aria-hidden="true"><i style="--w:32"></i></u></div>
+    </div>
+    <div>
+      <h2>The model expects slow traffic where buildings are tall and blocks are small</h2>
+      <p>The bars show how much the expected congestion index changes across the usual values of one fact, with the others held equal. The index runs from 1, free, to 6, jammed.</p>
+      <p>What it learns in one city does not travel well. Trained in one city and tested in another, the model does no better than guessing the average in ten of twelve trips.</p>
+      <p class="small">This compares blocks with each other. It does not say what would happen to traffic if a block changed. Crashes slow traffic down, and busy traffic also brings crashes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band yellow">
+  <div class="wrap">
+    <h2>What is measured here, and what is estimated</h2>
+    <div class="two">
+      <div>
+        <h3>Measured or mapped</h3>
+        <ul>
+          <li>The outline of every block, from the 2020 census. 121 New York blocks have no id in the data and are missing from the map.</li>
+          <li>The grade and speed of every colored block, from TomTom records of Mondays, 7 to 9 a.m., in 2024. A block takes the plain average of the streets around it, wide or narrow.</li>
+          <li>The streets, their directions, the buildings, parks and trees, from OpenStreetMap on December 30, 2026.</li>
+          <li>The model's answer for each block. For every block it was trained on other neighborhoods of the same city.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Estimated or drawn</h3>
+        <ul>
+          <li>The speed of each single street. The records give one average for each block, so this page looks for street speeds that fit the blocks on both sides. The estimates give back the right grade for 80 to 90 of 100 blocks, and almost all others land one grade off.</li>
+          <li>The number of cars. The records hold speeds, not counts, so a textbook rule fills the lanes: the slower the traffic, the closer the cars (Greenshields, 1935).</li>
+          <li>Where cars turn, and when the lights change. The cars also stop at red lights, so they usually run 5 to 25 percent below the estimated speed of their street.</li>
+          <li>The number of lanes where the map does not give it, and the height of buildings with no recorded height. All heights are flattened so that towers do not hide the streets.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="care">The model explains about a quarter of the differences between blocks, and about a fifth when it is tested on neighborhoods it has not seen. The study looks at one time of the week and at cars only. It shows where slow traffic goes together with other facts. It does not test causes.</p>
+  </div>
+</section>
+
+<footer class="band road end">
+  <div class="wrap">
+    <p><b>The paper.</b> Mansourihanis, O., and Wang, X. (2026). What predicts urban traffic congestion? An interpretable machine learning analysis of structural and behavioral correlates across four major U.S. cities. <i>Transport Policy</i>, 193, 104637. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.tranpol.2026.104637">doi.org/10.1016/j.tranpol.2026.104637</a></p>
+    <p><b>The data.</b> <a target="_blank" rel="noopener" href="https://doi.org/10.17632/4ghf42bs96">doi.org/10.17632/4ghf42bs96</a>, CC BY 4.0. Block outlines: U.S. Census Bureau, TIGER/Line 2020. Streets, buildings, parks and trees: &copy; OpenStreetMap contributors, Open Database License. Typeface: Barlow, SIL Open Font License.</p>
+    <p><a target="_blank" rel="noopener" href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, PhD candidate in GIScience, Texas Tech University, 2026.</p>
+  </div>
+</footer>
+</main>
+<noscript><p style="padding:20px">This page draws its map with JavaScript.</p></noscript>
+<script src="js/geo.js?v=2"></script>
+<script src="js/map.js?v=2"></script>
+<script src="js/traffic.js?v=2"></script>
+<script src="js/cars.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>

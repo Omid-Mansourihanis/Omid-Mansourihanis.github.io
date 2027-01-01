@@ -1,0 +1,9 @@
+Rush hour, block by block. Omid Mansourihanis, 2026.
+
+Data
+  Grades and speeds of blocks: block-level traffic level of service data, https://doi.org/10.17632/4ghf42bs96, CC BY 4.0. Speeds from TomTom records of Mondays, 7 to 9 a.m., in 2024. TomTom does not sponsor or endorse this page.
+  Block outlines: U.S. Census Bureau, TIGER/Line 2020. Public domain.
+  Streets, buildings, parks and trees (data/place_*.json): (c) OpenStreetMap contributors, December 30, 2026, Open Database License 1.0, https://www.openstreetmap.org/copyright
+
+Fonts
+  fonts/: Barlow and Barlow Condensed, SIL Open Font License 1.1 (fonts/OFL.txt).
