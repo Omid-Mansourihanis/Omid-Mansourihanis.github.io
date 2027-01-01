@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>What the neighbors leave</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A solid block of homes takes the place of one house on a Chicago street. Its neighbors ask for winter sun, a tree in the window and private yards. Switch the wishes on and see what is left to build. Preliminary, not peer reviewed.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/what-the-neighbors-leave/">
+<meta property="og:title" content="What the neighbors leave">
+<meta property="og:description" content="A solid block of homes takes the place of one house on a Chicago street. Its neighbors ask for winter sun, a tree in the window and private yards. Switch the wishes on and see what is left to build. Preliminary, not peer reviewed.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/what-the-neighbors-leave/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/what-the-neighbors-leave/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#efb7a3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23efb7a3'/%3E%3Cpath d='M7 5h18v22H7z' fill='%23ffbf1f'/%3E%3Cpath d='M7 27V15h6v-4h5v7h7v9z' fill='%23b8391f'/%3E%3Cpath d='M7 5h18v22H7z' fill='none' stroke='%232a0f0a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";src:url(fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--field:light-dark(#efb7a3,#38150f);--paper:light-dark(#fffdfc,#1d0f0c);--ink:light-dark(#2a0f0a,#fbe9e2);--soft:light-dark(#6b4a41,#cfaea3);--line:light-dark(#e3cfc7,#4b2c25);--brick:light-dark(#b8391f,#ef7a5c);--sun:#ffbf1f;--tree:light-dark(#1e9a57,#35b873);--view:light-dark(#2c58d8,#7391ff);--more:#6d6670}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Familjen Grotesk","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1{font-size:clamp(32px,4.4vw,50px);line-height:1.02;font-weight:700;letter-spacing:-.015em;text-wrap:balance}h2{font-size:clamp(23px,2.4vw,30px);line-height:1.1;font-weight:700;letter-spacing:-.01em}h3{font-size:18px;line-height:1.25;font-weight:700}
+p{max-width:66ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
+button,select,input{font:600 16px "Familjen Grotesk","Segoe UI",sans-serif;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.btn{min-height:44px;padding:6px 15px;border:1.5px solid var(--ink);border-radius:999px;background:transparent}.btn.full{background:var(--ink);color:var(--paper)}.btn:disabled{opacity:.45;cursor:default}
+.pad{padding-inline:max(3vw,16px)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--field);padding-block:clamp(16px,2.4vw,30px) 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px clamp(20px,4vw,64px);align-items:end}
+.top p{font-size:18px;line-height:1.35;max-width:60ch}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.top p{font-size:16px}}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,410px);background:var(--field)}
+.view{position:sticky;top:0;align-self:start;height:clamp(430px,calc(100svh - 96px),900px);background:var(--field)}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.view canvas:active{cursor:grabbing}
+.view canvas:focus-visible{outline-offset:-4px}
+.frame{position:absolute;inset:0;pointer-events:none;border:14px solid var(--paper);border-bottom-width:22px;box-shadow:inset 0 0 0 2px rgba(42,15,10,.35),inset 0 14px 30px -14px rgba(42,15,10,.4)}
+.tally{text-shadow:0 0 5px var(--field),0 0 5px var(--field),0 0 12px var(--field),0 0 12px var(--field);position:absolute;left:max(3vw,24px);top:18px;pointer-events:none}
+.tally b{display:block;font-size:clamp(64px,9.5vw,132px);line-height:.86;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tally span{font-size:18px;font-weight:600}.tally i{display:flex;gap:4px;margin-top:7px}.tally i u{width:16px;height:16px;border:2px solid var(--ink);background:transparent;transition:background .35s}.tally i u.on{background:var(--brick)}
+.tally small{display:block;font-size:14px;margin-top:7px;max-width:19ch;line-height:1.25}.tag{position:absolute;left:0;top:0;background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;padding:4px 11px;border-radius:4px;white-space:nowrap;pointer-events:none}.tag::after{content:"";position:absolute;left:50%;bottom:-8px;border:5px solid transparent;border-top-color:var(--ink);border-bottom:0;margin-left:-5px;bottom:-5px}
+.tools{position:absolute;right:12px;top:10px;display:flex;gap:6px}.tools button{width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);font-size:20px;line-height:1}
+.light{position:absolute;left:max(3vw,16px);right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;pointer-events:none}.light>*{pointer-events:auto}
+.pair{display:flex;background:var(--paper);border-radius:999px;padding:3px}.pair button{border:0;background:transparent;border-radius:999px;min-height:40px;padding:4px 15px}.pair button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.clock{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:999px;padding:3px 16px;min-height:46px;font-weight:600}.clock output{font-variant-numeric:tabular-nums;min-width:5.2ch}
+input[type=range]{appearance:none;width:130px;height:30px;background:linear-gradient(var(--ink),var(--ink)) center/100% 3px no-repeat;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--sun);border:2.5px solid var(--ink)}input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--sun);border:2.5px solid var(--ink)}
+.back{position:absolute;left:50%;top:26px;transform:translateX(-50%);white-space:nowrap;border:0;background:var(--ink);color:var(--paper);border-radius:999px;min-height:46px;padding:6px 20px}
+#wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-size:18px;background:var(--field);text-align:center;padding:20px}#wait.flat{align-items:end;background-size:cover;background-position:center;padding-bottom:26px}#wait.flat span{background:var(--paper);padding:8px 16px;border-radius:8px}.tally{z-index:1}
+.side{background:var(--paper);padding:17px clamp(16px,1.8vw,26px) 18px;display:flex;flex-direction:column;gap:11px}.side h2{font-size:26px}
+.side>header p{margin-top:5px;font-size:16px;line-height:1.42}.side small{font-size:14px;color:var(--soft)}
+.wish{display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:13px;align-items:center;width:100%;text-align:start;background:none;border:0;border-top:1.5px solid var(--line);padding:9px 0 9px;font-weight:400}
+.wish .sw{width:48px;height:28px;border-radius:99px;border:2px solid var(--ink);position:relative;transition:background .2s}.wish .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .2s,background .2s}
+.wish[aria-checked=true] .sw{background:var(--c)}.wish[aria-checked=true] .sw::after{transform:translateX(20px);background:#fff;box-shadow:0 0 0 2px #2a0f0a}
+.wish strong{font-size:18px;line-height:1.2}.wish em{font-style:normal;font-weight:700;font-size:17px;text-align:end;line-height:1.15;white-space:nowrap}
+.wish .say{grid-column:2/4;font-size:15px;line-height:1.35;color:var(--soft);margin-top:2px}
+.bar{grid-column:2/4;display:flex;gap:3px;margin-top:7px}.bar u{flex:1;height:9px;background:var(--line)}.bar u.lo{background:var(--c)}.bar u.hi{background:repeating-linear-gradient(115deg,var(--c) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--c)}
+.sum{border-top:1.5px solid var(--line);padding-top:9px;margin-top:-11px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;--c:var(--ink)}.sum strong{font-size:18px}.sum em{font-style:normal;font-weight:700;font-size:17px;white-space:nowrap}.sum .bar,.sum p{grid-column:1/3}.sum .bar{margin-block:5px 3px}.sum p{font-size:15px;line-height:1.35;color:var(--soft)}
+.ask{background:light-dark(#2a0f0a,#3d1b14);color:#fdeee8;padding:15px 17px 17px;margin-top:auto}.ask p{margin-top:5px;line-height:1.4}.ask .btn{border-color:#fdeee8}.ask .btn.full{background:#fdeee8;color:#2a0f0a}.ask .big{font-size:22px;line-height:1.18;font-weight:700;margin-top:9px}.ask .big:empty{display:none}.ask .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+@media(max-width:940px){.desk{grid-template-columns:minmax(0,1fr)}.view{height:clamp(300px,54svh,560px);z-index:2}.side{position:relative;padding-inline:max(3vw,16px)}.tools{top:8px}.light{bottom:8px}}
+@media(max-width:560px){.clock{padding-inline:12px}.light{flex-wrap:nowrap;gap:8px}input[type=range]{width:84px}.pair button{padding-inline:12px;font-size:15px}.pair span{display:none}.tally small{font-size:13px}.tally b{font-size:58px}.tally span{font-size:15px}.tally i u{width:11px;height:11px}.view{height:47svh}}
+</style>
+<header class="top pad">
+<h1>What the neighbors leave</h1>
+<p>One house leaves a Chicago street, and a solid block of homes takes its place. The neighbors have three wishes. Switch them on and see what is left to build.</p>
+</header>
+<main class="desk">
+<div class="view" id="view">
+<canvas id="c" tabindex="0" aria-label="3D model of the lot and its neighbors. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas>
+<div class="frame" id="frame" hidden></div>
+<div class="tally" id="tally"><b id="n">9</b><span id="nl">homes left</span><i id="cells" aria-hidden="true"></i><small id="pale">Pale brick still stands, but it is too narrow to count</small></div>
+<div class="tag" id="tag" hidden></div>
+<div class="tools" id="tools"><button id="left" type="button" aria-label="Turn left">↺</button><button id="right" type="button" aria-label="Turn right">↻</button><button id="in" type="button" aria-label="Closer">+</button><button id="out" type="button" aria-label="Farther">−</button></div>
+<button class="back" id="back" type="button" hidden>Leave the window</button>
+<div class="light"><div class="pair" role="group" aria-label="Light"><button id="winter" type="button" aria-pressed="true">December<span> noon</span></button><button id="summer" type="button" aria-pressed="false">July<span> afternoon</span></button></div>
+<label class="clock"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Time of day</span><input type="range" id="hour" min="11" max="13" step="0.0833333" value="12"><output id="time" for="hour">12:00</output></label></div>
+<div id="wait">Building the street</div>
+</div>
+<aside class="side" id="side">
+<header><h2 id="title">One home is left</h2><small id="place">8000 to 8058 S Vernon Ave, west side, Chatham</small><p id="story"></p></header>
+<div id="wishes"></div>
+<div class="sum" id="sum"></div>
+<section class="ask" id="ask" aria-live="polite"><h3 id="ask_h">Ask one window</h3><p id="who"></p><p class="big" id="back_n"></p><div class="row" id="acts"></div></section>
+</aside>
+</main>
+
+<style>
+.shade{background:light-dark(#ffd75e,#4a3410);color:light-dark(#2a1a05,#ffeebc)}.shade p{margin-top:8px}.shade .btn{border-color:currentColor;margin-top:16px}
+.shade dl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px 12px;align-items:center;margin:16px 0 0;font-size:17px}.shade dt,.shade dd{margin:0}.shade dd:nth-of-type(even){font-weight:700;font-variant-numeric:tabular-nums;text-align:end}.shade dd i{display:block;height:24px;background:light-dark(#4a3d63,#ffd75e);transition:width .4s;min-width:2px}
+.shade{padding-block:clamp(24px,3vw,42px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px clamp(24px,5vw,80px);align-items:center}.shade dl{margin:0}@media(max-width:760px){.shade{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="shade pad"><div><h2>The sidewalk wants the opposite</h2><p>On a July afternoon, from 1 to 4 pm by the sun, people walking past need shade. Cuts do not help here; the building does.</p>
+<button class="btn" id="see" type="button">See it in July light</button></div>
+<dl><dt>No building</dt><dd><i id="s0"></i></dd><dd id="t0"></dd><dt>Full block</dt><dd><i id="s1"></i></dd><dd id="t1"></dd><dt>As cut now</dt><dd><i id="s2"></i></dd><dd id="t2"></dd></dl></section>
+
+<style>
+.lots{padding-block:clamp(28px,3.4vw,48px)}.lots>p{margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px;margin-top:20px}.grid button{border:0;background:none;padding:0;text-align:start;font-weight:600;line-height:1.25;display:flex;flex-direction:column;gap:7px}.grid img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--field)}.grid [aria-current=true] img{outline:4px solid var(--brick)}.grid small{font-weight:400;color:var(--soft);font-size:14px;display:block}
+.pickrow{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin-top:clamp(28px,3vw,44px)}.pickrow h2{flex:1 1 260px}.pickrow label{font-weight:600}select{min-height:44px;border:1.5px solid var(--ink);border-radius:999px;padding:4px 14px;background:var(--paper);margin-left:8px}
+.stacks{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:5px;margin-top:16px}.stacks button{border:0;background:none;padding:6px 0 4px;display:flex;flex-direction:column;gap:2px;align-items:stretch;font-size:13px;min-height:44px}.stacks u{height:9px;background:var(--line)}.stacks u.on{background:var(--brick)}.stacks span{text-align:center;margin-top:3px;text-decoration:none}.stacks [aria-current=true]{background:var(--field)}
+.stacks+p{margin-top:8px;color:var(--soft);font-size:15px;max-width:80ch}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.stacks{grid-template-columns:repeat(15,minmax(0,1fr))}}@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stacks{grid-template-columns:repeat(10,minmax(0,1fr))}}
+</style>
+<section class="lots pad">
+<h2>Twelve lots, twelve different answers</h2>
+<p>Each picture shows what stands after all three wishes, in brick, and what they took, in glass.</p>
+<div class="grid" id="twelve"></div>
+<div class="pickrow"><h2>Or any of the 330 lots</h2><label for="area">Neighborhood<select id="area"></select></label></div>
+<div class="stacks" id="stacks"></div>
+<p>Filled squares are the homes left after all three wishes, empty ones are the homes lost. The lots were picked where one house could be taken out of a row, 30 in each of 11 neighborhoods. They do not stand for Chicago as a whole.</p>
+</section>
+
+<style>
+.about{background:var(--field);padding-block:clamp(28px,3.4vw,52px)}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(22px,3vw,48px);margin-top:18px}.cols p+p,.cols h3+p{margin-top:7px}.fine{margin-top:26px;font-size:14px;max-width:none}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about pad">
+<h2>How the cuts are made, and what they are not</h2>
+<div class="cols">
+<div><h3>The block and its homes</h3>
+<p>The house and its garage are taken out of the 3D model only. A solid block stands in for them: at most 7 m wide, 28 m deep and 15 m high, which is five floors, made of cells of one meter.</p>
+<p>A home is 85 square meters of usable floor. On each floor only the largest connected piece that is at least 4 m wide counts, and 85% of it is usable. Pieces that stand but do not count are drawn in pale brick.</p></div>
+<div><h3>The three wishes</h3>
+<p><b>Winter sun.</b> A cell goes if it stands between a window and the sun on December 21, from 11 am to 1 pm by the sun.</p>
+<p><b>The tree.</b> A cell goes if it stands between a window and the tree that fills most of its view, up to 50 m away.</p>
+<p><b>No overlooking.</b> Above the ground floor nothing reaches more than 3 m behind the back wall of the shallower of the two neighbors.</p>
+<p>A price is a range because nobody knows where the real windows are: the windows were moved 20 times and the homes counted again each time.</p></div>
+<div><h3>Read it with care</h3>
+<p>This is a thought experiment, not a zoning envelope and not what the city would allow. The wishes are not legal rights.</p>
+<p>The windows are assumed: one every 3 m of wall, at three heights. Each asks for all the sun and view it would have over an empty lot, so the prices are probably too high. Stairs, parking, structure and money are left out.</p>
+<p>The model comes from a laser scan of 2017. Preliminary, not peer reviewed.</p></div>
+</div>
+<p class="fine">Cutting a building so that its neighbors keep the sun is an older idea, which Ralph Knowles called the solar envelope. Buildings: <a href="https://data.cityofchicago.org/d/syp8-uezg">Building Footprints</a>; streets: <a href="https://data.cityofchicago.org/d/pr57-gg9e">Street Center Lines</a>, City of Chicago. Heights, roofs and trees: U.S. Geological Survey, 3D Elevation Program, Cook County, 2017. <a href="LICENSES.txt">Licenses</a>. <a href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, Texas Tech University, December 2026.</p>
+<p class="fine" style="margin-top:10px">This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.</p>
+</section>
+<noscript><p style="padding:20px">This page draws its street and counts its homes with JavaScript.</p></noscript>
+<script src="lib/three.min.js"></script>
+<script src="js/core.js?v=1"></script>
+<script src="js/model.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
