@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How many blocks is a city worth?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A traffic model that learned in one city guesses another. Measure a few blocks yourself and see how soon you know more than a whole city elsewhere.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300583c'/%3E%3Crect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='white' stroke-width='1.6'/%3E%3Crect x='8' y='9' width='9' height='14' fill='white'/%3E%3Crect x='20' y='17' width='5' height='6' fill='%23ffc72c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header class="green" id="top">
+  <div class="wrap">
+    <h1>How many blocks is a city worth?</h1>
+    <p>A model learned Monday morning traffic from every block of one city. Now it has to guess a city it has never seen. Measure a few blocks there yourself. A small model learns from your blocks alone, right on this page. Whose guess is better?</p>
+  </div>
+</header>
+
+<main>
+<section id="lab" aria-label="Measure blocks in a new city">
+  <div id="stage">
+    <canvas id="map" tabindex="0" role="img" aria-label="Map of the blocks"></canvas>
+    <div id="sign" aria-live="polite"><b></b><span></span></div>
+    <fieldset id="view" class="seg"><legend class="off">What the map shows</legend>
+      <label><input type="radio" name="view" value="theirs" checked><span id="v0">Guess from New York</span></label>
+      <label><input type="radio" name="view" value="yours"><span>Guess from your blocks</span></label>
+      <label><input type="radio" name="view" value="real"><span>Real traffic</span></label>
+    </fieldset>
+    <div id="tip" hidden></div>
+    <div id="zoom"><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button></div>
+    <div id="key"><i></i><p><span>1 free</span><span>congestion index</span><span>6 jammed</span></p></div>
+    <div id="wait" role="status">Loading the blocks</div>
+  </div>
+
+  <div id="panel">
+    <div class="pick">
+      <fieldset class="chips" id="city"><legend>New city</legend></fieldset>
+      <fieldset class="chips" id="from"><legend>The model learned in</legend></fieldset>
+      <fieldset class="chips" id="model"><legend>Kind of model</legend>
+        <label><input type="radio" name="model" value="paper" checked><span>As in the paper</span></label>
+        <label><input type="radio" name="model" value="simple"><span>Simpler</span></label>
+      </fieldset>
+    </div>
+    <dl id="score">
+      <div class="t"><dt></dt><dd></dd></div>
+      <div class="y"><dt></dt><dd></dd></div>
+    </dl>
+    <div id="go">
+      <button id="m10" class="main" type="button">Measure 10 random blocks</button>
+      <button id="m1" type="button">1</button>
+      <button id="m100" type="button">100</button>
+      <p id="hint">Or click any block on the map.</p>
+      <button id="undo" type="button">Undo</button>
+      <button id="clear" type="button">Start over</button>
+    </div>
+    <figure>
+      <figcaption>Score by number of measured blocks</figcaption>
+      <svg id="chart" role="img" aria-label="Score by number of measured blocks"></svg>
+    </figure>
+    <p id="say" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="green">
+  <div class="wrap">
+    <h2>With the paper's model, one city is worth 2 to 57 blocks</h2>
+    <canvas id="dots" role="img" aria-label="36,904 small dots for the blocks of New York, and 3 yellow squares for the 3 blocks of Chicago that are worth as much"></canvas>
+    <p class="cap">Every white dot is one of New York's 36,904 blocks. The <b class="sun">3 yellow squares</b> are how many measured blocks of Chicago are worth as much to the model of the paper.</p>
+    <p class="lead">A road sign says how far away the next city is. These signs say how many measured blocks it is worth, on average over 200 random draws. With the model of the paper, a single city is worth 8 blocks or fewer in 9 of 12 cases. This depends on what the model sees: without street length, the range is 2 to 36 blocks, and 5 of 12 cases stay at 8 or fewer. A simpler model carries over better every time. Learning in three cities at once beats the average single city, but not always the best one.</p>
+    <div id="signs"></div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap two">
+    <div>
+      <h2>In three cities, 500 blocks do about 70 percent of the work</h2>
+      <p>Measuring 500 random blocks means 1.3 to 1.8 percent of a city. In Chicago, Houston and New York that already gives 68 to 75 percent of the score that all blocks of the city give. This count uses a stronger model than the light one that runs on this page.</p>
+      <p>Choosing the blocks cleverly did not clearly help. Blocks picked to be as different from each other as possible were not clearly better than random ones.</p>
+      <details><summary>Scores by number of blocks, light model of this page</summary><div class="scroll"><table id="tab"></table></div></details>
+    </div>
+    <div id="bars" role="img" aria-label="Score with 500 blocks as a share of the score with all blocks: Houston 75 percent, Chicago 69 percent, New York 68 percent, Los Angeles 15 percent"></div>
+  </div>
+</section>
+
+<section class="stone">
+  <div class="wrap">
+    <h2>What to keep in mind</h2>
+    <div class="three">
+      <div><h3>The score is modest</h3><p>A score of 0 means no better than painting the whole city in its average color. A score of 1 would be perfect. Even with every block of a city, the best score here is 0.26. So the maps show tendencies. They are not right block by block.</p></div>
+      <div><h3>How it is scored</h3><p>Your blocks are scored only in census tracts where nothing was measured. So a block cannot profit from a street that it shares with a measured neighbor. The score of the other city counts all blocks, as in the paper.</p></div>
+      <div><h3>What the models see</h3><p>46 facts about each block: buildings, streets, people, commutes, land use, crashes and air. The light model on this page sees them pressed into 20 numbers. Neither model sees any traffic in the new city except the blocks that were measured.</p></div>
+      <div><h3>Measured</h3><p>The congestion index of each block, from TomTom records of Mondays, 7 to 9 a.m., in 2024. It runs from 1, free, to 6, jammed. The size of each block. 121 blocks in New York have no id in the data and are not drawn.</p></div>
+      <div><h3>Drawn</h3><p>Each square is a real block with its real area, except that very large and very small blocks are drawn closer to the usual size. Its place is approximate. Squares are pushed apart around the middle of their block group, so a square can stand a few hundred meters from its real place, and more in Houston and Los Angeles.</p></div>
+      <div><h3>Not settled</h3><p>Four cities are few. The idea to count in blocks came after a first look at the data. In Los Angeles these facts say almost nothing about traffic. This page is preliminary and has not been peer reviewed. It compares places and does not test causes.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ink">
+  <div class="wrap">
+    <p><b>The paper.</b> Mansourihanis, O., and Wang, X. (2026). What predicts urban traffic congestion? An interpretable machine learning analysis of structural and behavioral correlates across four major U.S. cities. <i>Transport Policy</i>, 193, 104637. <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.tranpol.2026.104637">doi.org/10.1016/j.tranpol.2026.104637</a></p>
+    <p><b>The data.</b> <a target="_blank" rel="noopener" href="https://doi.org/10.17632/4ghf42bs96">doi.org/10.17632/4ghf42bs96</a>, CC BY 4.0. Middle of each block group: U.S. Census Bureau, centers of population, 2020. Typeface: Overpass, SIL Open Font License.</p>
+    <p><b>The same question for human mobility.</b> Yang et al. (2026). Transferable Human Mobility Network Reconstruction with neuroGravity. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2604.23678">arXiv:2604.23678</a></p>
+    <p><a target="_blank" rel="noopener" href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, PhD candidate in GIScience, Texas Tech University, 2026.</p>
+  </div>
+</footer>
+<noscript><p style="padding:20px">This page draws its map with JavaScript.</p></noscript>
+<script src="js/learn.js?v=2"></script>
+<script src="js/map.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>
