@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One wall, how many windows?</title>
+<meta name="description" content="Forty blank walls in San Francisco's Chinatown, in real street photos. Guess how many home windows look at each one, cover it with vines, paint or leaf light, and look out from their windows.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/one-wall/">
+<meta property="og:title" content="One wall, how many windows?">
+<meta property="og:description" content="Forty blank walls in San Francisco's Chinatown. Cover one and see which homes get something to look at.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/one-wall/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/one-wall/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f3cbc0">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23232a55'/%3E%3Crect x='5' y='5' width='14' height='22' fill='%23f3cbc0'/%3E%3Crect x='5' y='15' width='14' height='12' fill='%232f7d45'/%3E%3Crect x='23' y='11' width='5' height='7' fill='%23ffcf5a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage" aria-label="A blank wall in a street photo and the home windows around it">
+  <header>
+    <h1>One wall, how many windows?</h1>
+    <p>A blank wall in San Francisco's Chinatown is somebody's view. Guess how many home windows look at it, then give them something to look at.</p>
+  </header>
+  <div id="panes">
+    <div id="left"><canvas id="c-photo" role="img" aria-label="Street photo of a blank wall. The cover you choose is drawn on the wall."></canvas><p id="size"></p><a id="cred" target="_blank" rel="noopener" href="https://www.mapillary.com/">Photo: Mapillary</a></div>
+    <div id="right"><canvas id="c-block" tabindex="0" role="application" aria-label="3D model of the block. Arrow keys turn it, plus and minus change the distance."></canvas>
+      <p id="wait">Building the block</p>
+      <div id="room" hidden><div id="dots" aria-hidden="true"></div><p aria-live="polite"></p></div>
+    </div>
+  </div>
+  <div id="bar">
+    <div id="ask"><p><b>How many home windows have this wall in view?</b></p><div class="acts"><button type="button">None</button><button type="button">1 to 5</button><button type="button">6 to 20</button><button type="button">More than 20</button></div></div>
+    <div id="ans" hidden tabindex="-1" aria-live="polite"><strong id="n">0</strong><p><span id="say"></span> <span id="g"></span></p></div>
+    <div id="tools" hidden>
+      <div id="kinds" class="acts" role="group" aria-label="Cover the wall with"><button type="button" data-k="v" aria-pressed="false">Vines</button><button type="button" data-k="p" aria-pressed="false">Painting</button><button type="button" data-k="l" aria-pressed="false">Leaf light at night</button></div>
+      <p id="why" hidden>No vines here: this wall starts above a roof or a shop, so there is no soil at its foot.</p>
+      <label id="how" hidden>How high <input id="cov" type="range" min="5" max="100" step="1" value="100"></label>
+      <div class="acts"><button id="lookout" type="button" hidden>Look out from a window</button><button id="next" class="main" type="button">Next wall</button></div>
+    </div>
+    <div id="sofar" hidden><p></p><dl><div class="living"><dt>windows with living leaves</dt><dd id="liv">0</dd></div><div class="picture"><dt>windows with a picture of leaves</dt><dd id="pic">0</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="band sky">
+  <div class="wrap">
+    <div class="two">
+      <h2>The largest wall is not the most seen</h2>
+      <div><p>These are the 40 walls, straightened from their photos and drawn at one scale. The number is how many home windows have the wall in view. Tap a wall to cover it.</p>
+      <p>The largest is 280 m² of brick, and 7 home windows see it. A strip of black paint of 47 m² is in view of 22. For 19 of the 40 walls I found no home window at all. Three walls reach 135 of the 313 windows that see any of them.</p></div>
+    </div>
+    <div id="walls"></div>
+  </div>
+</section>
+
+<section class="band night">
+  <div class="wrap two">
+    <div>
+      <h2>Most walls in view never show up from the street</h2>
+      <p>Take 100 lines of sight from the average home window here. 40 of them end on a wall. For 32 of those 40, none of the 535 street photos I used shows that wall. It can be the back of a building, a light well or a wall in the middle of the block.</p>
+      <p>So street photos find walls, but they miss most of the walls that people live with. The people who live behind those windows could photograph them from inside.</p>
+    </div>
+    <figure>
+      <div class="hundred" role="img" aria-label="100 lines of sight: 32 end on walls that no street photo shows, 8 on walls in a photo, 24 in the sky, 17 on streets and ground, 11 on plants, 8 on roofs"></div>
+      <figcaption><span><i class="h0"></i>32 walls, in no street photo</span><span><i class="h1"></i>8 walls, in a street photo</span><span><i class="h2"></i>24 sky</span><span><i class="h3"></i>17 streets and ground</span><span><i class="h4"></i>11 plants</span><span><i class="h5"></i>8 roofs</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How this was made, and what to doubt</h2>
+    <div class="three">
+      <div><h3>Finding the walls</h3><p>Street panoramas from Mapillary were matched to a 3D model of the area from laser scans and building outlines. A model trained on public photos then marked windows and doors, and proposed 709 blank walls. Most were wrong: strips between windows, cornices, shop fronts, even the side of a truck. So every proposal was looked at again in its photo, one by one, with an AI assistant. 40 were kept, and their outlines were traced the same way.</p></div>
+      <div><h3>Counting the windows</h3><p>Each window sends out 2,000 lines of sight, evenly over everything it can see. A wall is in view when at least 2 of 100 end on it. That is about the size of a 20 cm square held at arm's length. Before the run I had set a stricter limit of 5 of 100. By that limit 87 windows see one of the walls, not 313. The idea of counting lines of sight comes from Nature View Potential, <a target="_blank" rel="noopener" href="https://news.stanford.edu/stories/2025/11/indoor-nature-greenery-well-being-stress-research">indoor research by Eva Bianchi and Sarah Billington</a> at Stanford.</p></div>
+      <div><h3>Living or pictured</h3><p>Vines are living nature. A painting or leaf light is a picture of it. The page counts them apart, because one cannot be assumed to do the work of the other. Vines are offered only on the 19 walls that come down to open ground.</p></div>
+    </div>
+    <ul class="care" aria-label="Read with care">
+      <li>Home windows are places on a wall, one every 4 meters on every floor above shops, in buildings with homes. They are not counts of people. Of the 313, street photos confirm 148. The others are assumed.</li>
+      <li>A photo's exact place is uncertain. If every wall moves by up to 2 meters, the 313 becomes 289 to 321, and single walls change more.</li>
+      <li>The photos are from 2021 to 2026. Some walls may look different today.</li>
+      <li>The covers are drawings. Nobody asked the owners, and no wall here is a proposal.</li>
+      <li>This page counts what is in view. It does not measure how anybody feels about it.</li>
+      <li>This work is preliminary and has not been peer reviewed.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <p><b>Omid Mansourihanis</b>, PhD candidate in geographic information science, Texas Tech University. <a href="https://omid-mansourihanis.github.io/">More of my work</a></p>
+    <p>Photos: contributors of <a target="_blank" rel="noopener" href="https://www.mapillary.com/">Mapillary</a>, CC BY-SA 4.0, cut from panoramas and changed here; each photo links to its original. Laser scan: USGS 3DEP. Building outlines and streets © OpenStreetMap contributors, ODbL. Land use: City and County of San Francisco. Training photos: LabelMeFacade, Paris Art Deco facades, CFP (Wang and others, 2024) and ZJU facades (Li and others, 2020). Models: YOLO26 by Ultralytics. 3D drawing: three.js. Typeface: Mona Sans, SIL Open Font License.</p>
+  </div>
+</section>
+</main>
+<script src="js/app.js" defer></script>
+</body>
+</html>

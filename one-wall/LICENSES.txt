@@ -1,0 +1,24 @@
+One wall, how many windows? Omid Mansourihanis, 2026.
+
+Photos
+  photos/, walls/: street panoramas from Mapillary (https://www.mapillary.com), by its contributors, CC BY-SA 4.0
+    (https://creativecommons.org/licenses/by-sa/4.0/). Changed here: cut from the panorama, straightened, resized,
+    and covered with drawings. The page links each photo to its original. These changed photos are under the same license.
+
+Data
+  Building outlines and streets: (c) OpenStreetMap contributors, Open Database License 1.0
+    (https://www.openstreetmap.org/copyright). data/buildings.json is derived from them and is under the same license.
+  Heights, ground and trees: U.S. Geological Survey, 3D Elevation Program, laser scan of San Francisco. Public domain.
+  Land use, to tell homes from other buildings: City and County of San Francisco, DataSF (https://data.sfgov.org).
+
+Photos that trained the window finder (not included here)
+  LabelMeFacade, Paris Art Deco facades, CFP (Wang and others, 2024), ZJU facades (Li and others, 2020).
+
+Drawings
+  tex/: vines, painting and leaf shadows were drawn in code for this page.
+
+Library
+  js/app.js contains three.js, MIT License (js/three-LICENSE.txt), https://threejs.org
+
+Fonts
+  fonts/: Mona Sans, (c) 2022 The Mona Sans Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt).
