@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Draw a skyline</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Draw the roofline you would like to see across the street. The page finds the Chicago block that has it, among 1,648 block sides in 11 neighborhoods, and puts you on the sidewalk in 3D. Preliminary, not peer reviewed.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/draw-a-skyline/">
+<meta property="og:title" content="Draw a skyline">
+<meta property="og:description" content="Draw the roofline you would like to see across the street. The page finds the Chicago block that has it, among 1,648 block sides in 11 neighborhoods, and puts you on the sidewalk in 3D. Preliminary, not peer reviewed.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/draw-a-skyline/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/draw-a-skyline/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b9e0f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b9e0f4'/%3E%3Cpath d='M0 20h9v-7h8v7h6V8h9v24H0z' fill='%238a3324'/%3E%3Cpath d='M0 20h9v-7h8v7h6V8h9' fill='none' stroke='%231c1715' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Overpass;src:url(fonts/overpass-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--sky:light-dark(#b9e0f4,#123449);--ground:light-dark(#fff,#0c1a22);--ink:light-dark(#1c1715,#f3ebe4);--soft:light-dark(#5b524d,#b9aea6);--brick:light-dark(#8a3324,#d9826b);--faint:light-dark(#8a332455,#d9826b55);--red:light-dark(#c8102e,#ff6b78);--leaf:light-dark(#1d6b3c,#6fce93);--line:light-dark(#d9d2cd,#2b3d47);--pale:light-dark(#f4f0ec,#13242d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:20px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.05;font-weight:800;margin:0}h2{font-size:24px;line-height:1.15;font-weight:800;margin:0 0 10px}h3{font-size:17px;line-height:1.25;font-weight:800;margin:0}
+p{margin:0 0 10px;max-width:68ch}canvas{display:block;width:100%}a{color:inherit}
+button,select{font:600 15px Overpass,"Segoe UI",sans-serif;color:var(--ink);background:var(--ground);border:1px solid var(--soft);border-radius:4px;min-height:44px;padding:4px 13px;cursor:pointer}select{font-size:16px}
+button[aria-pressed=true]{background:var(--ink);color:var(--ground);border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row label,.row>span{color:var(--soft);font-size:15px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--sky);padding-bottom:10px}.top p{margin:6px 0 0;font-size:17px}
+#pad{height:clamp(150px,23vw,270px);touch-action:none;cursor:crosshair}
+.tools{padding-block:12px}.tools .in{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+<header class="band top"><div class="in">
+<h1>Draw a skyline</h1>
+<p>Draw the roofline you would like to see across the street. The page finds the Chicago block that has it and puts you on the sidewalk.</p>
+</div></header>
+<div style="background:var(--sky)"><canvas id="pad" tabindex="0" role="img" aria-label="Drawing area for a roofline. Left and right arrow keys choose a piece of the line, up and down arrow keys raise or lower it."></canvas></div>
+<section class="band tools"><div class="in">
+<div class="row" id="presets"></div>
+<div class="row"><button id="undo" disabled>Undo</button><button id="flip">Flip</button><label for="where">Look in</label><select id="where"><option value="">all 11 neighborhoods</option></select></div>
+</div></section>
+
+<style>
+#stage{position:relative;background:#dcecf4}#view{height:clamp(340px,50vw,600px);touch-action:pan-y;cursor:grab}#view:active{cursor:grabbing}
+.sign{position:absolute;left:max(4vw,16px);top:16px;background:#0b6b3a;color:#fff;border:2px solid #fff;outline:2px solid #0b6b3a;border-radius:4px;padding:8px 14px 6px;max-width:min(80%,520px)}.sign h2{font-size:clamp(18px,2.4vw,26px);margin:0}.sign p{margin:2px 0 0;font-size:15px}
+.over{position:absolute;right:max(4vw,16px);bottom:12px;left:max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;pointer-events:none}.over>div{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}.over button{background:light-dark(#ffffffe8,#0c1a22e8)}.over button[aria-pressed=true]{background:var(--ink)}
+#wait{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;color:#1c1715;background:#dcecf4}#wait[hidden]{display:none}
+#walk{height:88px;touch-action:none;cursor:ew-resize;border-radius:4px}
+.under{padding-top:12px}#facts{margin:10px 0 0;max-width:none}#facts b{font-weight:800}
+</style>
+<section id="stage" aria-label="The street in 3D">
+<canvas id="view" tabindex="0" role="img" aria-label="View from the sidewalk. Left and right arrow keys walk along the block, up and down arrow keys look up and down."></canvas>
+<div class="sign" aria-live="polite"><h2 id="name">Finding a street</h2><p id="sub"></p></div>
+<div class="over"><div id="trees" role="group" aria-label="Trees"><button data-k="spring" aria-pressed="true">Bare trees</button><button data-k="summer" aria-pressed="false">Leaves</button><button data-k="none" aria-pressed="false">No trees</button></div>
+<div><button id="mine" aria-pressed="true">My line</button><button id="across">Look straight across</button></div></div>
+<div id="wait">Loading the street</div>
+</section>
+<section class="band under"><div class="in">
+<canvas id="walk" role="slider" tabindex="0" aria-label="Place along the block" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></canvas>
+<p id="facts"></p>
+<div class="row" style="margin-top:8px"><a id="sv" target="_blank" rel="noopener" style="font-weight:600;padding:10px 8px 10px 0">The same place in Street View</a><button id="twin">Use this block's roofline as my drawing</button></div>
+</div></section>
+
+<style>
+#hits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}#hits button{padding:0;text-align:left;border:2px solid var(--line);overflow:hidden;display:grid;align-content:start;font-weight:400;background:var(--ground);color:var(--ink)}#hits button[aria-pressed=true]{border-color:var(--red)}
+#hits canvas{height:92px}#hits span{padding:8px 10px;font-size:14px;line-height:1.3}#hits b{font-weight:800;display:block}
+@media(max-width:900px){#hits{grid-template-columns:repeat(5,170px);overflow-x:auto;padding-bottom:6px}}
+.key{font-size:15px;color:var(--soft);margin-top:10px}.key b{font-weight:600;color:var(--leaf)}
+</style>
+<section class="band"><div class="in">
+<h2 id="found">The five closest blocks</h2>
+<div id="hits"></div>
+<p class="key">Solid brick is the stretch that fits your line. <b>Green on a roofline</b>: branches stood in front of it when the scan was made, in April and May.</p>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#dots{height:clamp(300px,36vw,420px);cursor:pointer}#map{width:100%;aspect-ratio:1;background:var(--pale);border-radius:4px;cursor:pointer;display:block}
+#map .s{stroke:var(--line);stroke-width:9;fill:none}#map .b{stroke:var(--soft);stroke-width:8;fill:none}#map .b.on{stroke:var(--red);stroke-width:18}#map .y{fill:var(--red);stroke:var(--ground);stroke-width:7}
+#say b{font-size:22px;font-weight:800}
+</style>
+<section class="band" style="background:var(--pale)"><div class="in two">
+<div>
+<h2>Small houses give a roofline its grain, mostly through narrow gaps</h2>
+<div class="row" id="gaps" role="group" aria-label="Which gaps count" style="margin:12px 0"><button data-k="every" aria-pressed="true">Count every gap</button><button data-k="smooth" aria-pressed="false">Smooth away gaps of 2 m or less</button></div>
+<canvas id="dots" role="img" aria-label="Every block side as a dot: houses in 100 m across, ups and downs of the roofline upwards"></canvas>
+<p id="say" style="margin-top:10px"></p>
+<p style="color:var(--soft);font-size:15px">Partly this is so by construction, because the line drops wherever two houses stand apart. It describes 11 neighborhoods and does not say that a lively line is better. Click a dot to stand there.</p>
+</div>
+<div>
+<div class="row" style="margin-bottom:12px"><h2 style="margin:0"><label for="area" style="color:inherit;font-size:inherit">Walk in</label></h2><select id="area"></select></div>
+<svg id="map" viewBox="0 0 1840 1840" role="img" aria-label="Map of the neighborhood. Click a street to stand there."></svg>
+<p style="color:var(--soft);font-size:15px;margin-top:8px">Dark lines are block sides that can be found. Click one to stand there.</p>
+</div>
+</div></section>
+
+<style>
+#about .c{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 36px}</style>
+<section class="band" id="about"><div class="in">
+<h2>What the page knows, and what it does not</h2>
+<div class="c">
+<div><h3>The line of a block</h3><p>A person walks along one sidewalk and looks straight across. Every meter, the line keeps the angle at which buildings end and sky begins. Towers behind the front row count, because the person sees them.</p></div>
+<div><h3>The search</h3><p>A rough copy of a block's own line, with errors of about 12% in height and width, brought that block back among the first five of 1,648 in 61% of the tries (0.3% by chance). A computer made the copies, not people.</p></div>
+<div><h3>The street in 3D</h3><p>Outlines, heights and roofs come from the city's footprints and a laser scan. Seen from the sidewalk, the model's roofline is usually within 0.2 m of the scan, and within 1 m at 89% to 98% of the places, depending on the neighborhood. Colors, street widths and light are drawn. A faint line marks every 3.6 m, about one story. The white line is your drawing, hung at the distance of the usual roof across the street: it fits only where you look straight across. There are no windows or doors in the data.</p></div>
+<div><h3>Trees</h3><p>Trees stand where the scan has branches, with their height and width, but their shape is drawn and hides less than the real branches do. On the typical block side 55% of the roofline had no branches in front in spring, and 49% if the crowns are filled.</p></div>
+<div><h3>Limits</h3><p>Eleven squares of 1 km, picked to differ, not a sample of Chicago. Buildings that changed after 2017 are wrong. Spires, chimneys and signs are missing. Years are the city's records, and some are missing.</p></div>
+<div><h3>Sources</h3><p>USGS 3DEP laser scan of Cook County, April and May 2017. City of Chicago building footprints and street center lines. <a href="LICENSES.txt">Licenses</a>. <a href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, Texas Tech University, December 2026. Preliminary, not peer reviewed.</p></div>
+</div>
+<p style="margin-top:18px;max-width:none;font-size:14px;color:var(--soft)">This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.</p>
+</div></section>
+<noscript><p style="padding:20px">This page draws its line, search and street with JavaScript.</p></noscript>
+<script src="lib/three.min.js"></script>
+<script src="js/core.js?v=1"></script>
+<script src="js/street.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>

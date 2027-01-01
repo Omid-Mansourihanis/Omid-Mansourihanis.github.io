@@ -1,0 +1,12 @@
+Draw a skyline. Omid Mansourihanis, 2026.
+
+Data
+  Building footprints (syp8-uezg) and street center lines (pr57-gg9e): City of Chicago Data Portal, https://data.cityofchicago.org
+    This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.
+  Heights, roofs and trees: U.S. Geological Survey, 3D Elevation Program, laser scan of Cook County, Illinois, 2017. Public domain.
+
+Library
+  lib/three.min.js: three.js release 160, MIT License (lib/three-LICENSE.txt), https://threejs.org
+
+Fonts
+  fonts/: Overpass, (c) 2021 The Overpass Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt).
