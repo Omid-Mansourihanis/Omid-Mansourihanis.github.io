@@ -1,0 +1,17 @@
+Leaf light. Omid Mansourihanis, 2026.
+
+Data
+  Window positions, views and building groups: Window NVP (../window-nvp/), Omid Mansourihanis, 2026.
+  Buildings: (c) OpenStreetMap contributors, Open Database License 1.0, https://www.openstreetmap.org/copyright
+  Laser scans: USGS 3D Elevation Program, public domain.
+  Housing lists behind the groups: U.S. Department of Housing and Urban Development, public domain.
+  Sunshine and wind: NASA Langley Research Center, POWER Project, https://power.larc.nasa.gov
+  Test without a laser scan (only its results are shown):
+    High Resolution Canopy Height Maps v2 and v1, Meta and World Resources Institute, CC BY 4.0,
+      https://registry.opendata.aws/dataforgood-fb-forestsv2/ and https://registry.opendata.aws/dataforgood-fb-forests/
+      Source imagery (c) 2016 Vantor (Maxar).
+    Contains modified Copernicus Sentinel data 2023.
+    Aerial photos: National Agriculture Imagery Program, U.S. Department of Agriculture, public domain.
+
+Fonts
+  fonts/: Alegreya Sans, (c) The Alegreya Sans Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt).
