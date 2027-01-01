@@ -1,0 +1,19 @@
+Who can see you?
+Omid Mansourihanis, 2026
+
+Data
+- Building outlines, street lines, street names and place names in data/street-*.json, data/four/model.json,
+  data/four/places.json and data/four/tiles/*.json: (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright.
+  Changed: simplified and rounded; in data/street-*.json also turned, some mirrored, and without names and positions.
+  These files are available under the Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+- Map pictures in data/four/map: drawn from the same data; buildings and streets (c) OpenStreetMap contributors
+- Heights of ground, buildings and leaves: USGS 3D Elevation Program, public domain
+- Which cells are green: NAIP aerial photos, U.S. Department of Agriculture, public domain
+- Census tracts and median household income (American Community Survey 2019-2023): U.S. Census Bureau, public domain
+- How far one can see through leaves was set with street photos by Mapillary contributors, CC BY-SA 4.0 (no photo is on this page)
+
+Software
+- three.js 0.188 (js/three.js, a part of it), (c) 2010-2026 Three.js Authors, MIT License (js/three-LICENSE.txt), https://github.com/mrdoob/three.js
+
+Typeface
+- Overpass, SIL Open Font License 1.1 (fonts/OFL.txt)

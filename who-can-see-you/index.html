@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who can see you?</title>
+<meta name="description" content="Walk down a real street near Stanford and watch which windows can see you. The leaves that give a window its nature can take its eyes off the street. Which leaves matter?">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/who-can-see-you/">
+<meta property="og:title" content="Who can see you?">
+<meta property="og:description" content="Walk down a real street and watch which windows can see you.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/who-can-see-you/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/who-can-see-you/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#13293d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313293d'/%3E%3Cpath d='M7 7h7v8H7zM18 7h7v8h-7zM18 18h7v7h-7z' fill='%23ffd27a'/%3E%3Cpath d='M7 18h7v7H7z' fill='%2338566f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage" class="s-stage" aria-label="A real street near Stanford at dusk">
+  <div id="box" class="s-box">
+    <canvas id="scene" class="s-scene" tabindex="0" role="img" aria-label="Drawing of a street with houses and trees. Lines run from every window that can see the person on the sidewalk."></canvas>
+    <div id="frame" class="s-frame" aria-hidden="true"></div>
+    <p id="told" class="s-told hush" role="status"></p>
+    <div id="sign" class="s-sign"><p id="big" class="s-big"><strong>0</strong><span>windows can see you</span></p><p id="small" class="s-small"></p></div>
+  </div>
+  <header>
+    <h1>Who can see you?</h1>
+    <p>Walk down a real street near Stanford. Every window that can see you lights up.</p>
+  </header>
+  <div id="bar" class="s-bar">
+    <div id="modes" class="s-modes" role="group" aria-label="What to do on this street">
+      <button type="button" data-mode="walk" aria-pressed="true">Walk</button>
+      <button type="button" data-mode="all" aria-pressed="false">Change all plants</button>
+      <button type="button" data-mode="five" aria-pressed="false">Pick five plants</button>
+      <button type="button" data-mode="light" aria-pressed="false">Move a light</button>
+    </div>
+    <label id="along" class="s-along"><span>Walk along the street</span><input id="pos" class="s-pos" type="range" min="0" max="10" value="0" step="1"></label>
+    <div id="tools" class="s-tools">
+      <p data-for="walk"><b id="nr" class="s-nr"></b> <span class="s-hint">Click any lit window to look out of it. Drag to turn.</span></p>
+      <fieldset data-for="all" hidden>
+        <legend>Hedges cut to 3 feet, all leaves from</legend>
+        <div id="lift" class="s-lift"><label><input type="radio" name="lift" value="0" checked><span>No change</span></label><label><input type="radio" name="lift" value="1"><span>8 ft</span></label><label><input type="radio" name="lift" value="2"><span>12 ft</span></label><label><input type="radio" name="lift" value="3"><span>16 ft</span></label><label><input type="radio" name="lift" value="4"><span>20 ft</span></label><label><input type="radio" name="lift" value="5"><span>25 ft</span></label></div>
+      </fieldset>
+      <div data-for="five" hidden><p id="picked" class="s-picked">Click a tree to raise its leaves, a hedge to cut it to 3 feet.</p><button id="help" class="s-help" type="button">Pick what hides me most</button><button id="best" class="s-best" type="button">Show the best five</button><button id="clear" class="s-clear" type="button">Start over</button></div>
+      <p data-for="light" hidden>At night only the windows of homes count.</p>
+    </div>
+    <div id="acts" class="s-acts">
+      <button id="back" type="button" class="s-back main" hidden>Back to the street</button>
+      <button id="glass" class="s-glass" type="button">Look out of a window</button>
+      <button id="eyes" class="s-eyes" type="button" aria-pressed="false">See it with my eyes</button>
+      <button id="cross" class="s-cross" type="button">Cross the street</button>
+      <button id="next" class="s-next" type="button">Another street</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cut">
+  <div class="wrap">
+    <h2>Downstairs it is the hedge. Upstairs it is the crown.</h2>
+    <div class="split">
+      <figure>
+        <svg id="section" viewBox="0 0 880 400" role="img" aria-label="Cut through a street: three windows on the left, a hedge, a street tree, and a person on the far sidewalk"></svg>
+        <fieldset id="steps"><legend>Hedges cut to 3 feet, all leaves from</legend><div><label><input type="radio" name="cut" value="0" checked><span>No change</span></label><label><input type="radio" name="cut" value="1"><span>8 ft</span></label><label><input type="radio" name="cut" value="2"><span>12 ft</span></label><label><input type="radio" name="cut" value="3"><span>16 ft</span></label><label><input type="radio" name="cut" value="4"><span>20 ft</span></label><label><input type="radio" name="cut" value="5"><span>25 ft</span></label></div></fieldset>
+      </figure>
+      <div>
+        <p>Some police departments give a simple rule: <a href="https://columbus.gov/files/sharedassets/city/v/1/public-safety/police/tips/cpted.pdf">hedges up to 3 feet, tree crowns from 8 feet</a>. It works for the ground floor. From upstairs the line to you comes down at an angle and runs into the crown, so the same rule changes little there. On the ground floor hedges and other low plants do 97% of the hiding. Upstairs crowns take part in 84% of it.</p>
+        <div id="floors" aria-live="polite">
+          <p>Windows that see a person, out of all that would without plants</p>
+          <div><span>Second floor and up</span><u><i id="f-up"></i><b id="n-up"></b></u></div>
+          <div><span>Ground floor</span><u><i id="f-gr"></i><b id="n-gr"></b></u></div>
+        </div>
+        <p class="note">Measured on 5,641 streets with 121,706 spots on their sidewalks. That is 98% of the streets longer than 100 feet in East Palo Alto, Menlo Park, Palo Alto and Redwood City. The drawing shows the idea, the bars show the measurement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band green" id="pay">
+  <div class="wrap">
+    <h2>What the street gets back, what the windows pay</h2>
+    <p>Leaves hide a person on the sidewalk from 42% of the windows that could see them. Nature fills 33% of the view from these windows, and most of it is the same leaves. You can get many of the eyes back for little nature, if you choose the right leaves.</p>
+    <table id="bill">
+      <thead><tr><td></td><th scope="col">Hidden windows that can see you again</th><th scope="col">Nature their view loses</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">All hedges to 3 feet, all leaves from 8 feet</th><td><i style="--w:44"></i><b>44%</b></td><td><i style="--w:10"></i><b>10%</b></td></tr>
+        <tr><th scope="row">All hedges to 3 feet, all leaves from 20 feet</th><td><i style="--w:77"></i><b>77%</b></td><td><i style="--w:7"></i><b>7%</b></td></tr>
+        <tr class="five"><th scope="row">Only the best five plants on each street</th><td><i style="--w:27"></i><b>27%</b></td><td><i style="--w:1"></i><b>1%</b></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Averages over 5,641 streets. A computer picked the five plants of each street one after the other, so a better five may exist. On half of the streets they bring back between 21% and 38% of the hidden windows. Leaves from 20 feet cost less nature than leaves from 8 feet, because small trees then count as plants of 3 feet, and windows still see those from above.</p>
+    <p class="acts"><button type="button" class="main" data-go="five">Try to beat the best five</button></p>
+  </div>
+</section>
+
+<section class="band" id="more">
+  <div class="wrap split flip">
+    <div>
+      <h2>Green streets have as many eyes</h2>
+      <p>On the greenest third of the streets, leaves hide a person from 46% of the windows, against 35% on the least green third. Yet about as many windows still see the person: 34 against 33. More windows face the green streets to begin with, and nearly all of them belong to homes.</p>
+      <p class="note">One window stands for every 4 m of wall on each floor, so compare the streets and do not count the windows. Among local streets where more than nine in ten of these windows belong to homes, the greenest third even comes out ahead: 35 against 27.</p>
+    </div>
+    <figure id="pair" role="img" aria-label="Greenest third of the streets: 62 windows without plants, 34 today. Least green third: 51 without plants, 33 today."></figure>
+    <script type="application/json" id="pair-data">[["Greenest third of the streets", 62, 34], ["Least green third", 51, 33]]</script>
+  </div>
+</section>
+
+<section class="band night" id="light">
+  <div class="wrap">
+    <h2>Who stands behind a street light?</h2>
+    <div class="split even">
+      <div>
+        <p>In Newark, violent crime outdoors at night fell by about 46% in the first two quarters after new LED street lights. Then the effect disappeared, and over two years the study found no clear drop (<a href="https://doi.org/10.1007/s10940-026-09690-6">Giménez-Santana, Tissandier and others, 2026</a>). The study did not look at windows.</p>
+        <p>So here is an open question: does a new light do more where homes can see the spot it lights?</p>
+      </div>
+      <div>
+        <p>This page cannot answer it. It can count those windows, light by light. On an average street here, 24 home windows can see a person on the sidewalk. On 15% of the streets it is fewer than five.</p>
+        <p class="acts"><button type="button" class="main" data-go="light">Move a light along the street</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="hoods">
+  <div class="wrap">
+    <h2>Nature follows income. By day, eyes do not.</h2>
+    <div class="two"><p>From the lower-income third of the neighborhoods to the upper-income third, nature rises from 27% to 39% of the view from the windows. The number of windows that can see you shows no such step: 30, 36 and 31.</p>
+    <p>At night it does. Count only the windows of homes, and it goes 19, 24, 29. East Palo Alto has less of both, by day too: 20 windows on an average street, with nature in 26% of their view.</p></div>
+    <fieldset id="thirds"><legend>Neighborhoods by household income</legend><div><label><input type="radio" name="third" value="-1" checked><span>All</span></label><label><input type="radio" name="third" value="0"><span>Lower third</span></label><label><input type="radio" name="third" value="1"><span>Middle third</span></label><label><input type="radio" name="third" value="2"><span>Upper third</span></label></div></fieldset>
+    <div class="split">
+      <figure><svg id="dots" tabindex="0" role="img" aria-label="Chart with one dot for each neighborhood: how many windows can see a person on an average street, and how much nature these windows see. Use the arrow keys to go from dot to dot, and Enter to open a neighborhood on the map below."></svg></figure>
+      <figure><svg id="hoodmap" aria-hidden="true"></svg></figure>
+    </div>
+    <div id="hoodline"><p id="hood" role="status"></p><button id="hoodgo" type="button" class="main" hidden>Pick a street there</button></div>
+    <p class="note">Each dot is one of 50 census tracts with at least 20 streets. The dashed lines are the average of all streets. Income is the median household income of the tract, from the American Community Survey 2019 to 2023. Which buildings are homes comes from OpenStreetMap and can be wrong.</p>
+  </div>
+</section>
+
+<section id="own" aria-label="Pick a place in the four cities">
+  <div id="atlas">
+    <div id="ground">
+      <canvas id="map" tabindex="0" role="img" aria-label="Map of East Palo Alto, Menlo Park, Palo Alto and Redwood City at dusk, drawn from laser scans. With the keyboard, type a street name below, or move with the arrow keys and press Enter."></canvas>
+      <p id="here" aria-hidden="true" hidden></p>
+    </div>
+    <header>
+      <h2>Now pick your own street</h2>
+      <p id="ask">Choose a city first.</p>
+    </header>
+    <div id="cityside"><div id="guide" role="group" aria-label="Cities"></div><p id="plate" role="status">Reading the map …</p></div>
+    <div id="mapbar">
+      <label id="search" hidden><span>Or type a street name</span><input id="find" type="text" list="streets" autocomplete="off"><datalist id="streets"></datalist></label>
+      <button id="cities" type="button" hidden>All four cities</button>
+      <button id="zout" type="button" aria-label="Zoom out" hidden>−</button>
+      <button id="zin" type="button" aria-label="Zoom in" hidden>+</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="care">
+  <div class="wrap">
+    <h2>Read with care</h2>
+    <ul>
+      <li>A window that can see you is not a person who looks, and being seen is not the same as being safe. Nothing here measures crime or safety. In Portland, <a href="https://research.fs.usda.gov/treesearch/42374">larger trees and street trees went with less crime, and small trees that block the view with more</a>.</li>
+      <li>Plants change only on paper here. Raising a crown takes a tree many years, and cutting too much harms it. Read the numbers as advice on which trees to plant where, not as advice to cut.</li>
+      <li>Nobody knows where the real windows are. Every 4 m of wall on every floor counts as one window, up to 70 m from the person.</li>
+      <li>The leaves are those of April 2020 and fall 2023. In winter some trees are bare, so more windows may see you.</li>
+      <li>A small tree that is lower than the new height is counted as a plant of 3 feet. If nothing green stayed in its place, the windows on the twelve streets would keep 79% of their nature instead of 89% when all leaves begin at 20 feet.</li>
+      <li>The twelve streets at the top are real, but turned, some of them mirrored, and without names. On the map you can pick any street by its name. Where fewer than five windows can see you, the page does not say how few, or which ones. It shows how streets work, not where to go or where to stay away.</li>
+      <li>Seven rules were written down before the data were read, and all seven held. The last one is the least certain: that streets with few eyes and little nature are more common where incomes are lower. The work is preliminary and not peer reviewed.</li>
+      <li>After the runs two mistakes were found. Wires, roof edges and the edges of trees had stopped lines like walls, and nature had been counted at the first leaf. Both were corrected with the help of street photos, and everything was counted again. All numbers here are the corrected ones.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band pale" id="how">
+  <div class="wrap">
+    <h2>How it was done</h2>
+    <div class="two">
+      <div>
+        <p>The street is a surface of 2 m cells from airborne laser scans, with free space under the crowns. Aerial photos check what is really green: the laser alone takes many parked cars and fences for plants.</p>
+        <p>A person stands on the sidewalk every 10 m. A straight line runs from each window to the person’s head. A building, a parked car or a fence stops it.</p>
+        <p>The map is drawn from the same surface, a little rounded to save space. For every street that you pick, your browser builds the place and counts the windows again. On all 5,641 streets its counts and those of the study agree.</p>
+      </div>
+      <div>
+        <p>Leaves stop a line after 3 m of crown or 1.5 m of hedge. These two numbers come from 709 street photos: with them, the laser surface shows nearly the same share of buildings behind the leaves as the photos do. Above the horizon, surface and photo show the same thing, a building, leaves or the sky, in 74% of the directions.</p>
+        <p>Nature in a window is the share of 500 lines of sight, spread over the view, that end in leaves, grass or water. Leaves stop them by the same two numbers. All around 607 street photos, plants fill 25% of the view in the photos and 27% on the laser surface. The idea comes from research on nature views by Eva Bianchi and Sarah Billington at Stanford.</p>
+      </div>
+    </div>
+    <p class="end">Data: USGS 3D Elevation Program laser scans; NAIP aerial photos, U.S. Department of Agriculture; census tracts and incomes, U.S. Census Bureau; buildings, streets and place names © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors; street photos by Mapillary contributors, CC BY-SA 4.0. Windows, hedges and yards have been measured in three dimensions before, for example by <a href="https://nij.ojp.gov/library/publications/quantifying-jacobs-notion-eyes-upon-street-3-dimensions">Amiri and Crain (2020)</a>. “Eyes upon the street” is Jane Jacobs’s phrase.</p>
+    <p class="end">Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University. Related: <a href="https://omid-mansourihanis.github.io/street-nvp/">Street NVP</a>, <a href="https://omid-mansourihanis.github.io/window-nvp/">Window NVP</a>, <a href="https://omid-mansourihanis.github.io/#tools">all tools</a>.</p>
+  </div>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
