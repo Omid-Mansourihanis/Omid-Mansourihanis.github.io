@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The daily trip</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How many hours a year does it take to reach the nearest methadone clinic in Chicago by bus, train and on foot? Watch one morning, change how often a visit is needed, or let pharmacies join. Early academic work, not peer reviewed and not meant for public use.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/daily-trip/">
+<meta property="og:title" content="The daily trip">
+<meta property="og:description" content="How many hours a year does it take to reach the nearest methadone clinic in Chicago by bus, train and on foot? Watch one morning, change how often a visit is needed, or let pharmacies join. Early academic work, not peer reviewed and not meant for public use.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/daily-trip/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/daily-trip/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1f28">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1f28'/%3E%3Cpath d='M7 25h9V9h9' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='9' r='4.6' fill='%23ff947f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<main>
+<section id="hero">
+  <header id="head">
+    <h1>The daily trip</h1>
+    <p>Methadone treats opioid use disorder. In the United States, only certified clinics can give it for that, and treatment can mean a visit every day. This page counts the time it takes to get there in Chicago by bus, train and on foot.</p>
+    <p class="early">Early academic work, not peer reviewed. Not meant for public use.</p>
+  </header>
+
+  <div id="stage">
+    <canvas id="ground" aria-hidden="true"></canvas><canvas id="lines" aria-hidden="true"></canvas>
+    <canvas id="map" tabindex="0" role="img" aria-label="Map of Chicago. Arrow keys move the map, plus and minus zoom."></canvas>
+    <div id="shade"></div><div id="dawn"></div>
+    <div id="hud">
+      <div id="time"><b id="clock">5:30</b><span id="sun">a.m., before sunrise</span></div>
+      <div id="scale" hidden><span id="scaleName">Hours a year on the way</span><svg id="bars" aria-hidden="true"></svg><u></u><span class="ends"><i>0</i><i>200</i><i>400</i><i>600+</i></span><span class="none">Gray: no trip found</span></div>
+    </div>
+    <div id="zoom"><button id="in" type="button" aria-label="Zoom in">+</button><button id="out" type="button" aria-label="Zoom out">&minus;</button></div>
+    <div id="tip" role="status" hidden></div>
+    <p id="early" aria-hidden="true">Early academic work, not peer reviewed. Not meant for public use.</p>
+    <p id="wait">Loading the city</p>
+  </div>
+
+  <div id="panel">
+    <div id="stops" role="tablist" aria-label="Three steps">
+      <button id="t0" role="tab" aria-controls="p0" aria-selected="true" type="button">One morning</button>
+      <button id="t1" role="tab" aria-controls="p1" aria-selected="false" tabindex="-1" type="button">One year</button>
+      <button id="t2" role="tab" aria-controls="p2" aria-selected="false" tabindex="-1" type="button">Rule or place</button>
+    </div>
+
+    <div class="stop" id="p0" role="tabpanel" aria-labelledby="t0">
+      <div id="crowd">
+        <p>3,000 residents, drawn by chance from where people live, leave home between 5:30 and 7:45 a.m. for the nearest methadone clinic. Buses and trains run on the CTA timetable of Wednesday, January 20, 2027.</p>
+        <div id="counts">
+          <div class="walk"><b id="n0">0</b><span>on foot or waiting</span></div><div class="bus"><b id="n1">0</b><span>on a bus</span></div><div class="train"><b id="n2">0</b><span>on a train</span></div><div class="there"><b id="n3">0</b><span>at the clinic</span></div>
+        </div>
+      </div>
+      <div id="one" hidden><h2 id="oneName"></h2><ol id="legs"></ol><p id="oneYear"></p></div>
+      <div id="line"><svg id="flow" aria-hidden="true"></svg><input id="when" type="range" min="1800" max="12600" step="30" value="1800" aria-label="Time of day"><div class="ends"><i>5:30</i><i>6:30</i><i>7:30</i><i>8:30 a.m.</i></div></div>
+      <div class="row"><button id="play" type="button">Pause</button><button id="follow" class="main" type="button">Follow one person</button><button id="all" type="button" hidden>Everyone</button></div>
+      <p class="small">They are residents. Where patients live is private.</p>
+    </div>
+
+    <div class="stop" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+      <p>The same trip, there and back, added up over a year for every block. The brighter the block, the more hours its residents would spend on the way.</p>
+      <div class="rule" role="radiogroup" aria-label="How often a visit is needed"></div>
+      <div class="big"><b id="hours">268</b><span>hours a year for<br>the middle resident</span></div>
+      <div><div id="days" aria-hidden="true"></div><p id="daysText"></p></div>
+      <p class="small">The clinic decides who may take doses home. The federal limit is 7 days of doses in the first two weeks of treatment, 14 days from day 15 and 28 days from day 31.</p>
+    </div>
+
+    <div class="stop" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="lever"><label for="more">Pharmacies that also give methadone <b id="many">0 of 341</b></label><input id="more" type="range" min="0" max="341" step="1" value="0"><p class="small">Not allowed today. Bills introduced in Congress in 2026 would open the way for some pharmacies. The slider adds the one that saves the most time first. You can also tap a pharmacy on the map.</p></div>
+      <div class="rule" role="radiogroup" aria-label="How often a visit is needed"></div>
+      <figure><figcaption>Hours a year for the middle resident <b id="nowHours">268</b></figcaption><svg id="curve" role="img" aria-label="Hours a year for the middle resident as pharmacies join, one line for each visit rule"></svg></figure>
+      <p id="verdict" role="status"></p>
+      
+    </div>
+
+    <button id="next" type="button">Next: one year</button>
+  </div>
+</section>
+
+<section class="band rise">
+  <div class="wrap split">
+    <div>
+      <h2>Clinics are closer where more people die of an overdose</h2>
+      <p>In the 19 community areas with the most opioid deaths per resident, the average trip to the nearest clinic takes 17 minutes one way. In the other 58 areas it takes 25.</p>
+      <p>A map of distance would call the 19 areas well served. With a visit every day, the average resident there would still be on the way for about 200 hours a year.</p>
+      <p class="small">Deaths are counted where they happened, from 2023 to 2025. Some areas are small, so their rates jump from year to year. The chart compares areas. It says nothing about any one person.</p>
+    </div>
+    <figure id="need"><figcaption>Minutes to the nearest clinic, one way</figcaption><svg id="dots" role="img" aria-label="77 community areas: opioid deaths per 100,000 residents a year across, average minutes to the nearest clinic up. Areas with more deaths tend to have shorter trips."></svg><p id="dotText" role="status">Point at or tap a dot to see the area.</p></figure>
+  </div>
+</section>
+
+<section class="band day">
+  <div class="wrap">
+    <h2>What is counted, and what is left out</h2>
+    <p>This is early academic work. The numbers have not been independently checked or peer reviewed.</p>
+    <div class="two">
+      <div>
+        <h3>Counted</h3>
+        <ul>
+          <li>The walk along streets to a stop, the wait, the ride, any change and the last walk, at 1.25 meters a second. The time is the middle of all departures between 6 and 8 a.m. on a Wednesday. The way back starts between 7 and 9 a.m.</li>
+          <li>The clinic with the shortest trip. All 38 clinics give methadone, are open to the public and are listed in the federal directory of opioid treatment programs. Four of them are just outside the city, in Evanston and Cicero.</li>
+          <li>A year of visits: 365 for every day, 313 for six days a week, then 52, 26 and 13, each with the round trip of a weekday morning. With the Saturday and Sunday timetables, a daily year for the middle resident comes to 270 hours in place of 268.</li>
+          <li>The middle resident: half of the city's residents live on blocks with a shorter trip, and half on blocks with a longer one.</li>
+          <li>A second way of computing 150 of the trips gave a time within two minutes for 95 of 100.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Left out</h3>
+        <ul>
+          <li>Delays, missed connections, Pace and Metra, cars, fares, and the time spent at the clinic.</li>
+          <li>Where patients live, and whether the nearest clinic is open at that hour, has a free place or is the right one for someone.</li>
+          <li>Blocks with no trip found under two and a half hours. They are gray on the map and hold 1.5 percent of residents. The middle resident counts them as the longest trips.</li>
+          <li>Which pharmacies are still open, or would want to give methadone. The city's list dates from June 2025.</li>
+          <li>Everything apart from travel. Fewer visits also mean less contact with staff and more medicine kept at home, which has risks of its own. That is why the decision is a medical one.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band night">
+  <div class="wrap">
+    <p class="help"><b>This is early academic work.</b> The information here has not been independently checked or peer reviewed. The map is not meant for public use, for medical advice or for choosing a clinic. To find treatment, go to <a target="_blank" rel="noopener" href="https://findtreatment.gov/">FindTreatment.gov</a>.</p>
+    <p>The Chicago Transit Authority, the City of Chicago, SAMHSA, Medicare, Cook County, and the clinics and pharmacies named here have no part in this work and do not endorse it.</p>
+    <p><b>Data.</b> Clinics: SAMHSA (FindTreatment.gov and the directory of opioid treatment programs) and Medicare, read on December 30, 2026. Timetable: data provided by the Chicago Transit Authority, valid December 11, 2026 to February 28, 2027. Residents and blocks: 2020 census. Streets: U.S. Census Bureau, TIGER/Line 2025. Deaths: Cook County Medical Examiner. Community areas and pharmacies: City of Chicago Data Portal. <a href="LICENSES.txt">Licenses and credits</a>.</p>
+    <p class="fine">This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.</p>
+    <p><b>Rules.</b> Take-home doses: <a target="_blank" rel="noopener" href="https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-8/subpart-C/section-8.12">42 CFR 8.12(i)</a>. Bills on pharmacies: <a target="_blank" rel="noopener" href="https://www.congress.gov/bill/119th-congress/senate-bill/4941/text">S. 4941</a> and H.R. 9790, 119th Congress.</p>
+    <p><b>Related study.</b> Tatara and others (2024) modeled access to methadone treatment in Chicago and its suburbs. They measured a straight line from the center of each zip code to the nearest provider, and left travel by road, rail, bus and on foot out of their scope. <i>PLOS Computational Biology</i>. <a target="_blank" rel="noopener" href="https://doi.org/10.1371/journal.pcbi.1012307">doi.org/10.1371/journal.pcbi.1012307</a></p>
+    <p>Typeface: Atkinson Hyperlegible Next, SIL Open Font License. Triangles: earcut by Mapbox, ISC License.</p>
+    <p><a target="_blank" rel="noopener" href="https://omid-mansourihanis.github.io/">Omid Mansourihanis</a>, PhD candidate in GIScience, Texas Tech University, 2026.</p>
+  </div>
+</footer>
+</main>
+<noscript><p style="padding:20px">This page draws its map with JavaScript.</p></noscript>
+<script src="js/earcut.js?v=3"></script>
+<script src="js/map.js?v=3"></script>
+<script src="js/morning.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
+</body>
+</html>

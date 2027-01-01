@@ -1,0 +1,15 @@
+The daily trip. Omid Mansourihanis, 2026.
+
+Data
+  Timetable: data provided by the Chicago Transit Authority (GTFS, valid December 11, 2026 to February 28, 2027). The Chicago Transit Authority does not sponsor or endorse this page. https://www.transitchicago.com/developers/
+  Clinics: Substance Abuse and Mental Health Services Administration, FindTreatment.gov and the directory of opioid treatment programs; Centers for Medicare and Medicaid Services, list of opioid treatment programs. Read on December 30, 2026. Public domain.
+  Residents and blocks: U.S. Census Bureau, 2020 census. Streets: U.S. Census Bureau, TIGER/Line 2025. Public domain.
+  Deaths: Cook County Medical Examiner Case Archive, https://datacatalog.cookcountyil.gov, counts by community area, 2023 to 2025.
+  Community areas and pharmacies: City of Chicago Data Portal, https://data.cityofchicago.org
+    This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.
+
+Library
+  js/earcut.js: earcut 3.0.1, (c) Mapbox, ISC License (js/earcut-license.txt), https://github.com/mapbox/earcut
+
+Fonts
+  fonts/: Atkinson Hyperlegible Next, (c) 2020-2024 The Atkinson Hyperlegible Next Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt).
