@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One visit is enough: COVID-19 and Nowruz visiting in Sari · Omid Mansourihanis</title>
+<meta name="description" content="Interactive household-level simulation of how family visits during Nowruz 2020 could spread COVID-19 through a city the size of Sari, Iran.">
+<meta name="author" content="Omid Mansourihanis">
+<meta property="og:title" content="One visit is enough: COVID-19 and Nowruz visiting in Sari">
+<meta property="og:description" content="Run the simulation yourself and change the assumptions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/simulations/covid-nowruz-sari/">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/simulations/covid-nowruz-sari/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23143d59'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3EOM%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+--paper:#eef0ec; --surface:#f8f9f6; --ink:#1c2430; --muted:#5a6571; --line:#d4d9d5;
+--accent:#11807e; --accent-ink:#ffffff; --band:rgba(227,163,58,.14); --band-ink:#9a6514;
+--map-bg:#c9d3cf; --map-sus:#d5dfda; --map-exp:#e3a33a; --map-inf:#b3203a; --map-rec:#8a6577;
+--map-flash:#fff2c4; --map-hub:#0f7c7a; --spark:#c8283f; --border-k:.80;
+--chart-bar:#b3203a; --chart-seed:#a6afb6; --chart-line:#1c2430; --chart-base:#11807e;
+color-scheme: light;
+box-sizing:border-box;
+padding-top:env(safe-area-inset-top,0px);
+padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+--paper:#111a27; --surface:#172234; --ink:#e7ebf0; --muted:#97a3b2; --line:#2a3749;
+--accent:#3cc2bd; --accent-ink:#0b1a1f; --band:rgba(232,168,64,.12); --band-ink:#e8b55c;
+--map-bg:#0d1520; --map-sus:#24324a; --map-exp:#e8a840; --map-inf:#e2435b; --map-rec:#6a4a5d;
+--map-flash:#fff1c0; --map-hub:#45d1cb; --spark:#ff6b7f; --border-k:.70;
+--chart-bar:#e2435b; --chart-seed:#56637a; --chart-line:#e7ebf0; --chart-base:#3cc2bd;
+color-scheme: dark;
+}
+}
+:root[data-theme="dark"]{
+--paper:#111a27; --surface:#172234; --ink:#e7ebf0; --muted:#97a3b2; --line:#2a3749;
+--accent:#3cc2bd; --accent-ink:#0b1a1f; --band:rgba(232,168,64,.12); --band-ink:#e8b55c;
+--map-bg:#0d1520; --map-sus:#24324a; --map-exp:#e8a840; --map-inf:#e2435b; --map-rec:#6a4a5d;
+--map-flash:#fff1c0; --map-hub:#45d1cb; --spark:#ff6b7f; --border-k:.70;
+--chart-bar:#e2435b; --chart-seed:#56637a; --chart-line:#e7ebf0; --chart-base:#3cc2bd;
+color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Times New Roman",Times,"Liberation Serif",Tinos,serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 28px 56px}
+h1,h2,.daynum,.big{font-family:"Times New Roman",Times,"Liberation Serif",Tinos,serif;font-variation-settings:"opsz" 96}
+h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.02;font-weight:600;margin:0 0 14px;letter-spacing:-.015em}
+.lede{font-size:1.125rem;max-width:62ch;color:var(--muted);margin:0 0 34px}
+.lede strong{color:var(--ink);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:36px;align-items:start}
+@media (max-width:980px){.stage{grid-template-columns:1fr}}
+.mapcol{position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}
+@media (max-width:980px){.mapcol{position:static}}
+.mapframe{position:relative;aspect-ratio:1/1;width:100%;background:var(--map-bg);border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(16,30,48,.45)}
+#map{display:block;width:100%;height:100%;cursor:zoom-in}
+#map.zoomed{cursor:crosshair}
+.maptag{position:absolute;left:12px;top:12px;font-size:.78rem;padding:5px 9px;border-radius:6px;background:color-mix(in srgb,var(--surface) 86%,transparent);color:var(--muted);backdrop-filter:blur(6px);pointer-events:none}
+.maptag b{color:var(--ink);font-weight:600}
+.loader{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.95rem;background:var(--map-bg)}
+.loader[hidden]{display:none}
+.maptools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sw.hub{border-radius:50%;width:9px;height:9px}
+.toggles{display:flex;gap:14px;font-size:.84rem;color:var(--muted)}
+.toggles label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.panel{display:flex;flex-direction:column;gap:22px}
+.daybar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.daynum{font-size:3.2rem;line-height:1;font-weight:600;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+.date{font-size:1.05rem;color:var(--muted);margin-left:10px}
+.phase{font-size:.85rem;padding:5px 11px;border-radius:999px;background:var(--band);color:var(--band-ink);font-weight:500;white-space:nowrap}
+.phase.after{background:color-mix(in srgb,var(--line) 60%,transparent);color:var(--muted)}
+.headline{padding:18px 20px;background:var(--surface);border-radius:10px;border:1px solid var(--line)}
+.big{font-size:2.6rem;line-height:1.05;font-weight:600;font-variant-numeric:tabular-nums lining-nums}
+.big small{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:1rem;font-weight:400;color:var(--muted);margin-left:6px}
+.bar{height:8px;border-radius:5px;background:color-mix(in srgb,var(--line) 70%,transparent);margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--map-exp),var(--map-inf));border-radius:5px}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.mini{font-size:.8rem;color:var(--muted)}
+.mini b{display:block;font-size:1.25rem;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.chartbox{position:relative}
+#chart{display:block;width:100%;height:210px}
+.caption{font-size:.84rem;color:var(--muted);margin:6px 0 0}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:.78rem;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .12s}
+.summary{font-size:.95rem;margin:0;padding-left:12px;border-left:3px solid var(--accent)}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button,.seg button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:8px;font-size:.92rem;font-weight:500}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;min-width:104px;justify-content:center}
+.btn:hover{border-color:var(--muted)}
+.btn.primary:hover{filter:brightness(1.07)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--muted);padding:7px 11px;font-size:.86rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+#scrub{width:100%;accent-color:var(--accent);margin:2px 0 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scenario{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:14px}
+.scenario h2{font-size:1.35rem;margin:0;font-weight:600}
+.scenario p{margin:0;font-size:.9rem;color:var(--muted)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.field .row{display:flex;justify-content:space-between;gap:10px}
+.field output{font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--accent)}
+.method{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;border-top:1px solid var(--line);padding-top:40px}
+@media (max-width:860px){.method{grid-template-columns:1fr;gap:28px}}
+.method h2{font-size:1.9rem;margin:0 0 14px;font-weight:600;line-height:1.1}
+.method p,.method li{max-width:62ch}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:7.5rem 1fr;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.facts li b{font-family:"Times New Roman",Times,"Liberation Serif",Tinos,serif;font-size:1.15rem;font-weight:600;font-variant-numeric:lining-nums}
+.rules{counter-reset:r;list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:2rem 1fr;gap:8px}
+.rules li::before{content:counter(r);font-family:"Times New Roman",Times,"Liberation Serif",Tinos,serif;font-weight:600;font-size:1.3rem;line-height:1.2;color:var(--accent)}
+.kin{width:100%;max-width:440px;height:auto;display:block;margin:4px 0 6px}
+.kin text{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:12px;fill:var(--muted)}
+.limits{margin-top:56px;border-top:1px solid var(--line);padding-top:32px}
+.limits h2{font-size:1.5rem;margin:0 0 10px;font-weight:600}
+.limits p{max-width:76ch;color:var(--muted);margin:0 0 12px}
+.limits p strong{color:var(--ink);font-weight:600}
+footer{margin-top:40px;font-size:.82rem;color:var(--muted)}
+.topnav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;margin:0 0 28px;font-size:.88rem}
+.topnav a{color:var(--accent);text-decoration:none;font-weight:600}
+.topnav a:hover{text-decoration:underline}
+footer a{color:var(--accent)}
+@media (max-width:560px){.wrap{padding:28px 18px 44px}.daynum{font-size:2.6rem}.big{font-size:2.1rem}.facts li{grid-template-columns:6rem 1fr}}
+.btn,.seg button,.legend,.toggles,.maptag,.hint,.caption,.mini,.phase,.tip,.topnav,.field,footer{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+@media (prefers-reduced-motion: reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="Site">
+    <a href="/">&larr; Omid Mansourihanis &middot; Portfolio</a>
+    <a href="/#animations">Watch the original 2020 video</a>
+  </nav>
+  <header>
+    <h1>One visit is enough</h1>
+    <p class="lede">A household-level simulation of COVID-19 in a city the size of Sari, Iran, during Nowruz. Every family stays home <strong>except to visit its parents</strong>. Watch how far the virus travels through that one exception.</p>
+  </header>
+
+  <section class="stage">
+    <div class="mapcol">
+      <div class="mapframe">
+        <canvas id="map" aria-label="Simulated map of 60,000 households changing colour as infection spreads"></canvas>
+        <div class="maptag" id="maptag"><b>Whole city</b> 600 × 600 cells, one resident each</div>
+        <div class="loader" id="loader">Building a city of 60,000 households…</div>
+      </div>
+      <div class="maptools">
+        <div class="legend">
+          <span><i class="sw" style="background:var(--map-sus)"></i>Not reached</span>
+          <span><i class="sw" style="background:var(--map-exp)"></i>Just infected</span>
+          <span><i class="sw" style="background:var(--map-inf)"></i>Contagious</span>
+          <span><i class="sw" style="background:var(--map-rec)"></i>Past infection</span>
+          <span><i class="sw hub" style="background:var(--map-hub)"></i>Parents’ home</span>
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="tHubs"> Parents’ homes</label>
+          <label><input type="checkbox" id="tSparks" checked> Transmissions</label>
+        </div>
+      </div>
+      <p class="hint" id="hint">Click anywhere on the map to zoom into that neighbourhood and see the family links.</p>
+    </div>
+
+    <div class="panel">
+      <div class="daybar">
+        <div><span class="daynum" id="dayNum">Day 0</span><span class="date" id="dateTxt">21 March</span></div>
+        <span class="phase" id="phase">Nowruz visiting period</span>
+      </div>
+
+      <div class="headline">
+        <div class="big" id="hhInf">0<small>of 60,000 households infected</small></div>
+        <div class="bar"><i id="hhBar"></i></div>
+        <div class="minis">
+          <div class="mini"><b id="mNew">0</b>New today</div>
+          <div class="mini"><b id="mCont">0</b>Contagious now</div>
+          <div class="mini"><b id="mPeople">0</b>Residents affected</div>
+        </div>
+      </div>
+
+      <div class="chartbox">
+        <canvas id="chart" aria-label="Daily new household infections and cumulative share of the city"></canvas>
+        <div class="tip" id="tip"></div>
+        <p class="caption">Bars: households newly infected each day. Line: share of the city infected so far.</p>
+      </div>
+
+      <div>
+        <div class="controls">
+          <button class="btn primary" id="play" aria-label="Play">Play</button>
+          <button class="btn" id="restart">Restart</button>
+          <div class="seg" role="group" aria-label="Playback speed" id="speed">
+            <button data-v="0.5" aria-pressed="false">½×</button>
+            <button data-v="1" aria-pressed="true">1×</button>
+            <button data-v="2" aria-pressed="false">2×</button>
+            <button data-v="4" aria-pressed="false">4×</button>
+          </div>
+        </div>
+        <input type="range" id="scrub" min="0" max="60" step="0.05" value="0" aria-label="Simulation day">
+      </div>
+
+      <p class="summary" id="summary">Preparing the simulation…</p>
+
+      <div class="scenario">
+        <h2>Try a scenario</h2>
+        <p>Change the assumptions and the simulation reruns from 21 March.</p>
+        <div class="field">
+          <div class="row"><label for="skip">Families that skip the parental visit</label><output id="skipOut">0%</output></div>
+          <input type="range" id="skip" min="0" max="90" step="10" value="0">
+        </div>
+        <div class="field">
+          <span>How often families visit during Nowruz</span>
+          <div class="seg" role="group" aria-label="Visiting frequency" id="freq">
+            <button data-v="0.4" aria-pressed="false">Less often</button>
+            <button data-v="0.6" aria-pressed="true">Typical</button>
+            <button data-v="0.8" aria-pressed="false">More often</button>
+          </div>
+        </div>
+        <div><button class="btn" id="reseed">Rerun with new random first cases</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="method">
+    <div>
+      <h2>How the model works</h2>
+      <ul class="facts">
+        <li><b>360,000</b><span>residents placed on a 600 × 600 grid, one cell per person, standing in for Sari.</span></li>
+        <li><b>60,000</b><span>households formed by grouping neighbouring cells at random, about six people each.</span></li>
+        <li><b>15,000</b><span>of them, one in four, play the role of parents’ homes.</span></li>
+        <li><b>2 links</b><span>per family: its own parents (the nearest parents’ home, a Thiessen assignment) and its in-laws (a parents’ home elsewhere in the city).</span></li>
+        <li><b>1,000</b><span>people infected on 21 March, scattered at random. Each infects their own household first.</span></li>
+      </ul>
+    </div>
+    <div>
+      <svg class="kin" viewBox="0 0 440 200" role="img" aria-label="Diagram: a family links to its own parents nearby and to its in-laws elsewhere; each parents’ home is shared by several families">
+        <g stroke="var(--muted)" stroke-width="1.4" fill="none">
+          <line x1="110" y1="100" x2="50" y2="40"/><line x1="110" y1="100" x2="40" y2="135"/><line x1="110" y1="100" x2="105" y2="175"/>
+          <line x1="330" y1="100" x2="395" y2="40"/><line x1="330" y1="100" x2="405" y2="140"/><line x1="330" y1="100" x2="340" y2="175"/>
+          <line x1="110" y1="100" x2="220" y2="60" stroke="var(--map-inf)" stroke-width="2"/>
+          <line x1="220" y1="60" x2="330" y2="100" stroke="var(--map-inf)" stroke-width="2" stroke-dasharray="5 4"/>
+        </g>
+        <g fill="var(--map-sus)" stroke="var(--muted)" stroke-width="1">
+          <circle cx="50" cy="40" r="11"/><circle cx="40" cy="135" r="11"/><circle cx="105" cy="175" r="11"/>
+          <circle cx="395" cy="40" r="11"/><circle cx="405" cy="140" r="11"/><circle cx="340" cy="175" r="11"/>
+        </g>
+        <circle cx="220" cy="60" r="13" fill="var(--map-inf)"/>
+        <circle cx="110" cy="100" r="20" fill="var(--map-hub)"/><circle cx="330" cy="100" r="20" fill="var(--map-hub)"/>
+        <text x="110" y="134" text-anchor="middle">Own parents</text>
+        <text x="330" y="134" text-anchor="middle">In-laws</text>
+        <text x="220" y="30" text-anchor="middle">One family</text>
+      </svg>
+      <ol class="rules">
+        <li><span>Families visit no one except their parents or in-laws.</span></li>
+        <li><span>Visits never overlap, so sibling families never meet each other directly.</span></li>
+        <li><span>The virus passes only inside homes. Streets, shops and workplaces carry no infection.</span></li>
+      </ol>
+      <p style="color:var(--muted);font-size:.95rem;margin-top:16px">Even with every visit kept separate, a parents’ home collects the virus from one family and hands it to the next. Because each family belongs to two such homes, those small clusters chain together across the whole city.</p>
+    </div>
+  </section>
+
+  <section class="limits">
+    <h2>Assumptions and limits</h2>
+    <p><strong>This is an illustration of a mechanism, not a forecast.</strong> It shows how much the single parental-visit channel could spread infection on its own; it is not calibrated to reported case data for Sari.</p>
+    <p>Some timing values are assumed in this version: on a typical Nowruz day each family visits with a 60% chance (25% after the holidays), a household becomes contagious one day after infection and stays contagious for ten days, and in-laws live on average about 40 cells away. These values were chosen to roughly reproduce the original study’s reported pattern, with most new cases in the first ten days or so and most households reached within about three weeks.</p>
+    <p>Households average six people, which is larger than a typical Iranian household; the grid is a synthetic city and does not follow Sari’s real streets or neighbourhoods. The 1,000 starting cases follow the original study’s reading of Ministry of Health estimates for late March 2020.</p>
+  </section>
+
+  <footer>Reconstructed from the original two-part study of Nowruz family visiting in Sari by Omid Mansourihanis (2020). Each run uses a newly randomised city layout, so numbers vary slightly between runs. <a href="/#animations">Watch the original video</a> &middot; <a href="/">Back to the portfolio</a></footer>
+</div>
+
+<script>
+(()=>{"use strict";function t(t){return function(){t|=0;t=t+1831565813|0;let e=Math.imul(t^t>>>15,1|t);e=e+Math.imul(e^e>>>7,61|e)^e;return((e^e>>>14)>>>0)/4294967296}}function e(e,n=600,o=6e4,i=15e3,a=40){const s=t(e);const r=new Float32Array(o),l=new Float32Array(o);const c=new Int32Array(n*n);for(let t=0;t<n*n;t++)c[t]=t;for(let t=0;t<o;t++){const e=t+(s()*(n*n-t)|0);const o=c[t];c[t]=c[e];c[e]=o;r[t]=c[t]%n+.5;l[t]=(c[t]/n|0)+.5}const f=()=>{const t=new Int32Array(n*n).fill(-1);for(let e=0;e<o;e++){const o=(l[e]|0)*n+(r[e]|0);if(t[o]<0)t[o]=e}const e=new Int32Array(n*n);for(let o=256;o>=1;o>>=1){e.set(t);for(let i=0;i<n;i++)for(let a=0;a<n;a++){let s=t[i*n+a],c=s>=0?(r[s]-a-.5)**2+(l[s]-i-.5)**2:1e18;for(let e=-o;e<=o;e+=o){const f=i+e;if(f<0||f>=n)continue;for(let e=-o;e<=o;e+=o){const o=a+e;if(o<0||o>=n)continue;const h=t[f*n+o];if(h<0||h===s)continue;const u=(r[h]-a-.5)**2+(l[h]-i-.5)**2;if(u<c){c=u;s=h}}}e[i*n+a]=s}t.set(e)}return t};let h=f();{const t=new Float64Array(o),e=new Float64Array(o),i=new Int32Array(o);for(let o=0;o<n;o++)for(let a=0;a<n;a++){const s=h[o*n+a];t[s]+=a+.5;e[s]+=o+.5;i[s]++}for(let n=0;n<o;n++)if(i[n]){r[n]=Math.floor(t[n]/i[n])+.5;l[n]=Math.floor(e[n]/i[n])+.5}h=f()}const u=new Int32Array(o),d=new Float32Array(o),m=new Float32Array(o);for(let t=0;t<n;t++)for(let e=0;e<n;e++){const o=h[t*n+e];u[o]++;d[o]+=e+.5;m[o]+=t+.5}for(let t=0;t<o;t++){if(u[t]){d[t]/=u[t];m[t]/=u[t]}else{d[t]=r[t];m[t]=l[t]}}const p=Array.from({length:o},(t,e)=>e);for(let t=o-1;t>0;t--){const e=s()*(t+1)|0;const n=p[t];p[t]=p[e];p[e]=n}const y=new Uint8Array(o);const g=p.slice(0,i);g.forEach(t=>y[t]=1);const b=20,w=n/b;const x=Array.from({length:b*b},()=>[]);for(const t of g)x[Math.min(b-1,m[t]/w|0)*b+Math.min(b-1,d[t]/w|0)].push(t);const k=(t,e,n,o)=>{const i=Math.min(b-1,t/w|0),a=Math.min(b-1,e/w|0);let s=[];for(let t=1;s.length<n;t++){s=[];for(let e=a-t;e<=a+t;e++)for(let n=i-t;n<=i+t;n++){if(n<0||e<0||n>=b||e>=b)continue;const t=x[e*b+n];for(let e=0;e<t.length;e++)s.push(t[e])}}let r=-1,l=1e18;for(const n of s){if(n===o)continue;const i=(d[n]-t)**2+(m[n]-e)**2;if(i<l){l=i;r=n}}return r};const M=new Int32Array(o).fill(-1),A=new Int32Array(o).fill(-1);for(let t=0;t<o;t++){if(y[t])continue;M[t]=k(d[t],m[t],4,-1)}for(let t=0;t<o;t++){if(y[t])continue;let e,o;do{const n=a*Math.sqrt(-2*Math.log(s()+1e-9)),i=s()*Math.PI*2;e=d[t]+n*Math.cos(i);o=m[t]+n*Math.sin(i)}while(e<0||o<0||e>=n||o>=n);A[t]=k(e,o,2,M[t])}return{N:n,H:o,P:i,owner:h,size:u,cx:d,cy:m,isParent:y,par1:M,par2:A,parents:g}}function n(e,n){const{N:o,H:i,owner:a,isParent:s,par1:r,par2:l}=e;const c=t(n.seed*7919+13);const f=new Float32Array(i).fill(Infinity);const h=new Uint8Array(i);for(let t=0;t<i;t++)if(!s[t]&&c()<n.skip)h[t]=1;const u=[];for(let t=0;t<n.seeds;t++){const t=a[c()*o*o|0];if(f[t]===Infinity)f[t]=c()*.9}const d=n.latent,m=n.infectious;for(let t=0;t<n.days;t++){const e=Math.min(1,Math.max(0,(t-(n.nowruzDays-3))/5));const o=n.pNowruz*(1-e)+n.pAfter*e;const a=[];for(let e=0;e<i;e++){if(s[e]||h[e])continue;if(c()>=o)continue;const n=c()<.6?r[e]:l[e];const i=t+c();const u=f[e],p=f[n];if(u<Infinity&&t>=u+d&&t<u+d+m&&p===Infinity){f[n]=i;a.push(e,n)}else if(p<Infinity&&t>=p+d&&t<p+d+m&&u===Infinity){f[e]=i;a.push(n,e)}}u.push(Int32Array.from(a))}const p=new Int32Array(n.days);for(let t=0;t<i;t++){const e=f[t];if(e<n.days)p[Math.floor(e)]++}const y=new Float32Array(n.days);let g=0;for(let t=0;t<n.days;t++){g+=p[t];y[t]=g}let b=1,w=0;for(let t=1;t<n.days;t++)if(p[t]>w){w=p[t];b=t}return{inf:f,daily:p,cum:y,events:u,peak:b,peakVal:w}}const o=60,i=14,a=1,s=10;const r={seed:1,seeds:1e3,skip:0,pNowruz:.6,pAfter:.25,latent:a,infectious:s,days:o,nowruzDays:i};const l=matchMedia("(prefers-reduced-motion: reduce)").matches;let c,f,h,u=0,d=false,m=1,p=0,y={zoom:false,x:300,y:300,R:72};let g,b,w,x,k,M,A;const v=document.createElement("canvas");v.width=v.height=600;const C=v.getContext("2d");const T=C.createImageData(600,600);const I=T.data;const S=document.createElement("canvas");let z="";const L=t=>document.getElementById(t);const P=L("map"),E=P.getContext("2d"),D=L("chart"),F=D.getContext("2d");const R=t=>Math.round(t).toLocaleString("en-US");const N=t=>new Date(Date.UTC(2020,2,21)+Math.floor(t)*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"UTC"});const U=t=>new Date(Date.UTC(2020,2,21)+t*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});function H(t){t=t.trim();if(t.startsWith("#")){const e=parseInt(t.slice(1),16);return[e>>16&255,e>>8&255,e&255]}const e=t.match(/[\d.]+/g);return e?e.slice(0,3).map(Number):[128,128,128]}function q(){const t=getComputedStyle(document.documentElement);const e=e=>t.getPropertyValue(e);A={bg:e("--map-bg").trim(),sus:H(e("--map-sus")),exp:H(e("--map-exp")),inf:H(e("--map-inf")),rec:H(e("--map-rec")),flash:H(e("--map-flash")),hub:H(e("--map-hub")),hubCss:e("--map-hub").trim(),spark:e("--spark").trim(),k:parseFloat(e("--border-k"))||.8,band:e("--band").trim(),bandInk:e("--band-ink").trim(),bar:e("--chart-bar").trim(),seed:e("--chart-seed").trim(),line:e("--chart-line").trim(),baseLine:e("--chart-base").trim(),muted:e("--muted").trim(),grid:e("--line").trim(),ink:e("--ink").trim()};z=""}function B(){const{N:e,H:n,owner:o,isParent:i,cx:a,cy:s}=c;g=new Uint8Array(e*e);for(let t=0;t<e;t++)for(let n=0;n<e;n++){const i=t*e+n,a=o[i];if(n<e-1&&o[i+1]!==a||t<e-1&&o[i+e]!==a)g[i]=1}b=new Int32Array(e*e).fill(0);for(let t=0;t<n;t++)if(i[t]){const n=Math.min(e-1,s[t]|0)*e+Math.min(e-1,a[t]|0);b[n]=1}const r=t(99);w=new Float32Array(n);for(let t=0;t<n;t++)w[t]=(r()-.5)*.1;x=new Uint8ClampedArray(n);k=new Uint8ClampedArray(n);M=new Uint8ClampedArray(n)}const W=(t,e,n)=>[t[0]+(e[0]-t[0])*n,t[1]+(e[1]-t[1])*n,t[2]+(e[2]-t[2])*n];let $={total:0,cont:0,people:0};function O(){const{H:t,N:e,owner:n,size:o}=c;const i=f.inf;let r=0,l=0,h=0;const d=A.sus,m=A.exp,p=A.inf,y=A.rec,v=A.flash;for(let e=0;e<t;e++){const t=i[e];let n;if(t>u){const t=1+w[e];n=[d[0]*t,d[1]*t,d[2]*t]}else{r++;h+=o[e];const i=u-t;if(i<a){n=i<.35?W(v,m,i/.35):m}else if(i<a+s){l++;const t=Math.min(1,(i-a)/.6);n=W(m,p,t)}else{n=W(p,y,Math.min(1,(i-a-s)/2.5))}}x[e]=n[0];k[e]=n[1];M[e]=n[2]}const S=A.k,z=L("tHubs").checked,P=A.hub;for(let t=0,o=0;t<e*e;t++,o+=4){const e=n[t];if(z&&b[t]){I[o]=P[0];I[o+1]=P[1];I[o+2]=P[2];I[o+3]=255;continue}const i=g[t]?S:1;I[o]=x[e]*i;I[o+1]=k[e]*i;I[o+2]=M[e]*i;I[o+3]=255}C.putImageData(T,0,0);$={total:r,cont:l,people:h}}function V(t){const e=t.getBoundingClientRect(),n=Math.min(2,window.devicePixelRatio||1);const o=Math.round(e.width*n),i=Math.round(e.height*n);if(t.width!==o||t.height!==i){t.width=o;t.height=i;z=""}return{w:o,h:i,d:n}}function j(){if(!y.zoom)return{x0:0,y0:0,R:600};const t=y.R;const e=Math.max(0,Math.min(600-t,y.x-t/2)),n=Math.max(0,Math.min(600-t,y.y-t/2));return{x0:e,y0:n,R:t}}function G(t){const e=[t,y.zoom,y.x,y.y,A.hubCss].join("|");if(e===z)return;z=e;S.width=t;S.height=t;const n=S.getContext("2d");n.clearRect(0,0,t,t);if(!y.zoom)return;const{x0:o,y0:i,R:a}=j(),s=t/a,{H:r,cx:l,cy:f,isParent:h,par1:u,par2:d}=c;const m=(t,e)=>t>=o-8&&t<=o+a+8&&e>=i-8&&e<=i+a+8;n.lineWidth=Math.max(1,t/600);n.strokeStyle=A.ink;n.globalAlpha=.32;n.beginPath();for(let t=0;t<r;t++){if(h[t]||!m(l[t],f[t]))continue;const e=u[t];n.moveTo((l[t]-o)*s,(f[t]-i)*s);n.lineTo((l[e]-o)*s,(f[e]-i)*s)}n.stroke();n.globalAlpha=.22;n.setLineDash([4*t/700,4*t/700]);n.beginPath();for(let t=0;t<r;t++){if(h[t]||!m(l[t],f[t]))continue;const e=d[t];n.moveTo((l[t]-o)*s,(f[t]-i)*s);n.lineTo((l[e]-o)*s,(f[e]-i)*s)}n.stroke();n.setLineDash([]);n.globalAlpha=1;const p=Math.max(2.5,s*.62);for(const e of c.parents){if(!m(l[e],f[e]))continue;const a=(l[e]-o)*s,r=(f[e]-i)*s;n.beginPath();n.arc(a,r,p,0,Math.PI*2);n.fillStyle=A.hubCss;n.fill();n.lineWidth=Math.max(1,t/500);n.strokeStyle=A.bg;n.stroke()}}function X(){const{w:t}=V(P);const{x0:e,y0:n,R:o}=j(),i=t/o;E.imageSmoothingEnabled=false;E.drawImage(v,e,n,o,o,0,0,t,t);if(y.zoom){G(t);E.drawImage(S,0,0)}if(L("tSparks").checked&&f){const{cx:o,cy:a}=c,s=f.inf;const r=Math.floor(u);const l=y.zoom?1e9:900;const h=[new Path2D,new Path2D,new Path2D];let d=0;for(let c=r;c>=Math.max(0,r-1);c--){const r=f.events[c];if(!r)continue;const m=Math.max(1,Math.ceil(r.length/2/l));for(let l=0;l<r.length;l+=2*m){const c=r[l],f=r[l+1];const m=u-s[f];if(m<0||m>1)continue;const p=(o[c]-e)*i,g=(a[c]-n)*i,b=(o[f]-e)*i,w=(a[f]-n)*i;if(y.zoom&&(p<0&&b<0||p>t&&b>t||g<0&&w<0||g>t&&w>t))continue;const x=m<.33?0:m<.66?1:2;h[x].moveTo(p,g);h[x].lineTo(b,w);d++}}E.lineCap="round";E.strokeStyle=A.spark;E.lineWidth=Math.max(1,(y.zoom?1.6:1.2)*t/600);[.85,.5,.22].forEach((t,e)=>{E.globalAlpha=t;E.stroke(h[e])});E.globalAlpha=1}}function Y(t){const e=Math.pow(10,Math.floor(Math.log10(t)));const n=t/e;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*e}let Z=null;function J(){const{w:t,h:e,d:n}=V(D);const a=F;a.setTransform(1,0,0,1,0,0);a.clearRect(0,0,t,e);a.scale(n,n);const s=t/n,l=e/n,c=44,d=40,m=14,p=24,y=s-c-d,g=l-m-p;const b=t=>c+t/o*y;const w=y/o;let x=0;for(let t=1;t<o;t++){x=Math.max(x,f.daily[t],h?h.daily[t]:0)}x=Y(Math.max(x,f.daily[0])*1.08||1);const k=t=>m+g-t/x*g,M=t=>m+g-t*g;Z={l:c,pw:y,bw:w};a.fillStyle=A.band;a.fillRect(b(0),m,b(i)-b(0),g);a.fillStyle=A.bandInk;a.font="500 11px Calibri,Carlito,Arial,sans-serif";a.textAlign="left";a.fillText("Nowruz holidays",b(0)+6,m+13);a.strokeStyle=A.grid;a.lineWidth=1;a.fillStyle=A.muted;a.font="11px Calibri,Carlito,Arial,sans-serif";for(let t=0;t<=4;t++){const e=x*t/4,n=Math.round(k(e))+.5;a.beginPath();a.moveTo(c,n);a.lineTo(c+y,n);a.stroke();a.textAlign="right";a.fillText(e>=1e3?e/1e3+"k":R(e),c-6,n+4);a.textAlign="left";a.fillText(t*25+"%",c+y+6,n+4)}a.textAlign="center";for(let t=0;t<=o;t+=10)a.fillText(U(t),b(t),l-6);const v=Math.floor(u);for(let t=0;t<=Math.min(v,o-1);t++){let e=f.daily[t];if(t===v)e*=Math.min(1,u-t);a.fillStyle=t===0?A.seed:A.bar;const n=b(t)+w*.14,o=k(e);a.fillRect(n,o,w*.72,m+g-o)}if(h&&r.skip>0){a.setLineDash([4,4]);a.strokeStyle=A.baseLine;a.lineWidth=1.6;a.beginPath();for(let t=0;t<o;t++){const e=b(t+1),n=M(h.cum[t]/6e4);t?a.lineTo(e,n):a.moveTo(e,n)}a.stroke();a.setLineDash([]);a.fillStyle=A.baseLine;a.textAlign="right";a.font="500 11px Calibri,Carlito,Arial,sans-serif";a.fillText("If every family visits",c+y-4,M(h.cum[o-1]/6e4)-6)}a.strokeStyle=A.line;a.lineWidth=2;a.beginPath();a.moveTo(b(0),M(0));for(let t=0;t<=Math.min(v,o-1);t++){const e=t===v?Math.min(1,u-t):1;const n=t?f.cum[t-1]:0;const o=n+(f.cum[t]-n)*e;a.lineTo(b(t)+w*e,M(o/6e4))}a.stroke();if(u>=f.peak+1){const t=b(f.peak)+w/2,e=k(f.peakVal);a.fillStyle=A.ink;a.textAlign="left";a.font="600 11px Calibri,Carlito,Arial,sans-serif";a.fillText("Peak, day "+f.peak,Math.min(t+8,c+y-70),Math.max(m+26,e+2))}const C=Math.round(b(Math.min(u,o)))+.5;a.strokeStyle=A.ink;a.globalAlpha=.5;a.lineWidth=1;a.beginPath();a.moveTo(C,m);a.lineTo(C,m+g);a.stroke();a.globalAlpha=1}function K(){const t=Math.min(o-1,Math.floor(u));L("dayNum").textContent="Day "+Math.floor(u);L("dateTxt").textContent=N(u);const e=L("phase");if(u<i){e.textContent="Nowruz visiting period";e.classList.remove("after")}else{e.textContent="After the holidays";e.classList.add("after")}L("hhInf").firstChild.nodeValue=R($.total);L("hhBar").style.width=$.total/600+"%";L("mNew").textContent=R(f.daily[t]);L("mCont").textContent=R($.cont);L("mPeople").textContent=R($.people);L("scrub").value=u}function Q(){const t=f.cum[20]/600,e=f.cum[o-1]/600;let n=`In this run, new infections peak on day ${f.peak} (${N(f.peak)}). By day 21, ${t.toFixed(0)}% of households have been infected; by day 60, ${e.toFixed(0)}%.`;if(r.skip>0&&h){const t=h.cum[o-1]/600;n+=` If every family had visited, it would have been ${t.toFixed(0)}%.`}L("summary").textContent=n}function _(t){if(d){const e=Math.min(.1,(t-p)/1e3);u=Math.min(o,u+e*1.5*m);if(u>=o){d=false;et()}}p=t;O();X();J();K();if(d)requestAnimationFrame(_)}function tt(){if(!f)return;if(!d){O();X();J();K()}}function et(){const t=L("play");t.textContent=d?"Pause":u>=o?"Replay":"Play";t.setAttribute("aria-label",t.textContent)}function nt(){if(u>=o)u=0;d=true;et();p=performance.now();requestAnimationFrame(_)}function ot(){d=false;et();tt()}function it(){f=n(c,r);h=r.skip>0?n(c,{...r,skip:0}):null;Q();u=0;if(l){ot()}else nt()}L("play").onclick=()=>d?ot():nt();L("restart").onclick=()=>{u=0;if(!d)nt()};L("scrub").addEventListener("input",t=>{u=parseFloat(t.target.value);if(d){d=false;et()}tt()});document.querySelectorAll("#speed button").forEach(t=>t.onclick=()=>{m=parseFloat(t.dataset.v);document.querySelectorAll("#speed button").forEach(e=>e.setAttribute("aria-pressed",e===t))});document.querySelectorAll("#freq button").forEach(t=>t.onclick=()=>{r.pNowruz=parseFloat(t.dataset.v);document.querySelectorAll("#freq button").forEach(e=>e.setAttribute("aria-pressed",e===t));it()});L("skip").addEventListener("input",t=>{L("skipOut").textContent=t.target.value+"%"});L("skip").addEventListener("change",t=>{r.skip=parseInt(t.target.value,10)/100;it()});L("reseed").onclick=()=>{r.seed=r.seed*16807%2147483647||7;it()};L("tHubs").onchange=tt;L("tSparks").onchange=tt;P.addEventListener("click",t=>{if(!c)return;const e=P.getBoundingClientRect();const n=(t.clientX-e.left)/e.width,o=(t.clientY-e.top)/e.height;const{x0:i,y0:a,R:s}=j();y.x=i+n*s;y.y=a+o*s;y.zoom=true;P.classList.add("zoomed");z="";L("maptag").innerHTML="<b>Close-up</b> lines join each family to its parents (solid) and in-laws (dashed)";L("hint").innerHTML='Click to move the close-up. <button class="btn" id="back" style="padding:3px 10px;font-size:.82rem;margin-left:6px">Show whole city</button>';L("back").onclick=t=>{t.stopPropagation();y.zoom=false;P.classList.remove("zoomed");z="";L("maptag").innerHTML="<b>Whole city</b> 600 × 600 cells, one resident each";L("hint").textContent="Click anywhere on the map to zoom into that neighbourhood and see the family links.";tt()};tt()});document.addEventListener("keydown",t=>{if(t.code==="Space"&&!["INPUT","BUTTON"].includes(document.activeElement.tagName)){t.preventDefault();d?ot():nt()}});D.addEventListener("mousemove",t=>{if(!f||!Z)return;const e=D.getBoundingClientRect();const n=t.clientX-e.left;const i=Math.floor((n-Z.l)/(Z.pw/o));const a=L("tip");if(i<0||i>=o){a.style.opacity=0;return}a.textContent=`Day ${i}, ${N(i)}: ${R(f.daily[i])} new households, ${(f.cum[i]/600).toFixed(1)}% of the city`;a.style.left=Math.max(110,Math.min(e.width-110,n))+"px";a.style.top=t.clientY-e.top+"px";a.style.opacity=1});D.addEventListener("mouseleave",()=>{L("tip").style.opacity=0});new ResizeObserver(()=>tt()).observe(P);new ResizeObserver(()=>tt()).observe(D);matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{q();tt()});new MutationObserver(()=>{q();tt()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});q();setTimeout(()=>{c=e(20200321);B();L("loader").hidden=true;it()},40)})();
+</script>
+</body>
+</html>
