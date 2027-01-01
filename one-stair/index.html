@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One stair or two?</title>
+<meta name="description" content="Move the walls inside real buildings near Stanford, step into real Swiss floor plans at night, and turn a building in the evening wind. What does the second side of a home give to the people who live in it?">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/one-stair/">
+<meta property="og:title" content="One stair or two?">
+<meta property="og:description" content="What does the second side of a home give to the people who live in it?">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/one-stair/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/one-stair/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#d3e4df">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d3e4df'/%3E%3Cpath d='M5 27h6v-6h6v-6h6V9h5' fill='none' stroke='%23d8401f' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage" aria-label="A real building near Stanford, cut into homes in two ways">
+  <canvas id="c-hero" role="img" aria-label="Drawing of all floors of a building, with the homes on each floor and the light that comes through the trees at each window"></canvas>
+  <header>
+    <h1>One stair or two?</h1>
+    <p>Same building, same windows, same light. Only the walls inside move.</p>
+  </header>
+  <p id="pick" aria-live="polite"></p>
+  <div id="bar">
+    <p id="tally" aria-live="polite"><strong>0</strong><span></span></p>
+    <div id="acts">
+      <button id="move" class="main" type="button">Move the walls</button>
+      <button id="other" type="button">Another building</button>
+    </div>
+    <ul id="key">
+      <li><i class="lit"></i>home with leaf light</li><li><i class="dim"></i>home with almost none</li><li><i class="st"></i>stairs</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>The light stays. The walls decide who gets it.</h2>
+      <p>In California, an apartment building of more than three floors <a target="_blank" rel="noopener" href="https://calmatters.org/housing/2026/02/single-stair-study-late/">needs two stairs joined by a hallway</a>. Most homes along a hallway look one way. With one stair for every two homes, there is no hallway, and a home can reach from the front of the building to the back.</p>
+      <p>I cut 146 real buildings near Stanford into homes with four windows each, first four in a row, then two in front and two at the back. Leaf light is <a target="_blank" rel="noopener" href="https://omid-mansourihanis.github.io/leaf-light/">sun that reaches a window through a tree</a>.</p>
+    </div>
+    <div>
+      <p><b>Homes where no window gets 50 hours of leaf light a year</b></p>
+      <div class="bars">
+        <div>Four windows on one side<u><i style="--w:75"></i><b>21%</b></u></div>
+        <div>Two in front, two at the back<u><i class="deep" style="--w:44.8"></i><b>12%</b></u></div>
+      </div>
+      <p class="note">Buildings with three floors or more. The difference is 8 points, with a 95% interval from 6 to 11 (buildings resampled). Homes that have both a green window and a bright one go from 19% to 29%.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <canvas id="c-strip" role="img" aria-label="Change in every one of the 146 buildings when homes get two sides"></canvas>
+    <p class="note">Each line is one building: the share of homes with almost no leaf light, from one side to two. It falls in 92, stays the same in 36 and rises in 18. A second side helps only if a tree stands there. The drawing opens with a building that changes a lot. In its 25 buildings together, homes with almost no leaf light go from 86 to 60 of 472.</p>
+  </div>
+</section>
+
+<section class="band night" id="swiss">
+  <div class="wrap split">
+    <div>
+      <h2>A loud street, and a room that is quiet</h2>
+      <p>These are real homes in Switzerland. There, 94% of the homes in buildings of more than three floors reach one stair only. Color is the night noise at the windows of each room. Tap a home.</p>
+      <p id="say" aria-live="polite">&nbsp;</p>
+      <div class="acts"><button id="next" class="main" type="button">Another floor</button></div>
+      <div class="scale" aria-hidden="true"><span>25</span><i></i><span>65 dB(A)</span></div>
+      <p><b>Homes with a loud side that also have a quiet room</b></p>
+      <div class="bars">
+        <div>Windows on one side<u><i style="--w:5.9"></i><b>3%</b></u></div>
+        <div>Windows on two sides or more<u><i style="--w:75"></i><b>38%</b></u></div>
+      </div>
+      <p class="note">Loud: 50 dB(A) or more from road and rail at night. Quiet: a room at least 10 dB(A) below that. Homes with the same number of rooms; 9,822 homes against 1,918. The difference is 35 points (95% interval 27 to 42, whole sites resampled). On the same floor of the same building, two opposite sides make a difference of 46 points. In a few rooms the simulated noise is exactly zero, and it is unclear whether that means silence or missing data. If none of them counts as quiet, the difference is 29 points (23 to 34). Floors with such rooms are not shown here.</p>
+    </div>
+    <figure><canvas id="c-plan" tabindex="0" role="application" aria-label="Floor plan of a real Swiss building. Left and right arrow keys choose a home."></canvas><figcaption id="cap">&nbsp;</figcaption></figure>
+  </div>
+</section>
+
+<section class="band" id="air">
+  <div class="wrap split flip">
+    <figure><canvas id="c-air" role="img" aria-label="Plan of three homes in one building, with the evening wind around them"></canvas>
+      <label id="turn">Turn the building <input id="deg" type="range" min="0" max="355" step="5" value="20"></label></figure>
+    <div>
+      <h2>Turn the building into the evening wind</h2>
+      <p>Summer evenings near Palo Alto usually bring wind from the north. Drag the building and watch how much of it finds a way through each home.</p>
+      <div class="bars" id="ach">
+        <div>One side<u><i id="w0"></i><b id="n0"></b></u></div>
+        <div>Around a corner<u><i id="w1"></i><b id="n1"></b></u></div>
+        <div>Two opposite sides<u><i id="w2" class="deep"></i><b id="n2"></b></u></div>
+      </div>
+      <p class="note">Air changes in a typical hour between 8 pm and midnight, June to September, ten summers at Moffett Field. This is an estimate with simple formulas for a home of 75 m² with 2 m² of open window. A street with trees, insect screens and closed doors changes the numbers a lot. After midnight the wind often drops, and then the three homes are nearly alike: 4.7, 4.9 and 5.2.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band shade">
+  <div class="wrap two">
+    <div>
+      <h2>Do real one-stair buildings give homes a second side?</h2>
+      <p>In Switzerland, mostly yes, as long as few homes share a landing. With two homes on it, 98% have windows on two sides or more. With nine or more, 20% do.</p>
+      <p>Buildings with two stairs hold more small homes, and a studio rarely has two sides. So the fair comparison is between homes with the same number of rooms: 60% have two sides or more with one stair and up to four homes on the landing, and 33% with two stairs or more. The difference is 27 points (95% interval 17 to 38).</p>
+      <p>Stairs and corridors take 8% of the floor in the first group and 20% in the second.</p>
+      <p class="note">My code calls flights of stairs two stairs when more than 2.5 meters lie between them. In some small buildings that may be one stair around an elevator. Without two-stair landings of four homes or fewer the difference is 31 points (20 to 44).</p>
+    </div>
+    <div>
+      <p><b>Homes with one stair, by the number of homes on the landing</b></p>
+      <div class="stack" role="table" aria-label="Share of homes with windows on one side, around a corner and on two opposite sides"><div role="row"><span role="rowheader">1</span><u role="cell" aria-label="one side 7%, around a corner 6%, two opposite sides 87%"><i style="--w:6.9"></i><i style="--w:5.8"></i><i style="--w:87.3">87%</i></u></div><div role="row"><span role="rowheader">2</span><u role="cell" aria-label="one side 2%, around a corner 5%, two opposite sides 93%"><i style="--w:2.3"></i><i style="--w:4.9"></i><i style="--w:92.8">93%</i></u></div><div role="row"><span role="rowheader">3</span><u role="cell" aria-label="one side 25%, around a corner 18%, two opposite sides 57%"><i style="--w:24.6">25%</i><i style="--w:18.4">18%</i><i style="--w:57.0">57%</i></u></div><div role="row"><span role="rowheader">4</span><u role="cell" aria-label="one side 29%, around a corner 46%, two opposite sides 25%"><i style="--w:29.3">29%</i><i style="--w:45.5">46%</i><i style="--w:25.2">25%</i></u></div><div role="row"><span role="rowheader">5</span><u role="cell" aria-label="one side 45%, around a corner 34%, two opposite sides 21%"><i style="--w:44.8">45%</i><i style="--w:34.3">34%</i><i style="--w:20.9">21%</i></u></div><div role="row"><span role="rowheader">6</span><u role="cell" aria-label="one side 49%, around a corner 37%, two opposite sides 15%"><i style="--w:48.6">49%</i><i style="--w:36.5">37%</i><i style="--w:14.9">15%</i></u></div><div role="row"><span role="rowheader">7</span><u role="cell" aria-label="one side 60%, around a corner 33%, two opposite sides 7%"><i style="--w:60.3">60%</i><i style="--w:33.0">33%</i><i style="--w:6.7"></i></u></div><div role="row"><span role="rowheader">8</span><u role="cell" aria-label="one side 75%, around a corner 24%, two opposite sides 1%"><i style="--w:75.0">75%</i><i style="--w:23.7">24%</i><i style="--w:1.3"></i></u></div><div role="row"><span role="rowheader">9+</span><u role="cell" aria-label="one side 80%, around a corner 3%, two opposite sides 18%"><i style="--w:79.5">80%</i><i style="--w:2.8"></i><i style="--w:17.7">18%</i></u></div></div>
+      <p class="key2"><span><i style="--k:var(--s1)"></i>one side</span><span><i style="--k:var(--s2)"></i>around a corner</span><span><i style="--k:var(--s3)"></i>two opposite sides</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What this page does not say</h2>
+    <p>It does not say that one stair is safe enough. That question belongs to fire engineers. In March 2026 <a target="_blank" rel="noopener" href="https://calmatters.org/housing/2026/03/single-stair-report-california-lee/">California's State Fire Marshal advised a limit of four floors, with extra safety rules</a>, and <a target="_blank" rel="noopener" href="https://capitolweekly.net/firefighters-oppose-single-staircase-multi-level-dwellings/">many fire departments oppose the change</a>. The debate is about safety and cost. This page adds one more question: what do people get from a second side?</p>
+    <div class="three">
+      <div><h3>Near Stanford</h3><p>Every 4 meters of wall count as a window, as in <a target="_blank" rel="noopener" href="https://omid-mansourihanis.github.io/window-nvp/">Window NVP</a>. The hours come from the laser scan behind Leaf light. The drawing shows 25 simple long buildings. Their real insides are unknown; both sets of walls are mine. End homes get the windows on the short side in both.</p></div>
+      <div><h3>In Switzerland</h3><p><a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.7788422">Swiss Dwellings</a> holds the plans of 44,957 homes. My code finds, for each home, the stairs that its front door reaches, the homes on the same landing, and the sides that its windows look to. A side counts if the building itself does not stand within 6 meters.</p></div>
+      <div><h3>Set before the first run</h3><p>Three rules had to hold: 20 points more homes with two sides, 20 points more homes with a quiet room, and a third fewer homes without leaf light. All three did. After the first run I corrected how my code finds stairs, because it had missed them in 30% of the Swiss homes. The rules stayed as they were.</p></div>
+    </div>
+    <ul class="care" aria-label="Read with care">
+      <li>Swiss homes are not Californian homes. The plans show what architects do with one stair, not what would be built in Palo Alto.</li>
+      <li>The Swiss comparison is not an experiment. Buildings with two stairs may stand on other streets and serve other people.</li>
+      <li>Noise in Switzerland is simulated by the makers of the data set. Nothing on this page was measured in rooms.</li>
+      <li>For 2% of the Swiss homes my code did not find the stairs that the front door reaches. They are left out of the count by landing.</li>
+      <li>This work is preliminary and has not been peer reviewed.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band shade end">
+  <div class="wrap">
+    <p><b>Omid Mansourihanis</b>, PhD candidate in geographic information science, Texas Tech University. <a href="https://omid-mansourihanis.github.io/">More of my work</a></p>
+    <p>Data: Swiss Dwellings 3.0.0 (Standfest and others, 2022, CC BY 4.0). USGS 3DEP laser scans. Building outlines © OpenStreetMap contributors, ODbL. Weather reports of Moffett Field from the Iowa Environmental Mesonet. Wind pressure on walls after Swami and Chandra (1987). Typeface: Schibsted Grotesk, SIL Open Font License.</p>
+  </div>
+</section>
+</main>
+<script src="js/app.js" defer></script>
+</body>
+</html>

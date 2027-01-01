@@ -1,0 +1,13 @@
+One stair or two?
+Omid Mansourihanis, 2026
+
+Data
+- Swiss Dwellings 3.0.0 (data/floors.json and the numbers on Swiss homes): Standfest and others, 2022,
+  https://doi.org/10.5281/zenodo.7788422, CC BY 4.0. Changed: a random selection of floors, simplified outlines,
+  noise of road and rail added up per room, homes and window sides worked out from the drawings.
+- Building outlines behind data/buildings.json: (c) OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright
+- Laser scans behind the hours of leaf light: USGS 3D Elevation Program, public domain
+- Wind of Moffett Field (data/wind.json): airport weather reports from the Iowa Environmental Mesonet, Iowa State University
+
+Typeface
+- Schibsted Grotesk, SIL Open Font License 1.1 (fonts/OFL.txt)
