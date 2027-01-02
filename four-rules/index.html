@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One neighbor, four rules</title>
+<meta name="description" content="A new window upstairs, a neighbor a few steps away, and the privacy rules of four cities next to Stanford. Pick a rule and see what it leaves of your green and of the looks between the two rooms.">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/four-rules/">
+<meta property="og:title" content="One neighbor, four rules">
+<meta property="og:description" content="A new window upstairs and a neighbor who would rather not be watched. Try the rules of four cities from both rooms, then write a better one.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/four-rules/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/four-rules/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e7eff3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23f0a08c'/%3E%3Crect x='16' width='16' height='32' fill='%23f3c95a'/%3E%3Crect x='3.5' y='9' width='9' height='14' fill='%23fff'/%3E%3Crect x='19.5' y='9' width='9' height='14' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage" aria-label="Two rooms that face each other">
+  <header>
+    <h1>One neighbor, four rules</h1>
+    <p>You want a window upstairs, for the trees. Your neighbor, a few steps away, would rather not be watched. Four cities next to Stanford settle this in four ways. Pick a rule and look at it from both rooms.</p>
+  </header>
+  <div id="rooms">
+    <canvas id="scene" role="img" aria-label="Drawing of two views: from your room to the neighbor's house, and from the neighbor's room back to yours"></canvas>
+    <article class="room you"><div class="view" id="view0"><h2><span>From your room</span><span>Your room</span></h2><p class="pill" id="pill0"></p><i class="ring" id="ring0"></i></div>
+      <div class="wall"><p><b id="green">100%</b><span>of your green stays</span></p><u><i id="greenbar"></i></u></div></article>
+    <article class="room them"><div class="view" id="view1"><h2><span>From your neighbor’s room</span><span>Neighbor’s room</span></h2><p class="pill" id="pill1"></p><i class="ring" id="ring1"></i></div>
+      <div class="wall"><p><b id="looks">100%</b><span>of the looks between the rooms stay</span></p><u><i id="looksbar"></i></u></div></article>
+    <p id="flatnote" hidden>This browser cannot draw the two rooms in 3D. The rules and all numbers still work.</p>
+  </div>
+  <fieldset id="rules"><legend class="off">Rule</legend>
+    <label><input type="radio" name="rule" value="sill" checked><span><b>Sill at 3 feet</b>Menlo Park</span></label>
+    <label><input type="radio" name="rule" value="frost"><span><b>Frost up to 5 feet</b>Palo Alto</span></label>
+    <label><input type="radio" name="rule" value="turn"><span><b>Or turn the window</b>Palo Alto</span></label>
+    <label><input type="radio" name="rule" value="overlap"><span><b>Not straight across</b>Redwood City, draft</span></label>
+    <label><input type="radio" name="rule" value="apart"><span><b>3 feet to the side</b>East Palo Alto</span></label>
+    <label id="ownrule" hidden><input type="radio" name="rule" value="own"><span><b>Your own rule</b>from below</span></label>
+  </fieldset>
+  <div id="tell">
+    <p id="say" aria-live="polite"></p>
+    <fieldset id="pose"><legend>You are</legend><label><input type="radio" name="pose" value="0" checked><span>in the chair</span></label><label><input type="radio" name="pose" value="1"><span>at the glass</span></label></fieldset>
+  </div>
+  <p class="note" id="basis">The percentages are averages of 7,674 windows across from a neighbor’s upstairs room, with the sill at 3 feet as 100%. There, trees, shrubs and lawns fill 21% of the view, and 76 of 100 pairs of faces, one in each room, can see each other.</p>
+</section>
+
+<section class="band" id="better">
+  <div class="wrap">
+    <div class="head"><h2>Write a better rule</h2><p>This is your window from inside, 6 feet wide and 4 feet high. Each blue dot is a spot where looks between the two rooms cross the glass: the bigger the dot, the more looks. The greener the spot, the more green comes in there. Slide the window along the wall, then drag the film over the glass.</p></div>
+    <div class="bench">
+      <div id="bench">
+        <canvas id="glass" role="img" aria-label="Your window with the film. Use the four sliders below to set the film with the keyboard."></canvas>
+        <label class="slide" id="moving"><span>Window moved along the wall <b id="movedby"></b></span><input id="move" type="range" min="0" max="9" step="1" value="0"></label>
+        <svg id="plan" viewBox="0 0 720 150" aria-hidden="true"></svg>
+        <div class="acts"><button type="button" id="line5">The 5-foot line</button><button type="button" id="ours">Our best try</button><button type="button" id="wipe">Clear glass</button></div>
+        <details><summary>Set the film with sliders</summary><div id="four"></div></details>
+      </div>
+      <div id="score">
+        <fieldset class="pick" id="who"><legend>Your neighbor has</legend><label><input type="radio" name="who" value="up" checked><span>an upper floor</span></label><label><input type="radio" name="who" value="one"><span>one floor and a yard</span></label></fieldset>
+        <dl id="sums"></dl>
+        <p class="say" id="verdict" aria-live="polite"></p>
+        <svg id="plot" role="img" aria-label="Every rule by the green that stays and the looks that stay"></svg>
+        <button type="button" class="main" id="try">See your rule from both rooms</button>
+      </div>
+    </div>
+    <div class="two lower">
+      <p><b>Move first, then cover a little.</b> The best single rule we found for a neighbor with an upper floor moves the window 3 feet past the neighbor’s and puts film on a quarter of the glass. It keeps 71% of the green, where the 5-foot line keeps 45%, and leaves 10% of the looks between the rooms instead of 27%. Its weak spot is the yard: 69% of the looks down into it stay, and with the 5-foot line 1%.</p>
+      <p><b>For a yard, the height of the frost counts.</b> Next to a neighbor with one floor, sliding the window hardly helps. 92% of the looks into the yard stay. But frost up to 4.5 feet instead of 5 keeps 52% of the green instead of 34%, and lets 6% of the looks into the yard through instead of 1%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band pale" id="tall">
+  <div class="wrap pair">
+    <figure><svg id="cut1" viewBox="0 0 760 430" role="img" aria-label="Cut through the two rooms: a person at the glass looks over the frosted part into the room across"></svg></figure>
+    <div>
+      <h2>The line works until someone taller stands up</h2>
+      <p>Frost up to 5 feet hides two people in chairs from each other. For someone who stands at the glass it depends on a few inches.</p>
+      <label class="slide"><span>You are <b id="high"></b> tall</span><input id="height" type="range" min="0" max="10" step="1" value="6"></label>
+      <fieldset class="pick" id="upto"><legend>Frost up to</legend><label><input type="radio" name="upto" value="4.5"><span>4½ ft</span></label><label><input type="radio" name="upto" value="5" checked><span>5 ft</span></label><label><input type="radio" name="upto" value="5.5"><span>5½ ft</span></label><label><input type="radio" name="upto" value="6"><span>6 ft</span></label></fieldset>
+      <p class="say" id="overit" aria-live="polite"></p>
+      <p class="note">In the United States, the average woman is 5 ft 3½ in tall and the average man 5 ft 9 in, by the <a href="https://www.cdc.gov/nchs/fastats/body-measurements.htm">CDC’s measurements</a>. Eyes are taken to be 4½ inches below the top of the head.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tree">
+  <div class="wrap pair flip">
+    <div>
+      <h2>Or plant a tree</h2>
+      <p>Palo Alto also asks for trees in line with new upstairs windows. One evergreen half way between the two homes can do what frost and moving cannot: give you more green and your neighbor a closed room.</p>
+      <label class="slide"><span>The tree is <b id="feet"></b> high</span><input id="grow" type="range" min="8" max="25" step="1" value="8"></label>
+      <dl id="treesums"></dl>
+      <p class="say" id="treesay" aria-live="polite"></p>
+      <p class="note">The tree is counted as a solid screen half way between the walls, from 3 feet up and 0.6 times as wide as it is high. A real one has gaps, and it needs years. Palo Alto’s rule lets it start at 8 feet.</p>
+    </div>
+    <figure><svg id="cut2" viewBox="0 0 760 430" role="img" aria-label="Cut through the two homes with a tree between them"></svg></figure>
+  </div>
+</section>
+
+<section class="band ink" id="texts">
+  <div class="wrap">
+    <h2>The rules, as we read them</h2>
+    <div class="table"><table>
+      <thead><tr><th>City</th><th>What the text asks</th><th>Where</th><th>What we tried</th></tr></thead>
+      <tbody>
+        <tr><th>Menlo Park</th><td>On the second floor, sills that face a side or rear lot line are at least 3 feet above the floor. <a href="https://gocodebook.com/library/us/ca/menlo-park/title-16-zoning/chapter-16.77-two-2-unit-housing-developments">16.77.040</a></td><td>Two homes on one lot</td><td>Clear glass from 3 to 7 feet. This is the 100% of the page.</td></tr>
+        <tr><th>Palo Alto</th><td>A sill at 5 feet, or frosted glass up to 5 feet, or a window turned up to 30 degrees away. Screening plants in line with the windows as well. <a href="https://codelibrary.amlegal.com/codes/paloalto/latest/paloalto_ca/0-0-0-85654">18.24.050</a></td><td>In apartment and mostly residential mixed-use projects, within 30 feet of a neighbor’s window or private open space. A <a href="https://www.paloalto.gov/files/assets/public/v/1/development-services/planning-review/1.-single-family-and-duplexes/two-story-objective-design-standards_2-25.pdf">second document</a> for two-story houses gives the 5-foot sill or frost, or a screen that blocks more than 70%.</td><td>Clear glass from 5 to 7 feet. Or a window that stands out of the wall and turns 30 degrees.</td></tr>
+        <tr><th>Redwood City</th><td>A new window above the ground floor does not sit straight across from a neighbor’s upstairs window. Frosted glass or a sill at 5 feet is a way out. <a href="https://webapps.redwoodcity.org/meetings/arc/agendas/2026/arcagenda_20260806.pdf">Draft of August 2026</a>, 60.4</td><td>When the neighbor’s window is within 6 feet of the shared side line. The council <a href="https://www.rwcpulse.com/redwood-city/2026/11/01/redwood-city-approves-new-design-standards-for-residential-and-mixed-use-development/">approved the ordinance</a> in October 2026. We have not seen the final text.</td><td>The window moved 6 feet, so that the two no longer overlap.</td></tr>
+        <tr><th>East Palo Alto</th><td>Upstairs windows are at least 3 feet to the side of the windows of the nearest home next door. <a href="https://www.cityofepa.org/sites/default/files/fileattachments/planning/page/22067/ods_and_various_miscellaneous_codes._adopted_06.02.2026.pdf">18.10.040</a>, adopted June 2026</td><td>When the wall is within 5 feet of the side line</td><td>The window moved 9 feet: 3 feet from edge to edge.</td></tr>
+      </tbody></table></div>
+    <p class="note">The full texts have more conditions and exceptions. This is not legal advice. Every rule was tried on every window, also where the law does not ask for it.</p>
+  </div>
+</section>
+
+<section class="band pale" id="care">
+  <div class="wrap two">
+    <div>
+      <h2>Read with care</h2>
+      <ul>
+        <li>The windows are imagined. Nobody knows from these data where the real ones are. The neighbor’s window sits straight across, the case the rules are written for, and real pairs are often less exposed. A window that moves may end up across from another window, and that is not counted.</li>
+        <li>This is about what can be seen. Nobody was asked how it feels to be watched, or which rule is fair. Curtains, blinds, lamps and reflections are left out.</li>
+        <li>The film of our best try fits two windows on the same level. In a window one floor higher, it leaves about half of the looks.</li>
+        <li>Eight statements were written down before the full run, but after small trials, so they were no blind test. All eight held.</li>
+        <li>The place at the top is real, a side yard in one of the four cities, without its address. It was picked because its numbers are close to the average. The colors, the furniture and the two people are invented.</li>
+        <li>The work is preliminary and not peer reviewed.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>How it was done</h2>
+      <p>We put one window on the second floor of 20,000 real homes in East Palo Alto, Menlo Park, Palo Alto and Redwood City, each with another home 6 to 30 feet away. 7,674 look at a home with an upper floor, and 8,775 at a home with one floor and a yard. The rest face a low home less than 10 feet away and are left out.</p>
+      <p>Green is what nine seats in the room see through clear glass: trees, shrubs and lawns, traced over a surface of 2 m cells from airborne laser scans. A plant stops a line of sight after 3 m of crown or 1.5 m of hedge, the values that fit street photos best in an earlier step. A look is a line between two faces, one on each side, that passes clear glass in both windows with nothing in the way. Half of the people sit and half stand, all over a room of 10 by 12 feet.</p>
+      <p class="end">Data: USGS 3D Elevation Program laser scans; NAIP aerial photos, U.S. Department of Agriculture; buildings and streets © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors; street photos for the leaf rule by Mapillary contributors, CC BY-SA 4.0. The measure of nature in a view follows research by Eva Bianchi and Sarah Billington at Stanford.</p>
+      <p class="end">Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University. Related: <a href="https://omid-mansourihanis.github.io/window-nvp/">Window NVP</a>, <a href="https://omid-mansourihanis.github.io/who-can-see-you/">Who can see you?</a> and <a href="https://omid-mansourihanis.github.io/how-high/">How high is too high?</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
