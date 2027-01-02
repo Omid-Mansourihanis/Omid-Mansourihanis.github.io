@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How high is too high?</title>
+<meta name="description" content="Ride up twelve floors on a real street near Stanford, sit down, and lower the window sill. On which floor do the leaves, the leaf light and the people on the sidewalk leave the window?">
+<link rel="canonical" href="https://omid-mansourihanis.github.io/how-high/">
+<meta property="og:title" content="How high is too high?">
+<meta property="og:description" content="Ride up twelve floors on a real street and see what leaves the window, and when.">
+<meta property="og:image" content="https://omid-mansourihanis.github.io/how-high/preview.jpg">
+<meta property="og:url" content="https://omid-mansourihanis.github.io/how-high/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b2539">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232b2539'/%3E%3Cpath d='M16 5l7 9H9zM16 27l-7-9h14z' fill='%23ffc94d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage" aria-label="A window on a real street">
+  <div id="room">
+    <div id="view">
+      <canvas id="scene" tabindex="0" role="img" aria-label="Drawing of the view from a room through its window: a real street with trees, houses and a person in a red coat on the sidewalk"></canvas>
+      <button id="grip" type="button" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 2l6 8H4zM10 24l-6-8h12z"/></svg>Drag the sill</button>
+      <p id="her" role="status"></p>
+    </div>
+    <p id="flatnote">This browser cannot draw the view in 3D. The cut through the street and all counts still work.</p>
+    <div id="panel">
+      <div id="lift" role="group" aria-label="Elevator">
+        <button id="up" type="button" aria-label="One floor up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l8 12H4z"/></svg></button>
+        <output id="floor" aria-live="polite"><span>Floor</span><b>1</b></output>
+        <button id="down" type="button" aria-label="One floor down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L4 7h16z"/></svg></button>
+      </div>
+      <fieldset id="pose"><legend>You</legend><label><input type="radio" name="pose" value="1" checked><span>Sit in a chair</span></label><label><input type="radio" name="pose" value="0"><span>Stand up</span></label></fieldset>
+      <label id="sillbox"><span>Window sill <b id="sillat"></b></span><input id="sill" type="range" min="0" max="36" step="1" value="36"></label>
+      <fieldset id="where"><legend>Street</legend><label><input type="radio" name="where" value="mid" checked><span>Palo Alto</span></label><label><input type="radio" name="where" value="low"><span>East Palo Alto</span></label><label><input type="radio" name="where" value="tall"><span>Menlo Park</span></label><label><input type="radio" name="where" value="city"><span>Redwood City</span></label></fieldset>
+    </div>
+  </div>
+  <div id="sheet">
+    <h1>How high is too high?</h1>
+    <p>Ride up on a real street near Stanford. The trees are measured, the upper floors are imagined. Which floor loses what?</p>
+    <svg id="cut" viewBox="0 0 600 428" role="img" aria-label="Cut through the same street, to scale: a building of twelve floors on the left, trees, and a person on the sidewalk. The yellow area is what you can see."></svg>
+    <dl id="counts"></dl>
+    <div id="sheetend"><p id="trees"></p><button id="pause" type="button">Stop her walk</button></div>
+  </div>
+</section>
+
+<section class="band" id="guess">
+  <div class="wrap">
+    <div class="head"><h2>Where would you stop the elevator?</h2>
+    <div><p>In 1977, the architect Christopher Alexander and his colleagues drew the line at four floors. Jan Gehl, who has studied life on streets for decades, <a href="https://dac.dk/en/magazine/jan-gehl-good-cities-should-feel-like-one-big-hug">draws it at five</a>. Above it, they say, people lose touch with the street.</p>
+    <p>We put twelve floors on the walls of 20,000 real homes, on paper, and looked out of every one. <b>Click the floor where you think each view is lost.</b></p></div></div>
+    <div id="towers"></div>
+    <p class="acts"><button type="button" id="showall">Show all five</button></p>
+    <p class="key" id="key" hidden><i class="a"></i> at least half of the best floor is left <i class="b"></i> less than half <i class="c"></i> your guess</p>
+    <p class="note">The width of a floor is the average on that floor. “Within 100 feet” is 30 m, “within 140 feet” is 43 m.</p>
+  </div>
+</section>
+
+<section class="band dark" id="chair">
+  <div class="wrap pair">
+    <div>
+      <h2>In a chair, the sill decides</h2>
+      <p>Many people look at the street sitting down. With a common sill of 35 inches, a person on the sidewalk leaves the window after the second floor. Lower the sill to 18 inches and she stays until the fifth.</p>
+      <fieldset class="pick" id="sills"><legend>Window sill</legend><label><input type="radio" name="s" value="0" checked><span>35 inches</span></label><label><input type="radio" name="s" value="1"><span>18 inches</span></label><label><input type="radio" name="s" value="2"><span>Glass to the floor</span></label></fieldset>
+      <p class="say" id="sillsay" aria-live="polite"></p>
+      <p>This matters most to people who spend much of the day in that chair. In interviews with 42 people over 65 who go out less than once a week, the window <a href="https://phys.org/news/2018-12-windows-view-important-older-people.pdf">was a place of high value</a>.</p>
+      <p class="note">There are reasons for high sills, too. On upper floors, the model building code asks for a limiter or a guard where a window that opens in an apartment starts <a href="https://iccsafe.org/wp-content/uploads/ctc/3-ChildWindowSafetyReport.pdf">lower than 36 inches</a>, so that children do not fall. Fixed glass below the part that opens is one way out. And in one study in Miami, low sills went with <a href="https://www.buildinggreen.com/node/10110">weaker physical function</a> among older residents.</p>
+    </div>
+    <figure><svg id="t-sill" role="img"></svg><figcaption>Homes where someone in a chair, 6.5 feet from the window, can see a person on the sidewalk within 140 feet</figcaption></figure>
+  </div>
+</section>
+
+<section class="band leaf" id="crown">
+  <div class="wrap pair flip">
+    <figure class="grove"><svg id="t-tree" role="img"></svg><svg id="tree" viewBox="0 0 190 364" aria-hidden="true"></svg><figcaption>Leaves within 100 feet, as a share of the view. The tree is drawn to the scale of the floors.</figcaption></figure>
+    <div>
+      <h2>Leaves last as long as the trees are tall</h2>
+      <p>The limit for leaves is not a number of floors. It moves with the trees in front of the house.</p>
+      <fieldset class="pick" id="bands"><legend>Height of the trees in front</legend></fieldset>
+      <p class="say" id="treesay" aria-live="polite"></p>
+      <p>Green itself never leaves. On floor 12, a quarter of the view is still green, but almost none of it is near enough to be leaves. The sun through the leaves goes before the leaves do: after the third floor, more than half of the hours are gone.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="face">
+  <div class="wrap pair">
+    <div>
+      <h2>Four floors or five? It depends on how near is near</h2>
+      <p>For someone who stands at the glass, the answer hangs on the distance at which a person below still counts as a person, and not as a dot.</p>
+      <fieldset class="pick" id="nears"><legend>Near means within</legend><label><input type="radio" name="n" value="0" checked><span>50 feet</span></label><label><input type="radio" name="n" value="1"><span>80 feet</span></label><label><input type="radio" name="n" value="2"><span>140 feet</span></label></fieldset>
+      <p class="say" id="nearsay" aria-live="polite"></p>
+      <p class="note">Part of this is plain geometry. From the sixth floor up, nobody on the ground is within 50 feet of your eyes, in any city. A study in Amsterdam used 15 m and 43 m, about 50 and 140 feet, as the limits for <a href="https://doi.org/10.1007/978-3-031-31746-0_12">witnesses at a window</a>.</p>
+    </div>
+    <figure><svg id="t-near" role="img"></svg><figcaption>Homes where someone who stands at the glass can see a person on the sidewalk</figcaption></figure>
+  </div>
+</section>
+
+<section class="band sky" id="ask">
+  <div class="wrap">
+    <div class="head"><h2>Does it matter to the person in the chair?</h2>
+    <div><p>This page counts what can be seen. It cannot say what the view is worth to someone.</p>
+    <p>A study could ask. Two rooms on the same floor, with the same trees and different sills. Or the same rooms before and after a renovation that puts in new windows. Do people look out more? Do they know more of what goes on outside? Do they feel less alone?</p></div></div>
+  </div>
+</section>
+
+<section class="band" id="care">
+  <div class="wrap">
+    <h2>Read with care</h2>
+    <ul>
+      <li>Nobody was asked anything. The page shows what is in sight, not how people feel on a high floor. Alexander also wrote about mental health, children and crime. None of that is tested here.</li>
+      <li>The upper floors are imagined. A real tall building would take the place of trees and change its street. If all buildings around grew to at least six floors as well, leaves would still last to floor 6, but the person seen over an 18-inch sill only to floor 3 instead of 5.</li>
+      <li>“Lost” is a rule we set: less than half of the best floor is left. The distances, the chair and the size of the window (6 feet wide, up to 7 feet high) are choices, too.</li>
+      <li>Nobody knows where the real windows are. Each home gets one random place on its walls and one that faces a sidewalk. Curtains, balconies and railings are not in the data.</li>
+      <li>Six rules were settled before the full run, after a small trial had been seen. Five held. One did not: we expected less than half of the near leaves to be left on floors 5 and 6, and 73% are.</li>
+      <li>The leaves are those of April 2020 and fall 2023. In winter some trees are bare.</li>
+      <li>The four streets at the top are real, without their names. Each was picked because its near leaves, floor by floor, are close to the average for trees of that height. Its hours of sun can be far from the average. Their colors, and the person, are invented.</li>
+      <li>The work is preliminary and not peer reviewed.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band pale" id="how">
+  <div class="wrap">
+    <h2>How it was done</h2>
+    <div class="two">
+      <div>
+        <p>The four cities are East Palo Alto, Menlo Park, Palo Alto and Redwood City. Each is a surface of 2 m cells from airborne laser scans, with free space under the crowns. A floor is 3 m high. Eyes are 1.5 m above it standing and 1.2 m sitting.</p>
+        <p>From every floor, 500 lines of sight spread over the view. They end in a building, the ground, the sky or a plant. A plant stops them after 3 m of crown or 1.5 m of hedge, the values that fit 709 street photos best.</p>
+      </div>
+      <div>
+        <p>People stand on the sidewalk every 10 m. From the chair, a person counts only if the line to the head passes through the glass: over the sill, and not past the sides.</p>
+        <p>Leaf light is the time in a year when the sun reaches the window through at most 10 m of leaves, the nearest within 40 m, weighted by how often the sun is out. In the view at the top, your browser draws the same lines again for the person in the red coat.</p>
+      </div>
+    </div>
+    <p class="end">Data: USGS 3D Elevation Program laser scans; NAIP aerial photos, U.S. Department of Agriculture; how often the sun is out, NASA POWER; buildings and streets © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors; street photos for the leaf rule by Mapillary contributors, CC BY-SA 4.0. The four-floor limit is pattern 21 of <i>A Pattern Language</i> (Alexander, Ishikawa, Silverstein and others, 1977). The share of nature in a view follows research by Eva Bianchi and Sarah Billington at Stanford. Green in window views has been measured floor by floor before, for example in <a href="https://doi.org/10.1007/s43762-025-00220-x">Melbourne</a> and <a href="https://cartogis.org/docs/conferences/CaGIS_2026/abstracts/research/Li_et_al_research_abstract_CaGIS_2026.pdf">Houston</a>.</p>
+    <p class="end">Omid Mansourihanis, PhD candidate in GIScience, Texas Tech University. Related: <a href="https://omid-mansourihanis.github.io/who-can-see-you/">Who can see you?</a>, <a href="https://omid-mansourihanis.github.io/leaf-light/">Leaf light</a> and <a href="https://omid-mansourihanis.github.io/window-nvp/">Window NVP</a>.</p>
+  </div>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
